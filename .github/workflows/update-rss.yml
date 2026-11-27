@@ -2,7 +2,7 @@ name: Wikipedia Premium RSS
 
 on:
   schedule:
-    - cron: "17 */3 * * *"        # her 3 saatte bir (günde 8 çalışma, UTC)
+    - cron: "17 */6 * * *"        # her 6 saatte bir (günde 4 çalışma, ayda en fazla 124; UTC)
   workflow_dispatch:
     inputs:
       count:
@@ -25,20 +25,19 @@ concurrency:
 
 permissions:
   contents: write      # data/ ve public/ kayıtlarını depoya işlemek için
-  pages: write
   models: read         # GitHub Models (ücretsiz Llama) için yerleşik GITHUB_TOKEN yetkisi
-  id-token: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15           # 124 çalışma × 15 dk = en çok 1.860 dk < 2.000 dk (özel depo ücretsiz kotası)
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
 
       - name: Bağımlılıkları kur
         run: python -m pip install -r requirements.txt
@@ -63,6 +62,7 @@ jobs:
           MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE }}
           MIN_INDEPENDENT_SOURCES: ${{ vars.MIN_INDEPENDENT_SOURCES }}
           WIKI_CONTACT: ${{ vars.WIKI_CONTACT }}
+          SITE_URL: ${{ vars.SITE_URL }}      # Cloudflare Pages adresi (ör. https://proje.pages.dev)
           INPUT_COUNT: ${{ github.event.inputs.count }}
           INPUT_CATEGORY: ${{ github.event.inputs.category }}
           INPUT_REBUILD: ${{ github.event.inputs.rebuild_only }}
@@ -100,18 +100,9 @@ jobs:
           if-no-files-found: ignore
 
       # Yalnızca başarılı çalışmada yayınla: başarısız çalışma önceki geçerli RSS'leri bozmaz
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
+      - name: Cloudflare Pages'e yayınla
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: public
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=${{ vars.CLOUDFLARE_PROJECT }} --branch=main
