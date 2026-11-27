@@ -64,6 +64,22 @@
    "guid": "wpr-bilim-11090-1f5ef5c6",
    "last": "2026-11-27T11:35:12Z",
    "attempts": 0
+  },
+  "3005320": {
+   "title": "Nobel Ödülü tartışmaları",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T11:45:27Z",
+   "category": "bilimsel-kesifler",
+   "stage": "görsel"
+  },
+  "11904": {
+   "title": "Genel görelilik",
+   "status": "published",
+   "category": "bilimsel-kesifler",
+   "guid": "wpr-bilimsel-kesifler-11904-88fac486",
+   "last": "2026-11-27T11:45:27Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -100,6 +116,18 @@
      "title": "Evrim: Tarihçe, Özellikler ve Önemi",
      "pageid": 11090,
      "pub": "2026-11-27T11:35:12Z"
+    }
+   ]
+  },
+  "bilimsel-kesifler": {
+   "count": 1,
+   "last_pub": "2026-11-27T11:45:27Z",
+   "items": [
+    {
+     "guid": "wpr-bilimsel-kesifler-11904-88fac486",
+     "title": "Genel görelilik: Ansiklopedik Bilgi ve Ayrıntılar",
+     "pageid": 11904,
+     "pub": "2026-11-27T11:45:27Z"
     }
    ]
   }
