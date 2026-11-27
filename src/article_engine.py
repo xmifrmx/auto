@@ -167,18 +167,6 @@ def _evidence_text(verification: dict) -> str:
     return "\n".join(lines) or "(yok)"
 
 
-def _cut(text: str, n: int) -> str:
-    """Metni en fazla n karaktere, mümkünse paragraf/cümle sınırında keser."""
-    if len(text) <= n:
-        return text
-    t = text[:n]
-    for sep in ("\n\n", "\n", ". "):
-        i = t.rfind(sep)
-        if i > n * 0.6:
-            return t[:i + len(sep)].rstrip()
-    return t
-
-
 class ArticleEngine:
     def __init__(self, ai: AiClient, settings: dict, log=print):
         self.ai, self.s, self.log = ai, settings, log
@@ -191,22 +179,21 @@ class ArticleEngine:
         cross = "\n".join("- " + c for c in verification.get("conflicts", [])) or "(çelişki bulunmadı)"
         checks = "\n".join(f"- {c['property']}: {c['year']} ({'Vikipedi metniyle uyumlu' if c['in_wikipedia_text'] else 'Vikipedi metninde geçmiyor'})"
                            for c in verification.get("crosschecks", [])) or "(yok)"
-        def compose(src: str, prev_chars: int, hn: int) -> str:
-            avoid = ""
-            if hints.get("openings") or hints.get("closings") or hints.get("titles"):
-                avoid = ("\nKAÇINILACAK KALIPLAR (önceki makalelerden; bunların dilini, giriş ve kapanış kalıbını "
-                         "KOPYALAMA, benzetme):\n"
-                         + "".join(f"- giriş: {o}\n" for o in hints.get("openings", [])[:hn])
-                         + "".join(f"- kapanış: {c}\n" for c in hints.get("closings", [])[:hn])
-                         + "".join(f"- başlık: {t}\n" for t in hints.get("titles", [])[:max(hn * 2, 2)]))
-            fb = ""
-            if feedback:
-                fb = "\nÖNCEKİ DENEMENİN SORUNLARI (hepsini düzelt, makaleyi baştan eksiksiz JSON olarak döndür):\n" + \
-                     "\n".join(f"- {f}" for f in feedback[:15])
-                if previous and prev_chars > 0:
-                    fb += "\n\nÖNCEKİ DENEME (referans; kopyalamak zorunda değilsin):\n" + \
-                          json.dumps({"title": previous.get("title"), "body": previous.get("body")}, ensure_ascii=False)[:prev_chars]
-            return f"""KATEGORİ: {category['label']} — {category['description']}
+        avoid = ""
+        if hints.get("openings") or hints.get("closings") or hints.get("titles"):
+            avoid = ("\nKAÇINILACAK KALIPLAR (önceki makalelerden; bunların dilini, giriş ve kapanış kalıbını "
+                     "KOPYALAMA, benzetme):\n"
+                     + "".join(f"- giriş: {o}\n" for o in hints.get("openings", [])[:5])
+                     + "".join(f"- kapanış: {c}\n" for c in hints.get("closings", [])[:5])
+                     + "".join(f"- başlık: {t}\n" for t in hints.get("titles", [])[:12]))
+        fb = ""
+        if feedback:
+            fb = "\nÖNCEKİ DENEMENİN SORUNLARI (hepsini düzelt, makaleyi baştan eksiksiz JSON olarak döndür):\n" + \
+                 "\n".join(f"- {f}" for f in feedback[:15])
+            if previous:
+                fb += "\n\nÖNCEKİ DENEME (referans; kopyalamak zorunda değilsin):\n" + \
+                      json.dumps({"title": previous.get("title"), "body": previous.get("body")}, ensure_ascii=False)[:14000]
+        return f"""KATEGORİ: {category['label']} — {category['description']}
 ANLATIM STRATEJİSİ: {category['style']}
 KONU: {dossier['title']}
 HEDEF UZUNLUK: {lo}-{hi} kelime (kesinlikle {self.s['article']['min_words']} kelimenin altına inme; dolgu ekleme, bilgi ekle).
@@ -218,7 +205,7 @@ Bölüm iskeleti:
 {chr(10).join(dossier['outline'][:40])}
 
 Metin:
-{src}
+{dossier['prompt_text']}
 
 === BAĞIMSIZ KANITLAR (akademik/kurumsal; yalnızca bilgiyi desteklemek ve çapraz kontrol için) ===
 {_evidence_text(verification)}
@@ -236,20 +223,6 @@ Kaynak açıklaması: {image.get('description_source') or '-'}
 ÇIKTI ŞEMASI (yalnızca bu JSON):
 {SCHEMA}"""
 
-        src = dossier["prompt_text"]
-        out = compose(src, 14000, 5)
-        budget = int(self.s["ai"].get("max_input_chars") or 0)      # 0 = sınır yok (eski davranış)
-        if budget and len(SYSTEM_WRITER) + len(out) > budget:
-            prev_chars, hn = 14000, 5
-            for prev_chars, hn in ((6000, 3), (2500, 2), (0, 1)):    # önce yardımcı bölümleri küçült
-                out = compose(src, prev_chars, hn)
-                if len(SYSTEM_WRITER) + len(out) <= budget:
-                    break
-            over = len(SYSTEM_WRITER) + len(out) - budget
-            if over > 0:                                              # sonra kaynak metni sınıra sığdır
-                out = compose(_cut(src, max(3000, len(src) - over - 200)), prev_chars, hn)
-        return out
-
     def write(self, **kw) -> dict:
         user = self.build_user_prompt(**kw)
         raw = self.ai.complete_json(SYSTEM_WRITER, user)
@@ -258,13 +231,8 @@ Kaynak açıklaması: {image.get('description_source') or '-'}
     # ------------------------------------------------------------ denetim
     def review(self, *, article: dict, dossier: dict, verification: dict) -> dict:
         text = blocks_to_text(article["body"])
-        src_limit = 30000
-        budget = int(self.s["ai"].get("max_input_chars") or 0)
-        if budget:      # makale metni ve diğer bölümler çıkarıldıktan sonra kalan yer kaynağa ayrılır
-            fixed = len(SYSTEM_REVIEWER) + len(text) + len(_evidence_text(verification)) + 600
-            src_limit = min(src_limit, max(2500, budget - fixed))
         user = f"""KAYNAK DOSYASI (Vikipedi):
-{_cut(dossier['prompt_text'], src_limit)}
+{dossier['prompt_text'][:30000]}
 
 BAĞIMSIZ KANITLAR:
 {_evidence_text(verification)}

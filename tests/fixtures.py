@@ -81,15 +81,8 @@ REVIEW = {"scores": {"factual": 95, "scientific": 94, "language": 94, "naturalne
           "unsupported_claims": [], "issues": [], "verdict": "approve"}
 
 
-# Testler gönderilen config/settings.json'daki AI sağlayıcı seçimine bağlı olmasın (hermetik)
-NEUTRAL_AI = {"provider": "openai", "base_url": "https://api.openai.com/v1", "model": "gpt-4o", "review_model": "",
-              "max_tokens": 8192, "review_max_tokens": 3000, "json_mode": True, "max_input_chars": 0,
-              "fallbacks": [], "fallback_extractive": False}
-
-
 def settings(**over):
     s = load_settings(None, {})
-    s["ai"].update(NEUTRAL_AI)
     s["wikipedia"]["min_source_chars"] = 1500
     s["wikipedia"]["min_page_bytes"] = 1000
     s["http"]["pause"] = 0
