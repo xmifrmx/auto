@@ -723,6 +723,98 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-cografi-kesifler-4064749-6f0136b8": {
+   "wikipedia": {
+    "title": "Bilimde kadınlar zaman çizelgesi",
+    "pageid": 4064749,
+    "url": "https://tr.wikipedia.org/wiki/Bilimde_kad%C4%B1nlar_zaman_%C3%A7izelgesi",
+    "lang": "tr",
+    "revid": 38594126,
+    "page_updated": "2026-11-14T09:38:24Z",
+    "accessed": "2026-11-27T17:18:52Z",
+    "created": "2024-04-02T12:21:16Z",
+    "created_by": "85.97.2.165",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Bilim zaman çizelgeleri",
+     "Kadın bilim insanları"
+    ],
+    "reference_count": 750
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "USING TIMELINE FOR THE STUDIES OF THE PROBLEMS OF INTERNALLY DISPLACED WOMEN",
+     "venue": "Scientific Bulletin of Uzhhorod University Series «Pedagogy Social Work»",
+     "year": 2024,
+     "url": "https://doi.org/10.24144/2524-0609.2024.54.58-62",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Climate for women in climate science: Women scientists and the Intergovernmental Panel on Climate Change",
+     "venue": "Proceedings of the National Academy of Sciences",
+     "year": 2018,
+     "url": "https://doi.org/10.1073/pnas.1710271115",
+     "relevance": 0.67
+    },
+    {
+     "verifier": "openalex",
+     "title": "Pioneering women in nuclear and radiation sciences",
+     "venue": "Radiotherapy and Oncology",
+     "year": 2024,
+     "url": "https://doi.org/10.1016/j.radonc.2024.110374",
+     "relevance": 0.67
+    },
+    {
+     "verifier": "openalex",
+     "title": "Science communication to empower women in science: The case of Brazil",
+     "venue": "Cultures of Science",
+     "year": 2023,
+     "url": "https://doi.org/10.1177/20966083231167960",
+     "relevance": 0.67
+    },
+    {
+     "verifier": "openalex",
+     "title": "Women in the History of Science",
+     "venue": "UCL Discovery (University College London)",
+     "year": 2023,
+     "url": "https://discovery.ucl.ac.uk/id/eprint/10165716/",
+     "relevance": 0.67
+    },
+    {
+     "verifier": "openalex",
+     "title": "Women in radio science: Women in radio science (WIRS): The newest chapter of USNC-URSI",
+     "venue": "URSI Radio Science Bulletin",
+     "year": 2020,
+     "url": "https://doi.org/10.23919/ursirsb.2020.9663136",
+     "relevance": 0.67
+    },
+    {
+     "verifier": "crossref",
+     "title": "Appendix B: Delaware Women’s Suffrage Timeline",
+     "venue": "Votes for Delaware Women",
+     "year": 2021,
+     "url": "https://doi.org/10.36019/9781644532089-011",
+     "relevance": 0.67
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Joseikagakusha by Shigeru Tamura.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Joseikagakusha_by_Shigeru_Tamura.jpg/1280px-Joseikagakusha_by_Shigeru_Tamura.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Joseikagakusha_by_Shigeru_Tamura.jpg",
+    "author": "Shigeru Tamura",
+    "credit": "婦人画報1939年12月号（1939年刊）",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

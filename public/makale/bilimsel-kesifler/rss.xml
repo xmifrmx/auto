@@ -2,14 +2,14 @@
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" xmlns:wpr="https://github.com/wikipedia-premium-rss/ns">
   <channel>
     <title>Wikipedia Premium RSS – Bilimsel Keşifler</title>
-    <link>https://xmifrmx.github.io/auto/makale/bilimsel-kesifler/</link>
+    <link>https://auto.mifrm.workers.dev/makale/bilimsel-kesifler/</link>
     <description>Bilim tarihinin dönüm noktası olan keşifler.</description>
     <language>tr</language>
     <copyright>Makaleler Vikipedi içeriğinden türetilmiştir; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)</copyright>
-    <lastBuildDate>Fri, 27 Nov 2026 13:29:29 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 17:18:52 +0000</lastBuildDate>
     <ttl>360</ttl>
     <generator>wikipedia-premium-rss</generator>
-    <atom:link href="https://xmifrmx.github.io/auto/makale/bilimsel-kesifler/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://auto.mifrm.workers.dev/makale/bilimsel-kesifler/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Genel görelilik: Ansiklopedik Bilgi ve Ayrıntılar</title>
       <link>https://tr.wikipedia.org/wiki/Genel_g%C3%B6relilik</link>

@@ -104,6 +104,14 @@
    "guid": "wpr-buluslar-320389-85d9df6e",
    "last": "2026-11-27T13:29:29Z",
    "attempts": 0
+  },
+  "4064749": {
+   "title": "Bilimde kadınlar zaman çizelgesi",
+   "status": "published",
+   "category": "cografi-kesifler",
+   "guid": "wpr-cografi-kesifler-4064749-6f0136b8",
+   "last": "2026-11-27T17:18:52Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -176,6 +184,18 @@
      "title": "Bilgisayar donanımı tarihi",
      "pageid": 320389,
      "pub": "2026-11-27T13:29:29Z"
+    }
+   ]
+  },
+  "cografi-kesifler": {
+   "count": 1,
+   "last_pub": "2026-11-27T17:18:52Z",
+   "items": [
+    {
+     "guid": "wpr-cografi-kesifler-4064749-6f0136b8",
+     "title": "Bilimde kadınlar zaman çizelgesi",
+     "pageid": 4064749,
+     "pub": "2026-11-27T17:18:52Z"
     }
    ]
   }
