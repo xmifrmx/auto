@@ -8,6 +8,7 @@ Vikipedi (Türkçe) maddelerini araştırıp, bağımsız akademik/kurumsal kayn
 
 ## İçindekiler
 1. [Nasıl çalışır](#nasıl-çalışır)
+   · [Ücretsiz sağlayıcılar](#ücretsiz--alternatif-yapay-zekâ-sağlayıcıları) · [Sorun giderme](#sorun-giderme)
 2. [Kurulum (adım adım)](#kurulum-adım-adım)
 3. [GitHub Secrets ve Variables](#github-secrets-ve-variables)
 4. [GitHub Pages'i etkinleştirme](#github-pagesi-etkinleştirme)
@@ -78,6 +79,29 @@ Her aday konu şu sırayla işlenir; **herhangi bir aşamada başarısız olan k
 | `WIKI_CONTACT` | depo adresi | Wikimedia API'sine gönderilen User-Agent iletişim bilgisi (e-posta/URL önerilir) |
 
 Anthropic için örnek: `AI_PROVIDER=anthropic`, `AI_MODEL=<geçerli model adı>` (`AI_BASE_URL` boş kalabilir).
+
+## Ücretsiz / alternatif yapay zekâ sağlayıcıları
+
+Sistem OpenAI'ye bağlı değildir; OpenAI uyumlu her servisle çalışır. Ücretsiz katmanı olan servislerde **yalnızca Variables ve Secret değişir**, kod aynıdır. Aşağıdaki adresler ve model adları sağlayıcıların belgelerine göre yazıldı, **sınanmadı**; model adlarını sağlayıcının güncel listesinden doğrulayın.
+
+| Sağlayıcı | `AI_PROVIDER` | `AI_BASE_URL` | `AI_MODEL` örneği |
+|---|---|---|---|
+| Google Gemini (ücretsiz katman) | `openai` | `https://generativelanguage.googleapis.com/v1beta/openai` | `gemini-2.5-flash` |
+| Groq (ücretsiz katman) | `openai` | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` |
+| OpenRouter (`:free` modeller) | `openai` | `https://openrouter.ai/api/v1` | sitedeki bir `...:free` model |
+
+`AI_API_KEY` secret'ına o servisin anahtarını yazın. Ücretsiz katmanların dakikalık/günlük sınırları vardır (makale başına 2-6 çağrı yapılır; günde 4 makale genelde sığar). Ücretsiz katmanlarda gönderdiğiniz metnin sağlayıcı tarafından kullanılabileceğini koşullarından kontrol edin. Küçük/ücretsiz modellerde Türkçe kalite ve kaynaktan sapmama oranı düşebilir; kalite kapısı bu yüzden daha çok makaleyi reddedebilir. `AI_REVIEW_MODEL` ile denetçiyi farklı bir modele verebilirsiniz.
+
+## Sorun giderme
+
+| Günlükte gördüğünüz | Anlamı | Çözüm |
+|---|---|---|
+| `AI ön kontrolü başarısız ... HTTP 429` | Hesapta kredi/kota yok ya da istek sınırı aşıldı | Sağlayıcı panelinde faturalandırma/bakiyeyi kontrol edin ya da ücretsiz sağlayıcıya geçin |
+| `... HTTP 401/403` | `AI_API_KEY` yanlış ya da modele erişim yok | Secret'ı yeniden girin, model adını kontrol edin |
+| `... HTTP 404/400 ... model` | Model adı geçersiz | `AI_MODEL` değişkenini düzeltin |
+| `AI_API_KEY tanımlı değil` | Secret eklenmemiş | [Secrets](#github-secrets-ve-variables) adımı |
+
+Çalışma başında küçük bir **ön kontrol** isteği yapılır; anahtar, model veya kota sorunluysa Vikipedi/doğrulama istekleri harcanmadan çalışma hemen durur.
 
 ## GitHub Pages'i etkinleştirme
 
