@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T18:41:29Z",
+   "update_checked": "2026-11-27T19:19:22Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2861,6 +2861,243 @@
     "cautious_points": []
    },
    "content_file": "wpr-ilginc-tarihsel-gercekler-3452862-313331a1.html"
+  },
+  {
+   "guid": "wpr-insanlik-tarihi-228151-45f14432",
+   "category": "insanlik-tarihi",
+   "category_label": "İnsanlık Tarihi",
+   "pageid": 228151,
+   "title": "Türk edebiyatı: Bilinmesi Gerekenler",
+   "summary": "Türk edebiyatı, Türk yazını veya Türk literatürü; Türkçe olarak üretilmiş sözlü ve yazılı metinlerdir. Türk dilinin, Türkiye topraklarında gelişen ilk ürünleri 13. yüzyılın sonu ile 14. yüzyılın başlarına aittir. 19.",
+   "source_title": "Türk edebiyatı",
+   "source_url": "https://tr.wikipedia.org/wiki/T%C3%BCrk_edebiyat%C4%B1",
+   "source_length": 89187,
+   "revid": 38703793,
+   "pub": "2026-11-27T19:19:22Z",
+   "date": "2026-11-27",
+   "seo": {
+    "title": "Türk edebiyatı: Bilinmesi Gerekenler",
+    "seo_title": "Türk edebiyatı: Özet Bilgi",
+    "meta_description": "Türk edebiyatı, Türk yazını veya Türk literatürü; Türkçe olarak üretilmiş sözlü ve yazılı metinlerdir.",
+    "tagline": "Türk edebiyatı, Türk yazını veya Türk literatürü; Türkçe olarak üretilmiş sözlü ve yazılı metinlerdir.",
+    "focus_keyword": "Türk edebiyatı",
+    "related_keywords": [
+     "Anadolu",
+     "Kemal"
+    ],
+    "slug": "turk-edebiyati",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/insanlik-tarihi/turk-edebiyati/",
+    "image_alt": "Türk edebiyatı ile ilgili görsel: Türk Edebiyatı Vakfı",
+    "image_title": "Türk edebiyatı görseli",
+    "image_description": "Türk Edebiyatı Vakfı"
+   },
+   "image": {
+    "file_title": "File:Türk Edebiyatı Vakfı.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/T%C3%BCrk_Edebiyat%C4%B1_Vakf%C4%B1.jpg/1280px-T%C3%BCrk_Edebiyat%C4%B1_Vakf%C4%B1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 568,
+    "mime": "image/jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/T%C3%BCrk_Edebiyat%C4%B1_Vakf%C4%B1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:T%C3%BCrk_Edebiyat%C4%B1_Vakf%C4%B1.jpg",
+    "author": "Yair Haklai",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution_required": true,
+    "description_source": "Türk Edebiyatı Vakfı",
+    "date": "2023-04-14 15:07:36",
+    "url_checked": true
+   },
+   "rights": "“Türk edebiyatı” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 38703793). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "Türk edebiyatı, Türk yazını veya Türk literatürü; Türkçe olarak üretilmiş sözlü ve yazılı metinlerdir.",
+   "closing": "Osmanlı İmparatorluğu'nda Tanzimat'ın ilanından (1839) sonraki siyasi yenileşme devrinden başlayarak edebiyatın dili ve anlatımıyla birlikte halk topluluğuna ulaşma biçimi, amacı, kapsadığı sorunlar da büyük ölçüde değişti.",
+   "word_count": 3026,
+   "score": 98.5,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 4.85,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 7.2,
+    "dogal_anlatim": 5.4,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 4.0,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     548394432455121,
+     357492613942669,
+     779634407676330,
+     783216420545086,
+     251447836833018,
+     126027700529163,
+     440544663917603,
+     373739457185992,
+     664046800519134,
+     297984194914077,
+     327205796995372,
+     627423784923057,
+     269208238261050,
+     679392650498264,
+     1463112879182800,
+     222355041689666,
+     2467273434434,
+     97257809566817,
+     685517755373611,
+     940291423934968,
+     84000270298438,
+     1223207681284489,
+     1767703636151275,
+     1355118584977785,
+     117055784668815,
+     294172227265365,
+     1063265771140616,
+     256133286213389,
+     604610118033270,
+     1719983585027482,
+     274037937190852,
+     329405673397912,
+     584978778522804,
+     527854521748178,
+     672540771773008,
+     555709355914137,
+     436290287411668,
+     636668749572042,
+     638235794084348,
+     235376579420005,
+     171393375999236,
+     1486505051385708,
+     760310937355923,
+     870210602519029,
+     208233268466800,
+     3108329812638201,
+     991662202898578,
+     298392013249656,
+     66839802233532,
+     715503833801766,
+     297566667620350,
+     828242887963189,
+     413593958322252,
+     1928401828040739,
+     29501094660827,
+     469950428954452,
+     329245304143524,
+     790035273008785,
+     479228626785102,
+     19535949696794,
+     1032935473621838,
+     512895680342013,
+     160765624629454,
+     1185976155705288
+    ],
+    "terms": {
+     "edebi": 56,
+     "yuzyi": 46,
+     "turk": 27,
+     "halk": 24,
+     "siiri": 23,
+     "turkc": 21,
+     "anado": 21,
+     "siirl": 20,
+     "asik": 19,
+     "hikay": 19,
+     "sairl": 18,
+     "basla": 17,
+     "olan": 17,
+     "osman": 17,
+     "gelen": 17,
+     "oneml": 17,
+     "yazil": 16,
+     "donem": 16,
+     "soyle": 16,
+     "buyuk": 15,
+     "sulta": 15,
+     "divan": 14,
+     "eski": 14,
+     "anlat": 13,
+     "eserl": 13,
+     "bekta": 13,
+     "arasi": 12,
+     "masal": 12,
+     "gelis": 11,
+     "istan": 11,
+     "asikl": 11,
+     "alevi": 11,
+     "urunl": 10,
+     "bilin": 10,
+     "taraf": 10,
+     "kayna": 10,
+     "yer": 10,
+     "sozlu": 9,
+     "ilk": 9,
+     "etkis": 9,
+     "yasam": 9,
+     "kendi": 9,
+     "temsi": 9,
+     "turki": 8,
+     "19": 8,
+     "iki": 8,
+     "ozell": 8,
+     "kulla": 8,
+     "kabul": 8,
+     "mesne": 8,
+     "kalem": 8,
+     "birco": 8,
+     "zaman": 7,
+     "tanzi": 7,
+     "toplu": 7,
+     "ortay": 7,
+     "dili": 7,
+     "karsi": 7,
+     "uzeri": 7,
+     "kahve": 7,
+     "yazin": 6,
+     "14": 6,
+     "islam": 6,
+     "saray": 6,
+     "cevre": 6,
+     "bati": 6,
+     "calis": 6,
+     "dil": 6,
+     "devri": 6,
+     "bulun": 6,
+     "desta": 6,
+     "oldug": 6,
+     "yasay": 6,
+     "veril": 6,
+     "merke": 6,
+     "tarik": 6,
+     "ornek": 6,
+     "yetis": 6,
+     "16": 6,
+     "azerb": 6
+    },
+    "norm_topic": "turk edebiyati",
+    "norm_title": "turk edebiyati bilinmesi gerekenler"
+   },
+   "update_checked": "2026-11-27T19:19:22Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2007-03-06T12:42:16Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-insanlik-tarihi-228151-45f14432.html"
   }
  ]
 }

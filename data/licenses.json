@@ -1410,6 +1410,121 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-insanlik-tarihi-228151-45f14432": {
+   "wikipedia": {
+    "title": "Türk edebiyatı",
+    "pageid": 228151,
+    "url": "https://tr.wikipedia.org/wiki/T%C3%BCrk_edebiyat%C4%B1",
+    "lang": "tr",
+    "revid": 38703793,
+    "page_updated": "2026-11-25T23:45:35Z",
+    "accessed": "2026-11-27T19:19:22Z",
+    "created": "2007-03-06T12:42:16Z",
+    "created_by": "194.27.149.30",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Türk edebiyatı"
+    ],
+    "reference_count": 78
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Early Mystics in Turkish Literature",
+     "venue": "Routledge eBooks",
+     "year": 2006,
+     "url": "https://doi.org/10.4324/9780203019580",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Essays on Turkish Literature and History",
+     "venue": "BRILL eBooks",
+     "year": 2017,
+     "url": "https://doi.org/10.1163/9789004355767",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The New Era of Turkish Literature and Young Turkish Literature Association",
+     "venue": "Journal of Turkish Studies",
+     "year": 2011,
+     "url": "https://doi.org/10.7827/turkishstudies.1664",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Turkish Literature as World Literature",
+     "venue": "Bloomsbury Academic eBooks",
+     "year": 2021,
+     "url": "https://doi.org/10.5040/9781501358043",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "On Histories of Turkish Literature",
+     "venue": "Türkiye Araştırmaları Literatür Dergisi",
+     "year": 2007,
+     "url": "https://dergipark.org.tr/tr/pub/talid/issue/43481/530716",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Globalization and Turkish literature",
+     "venue": "Kultura",
+     "year": 2013,
+     "url": "https://doi.org/10.5937/kultura1338061m",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "THE MOVEMENT OF THE TURKISH LITERATURE",
+     "venue": "Knowledge International Journal",
+     "year": 2018,
+     "url": "https://doi.org/10.35120/kij28072367a",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Turkish Literature A Bio-Bibliographical Survey: Section III: Moslim Central-Asian Turkish Literature",
+     "venue": "BRILL eBooks",
+     "year": 1969,
+     "url": "https://doi.org/10.1163/9789004646360",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Türk edebiyatı tarihi",
+     "venue": "Türk Tarih Kurumu Basımevi eBooks",
+     "year": 1988,
+     "url": "http://ci.nii.ac.jp/ncid/BA63549113",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Türk Edebiyatı Tarihine Bir Katkı Olarak Modern Türk Edebiyatı",
+     "venue": "SÖYLEM Filoloji Dergisi",
+     "year": 2018,
+     "url": "https://doi.org/10.29110/soylemdergi.404813",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Türk Edebiyatı Vakfı.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/T%C3%BCrk_Edebiyat%C4%B1_Vakf%C4%B1.jpg/1280px-T%C3%BCrk_Edebiyat%C4%B1_Vakf%C4%B1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:T%C3%BCrk_Edebiyat%C4%B1_Vakf%C4%B1.jpg",
+    "author": "Yair Haklai",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
