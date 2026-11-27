@@ -170,6 +170,7 @@ Ayrıca **Settings → Actions → General → Workflow permissions** altında *
 | Bilimsel Keşifler | `makale/bilimsel-kesifler/rss.xml` | `https://KULLANICI.github.io/REPOSITORY/makale/bilimsel-kesifler/rss.xml` |
 | Önemli Olaylar | `makale/onemli-olaylar/rss.xml` | `https://KULLANICI.github.io/REPOSITORY/makale/onemli-olaylar/rss.xml` |
 | İlginç Tarihsel Gerçekler | `makale/ilginc-tarihsel-gercekler/rss.xml` | `https://KULLANICI.github.io/REPOSITORY/makale/ilginc-tarihsel-gercekler/rss.xml` |
+| Rüya Tabirleri | `makale/ruya-tabirleri/rss.xml` | `https://KULLANICI.github.io/REPOSITORY/makale/ruya-tabirleri/rss.xml` |
 
 ## Ayarlar
 

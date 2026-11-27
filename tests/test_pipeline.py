@@ -424,7 +424,7 @@ class ConfigTests(unittest.TestCase):
         slugs = [c["slug"] for c in config.load_categories(REPO)]
         required = """bilim teknoloji uzay-astronomi tarih antik-uygarliklar arkeoloji cografya doga hayvanlar insanlik-tarihi buluslar
                       muhendislik mimari kultur-sanat mitoloji biyografiler cografi-kesifler tarihi-yapilar dunya-mirasi bilimsel-kesifler
-                      onemli-olaylar ilginc-tarihsel-gercekler""".split()
+                      onemli-olaylar ilginc-tarihsel-gercekler ruya-tabirleri""".split()
         self.assertEqual(sorted(slugs), sorted(required))
 
 

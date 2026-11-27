@@ -516,6 +516,34 @@
     "crossref",
     "loc"
    ]
+  },
+  {
+   "slug": "ruya-tabirleri",
+   "label": "Rüya Tabirleri",
+   "description": "Rüyanın ve rüya yorumculuğunun tarihi, kültürel gelenekleri, psikolojisi ve bilimsel araştırmaları.",
+   "style": "Rüya tabirini kehanet ya da kesin bilgi gibi sunma: geleneği (antik dönem, İslam kültürü, psikanaliz vb.) kaynaklarda anlatıldığı kadarıyla ve kime ait olduğunu belirterek aktar; bilimsel bulguları gelenekten ayrı ve temkinle ver; kaynakta bulunmayan 'şu rüya şu anlama gelir' türü yorumlar ekleme.",
+   "search_queries": [
+    "rüya",
+    "rüya yorumu",
+    "rüyaların yorumu",
+    "rüya tabiri geleneği",
+    "İbn Sirin",
+    "Artemidoros",
+    "Sigmund Freud",
+    "Carl Gustav Jung",
+    "REM uykusu",
+    "kabus",
+    "bilinçli rüya",
+    "uyku bilimi"
+   ],
+   "seed_categories": [
+    "Rüya",
+    "Uyku"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref"
+   ]
   }
  ]
 }
