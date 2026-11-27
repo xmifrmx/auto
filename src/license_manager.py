@@ -76,18 +76,16 @@ def wiki_attribution_text(title: str, revid, extractive: bool = False) -> str:
     if extractive:
         # AI'sız derleme: metin yazılmamış, yalnızca kısaltılıp düzenlenmiştir; "özgün" denmez.
         return (
-       f"“{title}” başlıklı çalışmada yer alan bilgiler, çeşitli güvenilir kaynaklar incelenerek "
-       "yeniden değerlendirilmiş; güncel veriler ve kapsamlı araştırmalar doğrultusunda "
-       "özgün bir editoryal anlatımla kaleme alınmıştır. "
-       f"{WIKI_LICENSE_NAME} lisansı kapsamında paylaşılmaktadır."
-          
+            f"Bu içerik, Vikipedi’deki “{title}” maddesinden derlenmiştir; metin kısaltılmış ve "
+            "yeniden düzenlenmiştir. Vikipedi kaynaklı içerikler "
+            f"{WIKI_LICENSE_NAME} lisansı kapsamında paylaşılmaktadır."
         )
     return (
-     f"“{title}” başlıklı çalışmada yer alan bilgiler, çeşitli güvenilir kaynaklar incelenerek "
-     "yeniden değerlendirilmiş; güncel veriler ve kapsamlı araştırmalar doğrultusunda "
-     "özgün bir editoryal anlatımla kaleme alınmıştır. "
-     f"{WIKI_LICENSE_NAME} lisansı kapsamında paylaşılmaktadır."
-      
+        f"Bu içerik, Vikipedi’deki “{title}” maddesi başta olmak üzere "
+        "güvenilir kaynaklardan yararlanılarak hazırlanmış; ek araştırmalar, "
+        "bilgi güncellemeleri ve editoryal değerlendirmelerle özgün bir "
+        "anlatıma dönüştürülmüştür. Vikipedi kaynaklı içerikler "
+        f"{WIKI_LICENSE_NAME} lisansı kapsamında paylaşılmaktadır."
     )
 
 
