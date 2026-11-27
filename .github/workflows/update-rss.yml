@@ -2,7 +2,7 @@ name: Wikipedia Premium RSS
 
 on:
   schedule:
-    - cron: "17 */6 * * *"        # her 6 saatte bir (00:17, 06:17, 12:17, 18:17 UTC)
+    - cron: "17 */2 * * *"        # iki saatte bir (günde 12 çalışma); her çalışma kategori kotasını tamamlamaya devam eder
   workflow_dispatch:
     inputs:
       count:
@@ -31,7 +31,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -47,18 +47,12 @@ jobs:
 
       - name: Makale üret ve RSS dosyalarını yayına hazırla
         id: gen
+        # Üretim hatası önceki geçerli RSS'lerin yayınını engellemesin; hata aşağıda ayrıca raporlanır
+        continue-on-error: true
         env:
-          # Gizli anahtar YALNIZCA Secrets'tan gelir; kodda/loglarda yer almaz
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          # Yapay zekâ KULLANILMAZ: yalnızca Vikipedi API'si (derleme modu). API anahtarı gerekmez.
+          AI_PROVIDER: none
           # Değiştirilebilir ayarlar (Settings → Secrets and variables → Actions → Variables)
-          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
-          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
-          AI_MODEL: ${{ vars.AI_MODEL }}
-          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
-          AI_TEMPERATURE: ${{ vars.AI_TEMPERATURE }}
-          AI_MAX_TOKENS: ${{ vars.AI_MAX_TOKENS }}
-          DAILY_LIMIT: ${{ vars.DAILY_LIMIT }}
-          ARTICLES_PER_RUN: ${{ vars.ARTICLES_PER_RUN }}
           FEED_ITEMS: ${{ vars.FEED_ITEMS }}
           MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE }}
           MIN_INDEPENDENT_SOURCES: ${{ vars.MIN_INDEPENDENT_SOURCES }}
@@ -76,21 +70,48 @@ jobs:
           python -m src.pipeline "${ARGS[@]}" 2>&1 | tee logs/run.log
 
       - name: Kayıtları ve RSS dosyalarını depoya işle
+        id: save
         if: always() && steps.gen.conclusion != 'skipped'
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data public
-          if git diff --cached --quiet; then
-            echo "Değişiklik yok."
-          else
-            git commit -m "chore: RSS ve kayıt güncellemesi [skip ci]"
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
-            git push
+          # Bu çalışmanın ürettiği kayıtlar yedeklenir; her denemede depodaki en güncel duruma üzerine uygulanır.
+          # Rebase/merge kullanılmaz: data/ ve rss.xml dosyalarında çakışma oluşması mümkün değildir.
+          SNAP="$(mktemp -d)"
+          cp -a data "$SNAP/data"
+          cp -a public "$SNAP/public"
+          pushed=0
+          for attempt in 1 2 3 4 5; do
+            git fetch --quiet origin "$BRANCH"
+            git reset --hard --quiet "origin/$BRANCH"
+            rm -rf data
+            cp -a "$SNAP/data" data
+            mkdir -p public
+            cp -a "$SNAP/public/." public/
+            git add -A data public
+            if git diff --cached --quiet; then
+              echo "Değişiklik yok."
+              pushed=1
+              break
+            fi
+            git commit --quiet -m "chore: RSS ve kayıt güncellemesi [skip ci]"
+            if git push origin "HEAD:$BRANCH"; then
+              pushed=1
+              break
+            fi
+            echo "Push reddedildi (deneme $attempt/5); yeniden denenecek."
+            sleep $((attempt * 5))
+          done
+          if [ "$pushed" != "1" ]; then
+            echo "::error::Kayıtlar 5 denemede depoya işlenemedi."
+            exit 1
           fi
 
       - name: Hata kayıtlarını yükle
-        if: failure()
+        if: always() && steps.gen.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: hata-kayitlari
@@ -99,12 +120,19 @@ jobs:
             data/failed_jobs.json
           if-no-files-found: ignore
 
-      # Yalnızca başarılı çalışmada yayınla: başarısız çalışma önceki geçerli RSS'leri bozmaz
+      # Kayıtlar depoya işlendiyse yayınla: RSS'ler yazılmadan önce doğrulanır, başarısız üretim önceki geçerli RSS'leri bozmaz
       - uses: actions/configure-pages@v5
+        if: always() && steps.save.outcome == 'success'
 
       - uses: actions/upload-pages-artifact@v3
+        if: always() && steps.save.outcome == 'success'
         with:
           path: public
+
+      - name: Üretim sonucunu bildir
+        if: always() && steps.gen.outcome == 'failure'
+        run: |
+          echo "::warning::Makale üretimi hata verdi (ayrıntı için çalışma günlüğüne ve hata-kayitlari çıktısına bakın). Mevcut geçerli RSS dosyaları yayınlandı."
 
   deploy:
     needs: build
