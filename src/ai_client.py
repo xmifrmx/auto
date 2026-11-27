@@ -5,7 +5,7 @@ Sağlayıcılar:
                 uç noktası, yerel sunucular ...). base_url + model ayardan gelir.
 * anthropic  -> Anthropic Messages API.
 
-API anahtarı yalnızca AI_API_KEY ortam değişkeninden okunur (Actions: GITHUB_TOKEN; yerel: PAT/servis anahtarı). Anahtar yoksa AiConfigError atılır;
+API anahtarı yalnızca AI_API_KEY ortam değişkeninden (GitHub Secrets) okunur. Anahtar yoksa AiConfigError atılır;
 hiçbir koşulda sahte/yedek içerik üretilmez. Kesilmiş (max_tokens) ya da geçersiz JSON çıktısı hata sayılır.
 """
 from __future__ import annotations
@@ -72,9 +72,8 @@ class AiClient:
         if self.provider not in ("openai", "anthropic"):
             raise AiConfigError(f"bilinmeyen AI_PROVIDER: {self.provider} (openai | anthropic)")
         if not self.key:
-            raise AiConfigError("AI_API_KEY tanımlı değil. GitHub Actions'ta workflow AI_API_KEY değişkenini "
-                                "github.token ile vermeli; yerel çalıştırmada .env/ortam değişkenine token ekleyin. "
-                                "Sahte içerik üretilmeyecek.")
+            raise AiConfigError("AI_API_KEY tanımlı değil. Settings → Secrets and variables → Actions → "
+                                "New repository secret ile ekleyin. Sahte içerik üretilmeyecek.")
         base = str(self.cfg["base_url"]).rstrip("/")
         if not base.startswith(("https://", "http://localhost", "http://127.0.0.1")):
             raise AiConfigError("AI_BASE_URL https:// ile başlamalı")

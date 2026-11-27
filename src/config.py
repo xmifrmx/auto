@@ -1,7 +1,7 @@
 """Ayarların yüklenmesi.
 
 Öncelik sırası: varsayılanlar  <  config/settings.json  <  ortam değişkenleri.
-API anahtarı ASLA ayar dosyasından okunmaz; AI_API_KEY ortam değişkeninden gelir (Actions: GITHUB_TOKEN; yerel: PAT/servis anahtarı).
+API anahtarı ASLA ayar dosyasından okunmaz; yalnızca AI_API_KEY ortam değişkeninden (GitHub Secrets) gelir.
 """
 from __future__ import annotations
 

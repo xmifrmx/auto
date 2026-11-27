@@ -55,9 +55,11 @@ Her aday konu şu sırayla işlenir; **herhangi bir aşamada başarısız olan k
 
 **Settings → Secrets and variables → Actions**
 
-**GitHub Actions için Secret eklemek gerekmez.** Varsayılan iş akışı GitHub Models erişimini `models: read` izni ve yerleşik `${{ github.token }}` ile sağlar.
+**Secret (zorunlu)**
 
-Yerel bilgisayarda veya farklı bir AI sağlayıcısıyla çalıştırırken `AI_API_KEY` ortam değişkenine GitHub Models için `Models: Read` yetkili PAT ya da kullandığınız sağlayıcının API anahtarını verin. **Token'ı kaynak koda, ayar dosyasına veya herkese açık dosyalara yazmayın.** Tanımlı değilse sistem hata verir ve sahte içerik üretmez.
+| Ad | Açıklama |
+|---|---|
+| `AI_API_KEY` | Yapay zekâ sağlayıcısının API anahtarı. **Kaynak koda, ayar dosyasına veya loglara yazılmaz.** Tanımlı değilse sistem hata verir ve sahte içerik üretmez. |
 
 **Variables (isteğe bağlı; boşsa `config/settings.json` değerleri geçerlidir)**
 
@@ -89,10 +91,6 @@ Sistem OpenAI'ye bağlı değildir; OpenAI uyumlu her servisle çalışır. Ücr
 | OpenRouter (`:free` modeller) | `openai` | `https://openrouter.ai/api/v1` | sitedeki bir `...:free` model |
 
 `AI_API_KEY` secret'ına o servisin anahtarını yazın. Ücretsiz katmanların dakikalık/günlük sınırları vardır (makale başına 2-6 çağrı yapılır; günde 4 makale genelde sığar). Ücretsiz katmanlarda gönderdiğiniz metnin sağlayıcı tarafından kullanılabileceğini koşullarından kontrol edin. Küçük/ücretsiz modellerde Türkçe kalite ve kaynaktan sapmama oranı düşebilir; kalite kapısı bu yüzden daha çok makaleyi reddedebilir. `AI_REVIEW_MODEL` ile denetçiyi farklı bir modele verebilirsiniz.
-
-## GitHub Models (GitHub Actions)
-
-Bu depodaki varsayılan workflow, `permissions` altında `models: read` iznini açar ve `AI_API_KEY` olarak `${{ github.token }}` kullanır. Bu nedenle GitHub Actions'ta kişisel erişim token'ı (PAT) veya `AI_API_KEY` Secret'ı oluşturmanız gerekmez. Model ve uç nokta workflow ortam değişkenlerinde ayarlanır. Yerel bilgisayarda çalıştırırken GitHub hesabınızdan `Models: Read` yetkili bir token oluşturup `AI_API_KEY` ortam değişkenine vermeniz gerekir.
 
 ## AI'sız (derleme) mod
 
