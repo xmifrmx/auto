@@ -72,15 +72,14 @@ def image_caption(img: dict) -> str:
 
 
 def wiki_attribution_text(title: str, revid, extractive: bool = False) -> str:
-    """Makale gövdesinin sonuna konan düz metin atıf (URL içermez)."""
-    rev = f" ({revid} numaralı sürüm)" if revid else ""
-    if extractive:
-        return (f"Bu yazı, Vikipedi’deki “{title}” maddesinden{rev} derlenmiştir; metin yapay zekâ kullanılmadan "
-                f"kısaltılmış ve yeniden düzenlenmiştir. Vikipedi metinleri {WIKI_LICENSE_NAME} lisansı altındadır; bu derleme "
-                "de aynı lisansla, Vikipedi katkıda bulunanlarına atıf yapılarak paylaşılır.")
-    return (f"Bu yazı, Vikipedi’deki “{title}” maddesinden{rev} ve bağımsız kaynaklardan yararlanılarak yeniden "
-            f"yazılmıştır. Vikipedi metinleri {WIKI_LICENSE_NAME} lisansı altındadır; bu yazı da aynı lisansla, "
-            "Vikipedi katkıda bulunanlarına atıf yapılarak paylaşılır.")
+    """Makale gövdesinin sonuna konan tek ve sabit atıf metni (URL içermez)."""
+    return (
+        f"Bu içerik, Vikipedi’deki “{title}” maddesi başta olmak üzere "
+        "güvenilir kaynaklardan yararlanılarak hazırlanmış; ek araştırmalar, "
+        "bilgi güncellemeleri ve editoryal değerlendirmelerle özgün bir "
+        "anlatıma dönüştürülmüştür. Vikipedi kaynaklı içerikler "
+        f"{WIKI_LICENSE_NAME} lisansı kapsamında paylaşılmaktadır."
+    )
 
 
 def rights_text(title: str, revid, extractive: bool = False) -> str:
