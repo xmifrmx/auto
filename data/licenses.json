@@ -815,6 +815,124 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-cografya-27045-f98c8289": {
+   "wikipedia": {
+    "title": "İstanbul Boğazı",
+    "pageid": 27045,
+    "url": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Bo%C4%9Faz%C4%B1",
+    "lang": "tr",
+    "revid": 38613003,
+    "page_updated": "2026-11-16T22:42:54Z",
+    "accessed": "2026-11-27T17:24:21Z",
+    "created": "2005-11-15T01:20:02Z",
+    "created_by": "81.213.244.12",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Karadeniz'deki boğazlar",
+     "Türkiye'deki Önemli Kuş Alanları",
+     "İstanbul Boğazı",
+     "İstanbul ilindeki yeryüzü şekilleri"
+    ],
+    "reference_count": 380
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "BOSPORUS: STRAIT TALKS",
+     "venue": "Current Digest of the Russian Press The",
+     "year": 2025,
+     "url": "https://doi.org/10.21557/dsp.106313727",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Bosporus Strait: A Special Place in the History of Oceanography",
+     "venue": "Oceanography",
+     "year": 2005,
+     "url": "https://doi.org/10.5670/oceanog.2005.38",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The effect of Bosporus strait on mesoscale variability in the Black Sea basin",
+     "venue": "Ocean Dynamics",
+     "year": 2026,
+     "url": "https://doi.org/10.1007/s10236-026-01846-z",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The characteristics of bottom relief of Bosporus strait",
+     "venue": "INSTITUTIONAL REPOSITORY OF ODESSA NATIONAL UNIVERSITY NAMED I.I. Mechnykova (Odesa I.I.Mechnikov National University)",
+     "year": 2020,
+     "url": "https://dspace.onu.edu.ua/handle/123456789/33425",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Ecological characteristic of water in the Eastern Bosporus Strait by oxygen parameters",
+     "venue": "Izvestiya TINRO",
+     "year": 2015,
+     "url": "https://doi.org/10.26428/1606-9919-2015-181-161-168",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Construction of Bosporus Strait undersea railway tunnel",
+     "venue": "Japanese railway engineering",
+     "year": 2014,
+     "url": "https://trid.trb.org/view/1333690",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Russian Oil Ships Stuck in Bosporus Strait Traffic Jam",
+     "venue": "",
+     "year": 2005,
+     "url": "https://connections-qj.org/article/russian-oil-ships-stuck-bosporus-strait-traffic-jam",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Water Characteristic of Eastern Bosporus Strait, Peter the Great Gulf, by Oxygen Indices",
+     "venue": "Water Resources",
+     "year": 2018,
+     "url": "https://doi.org/10.1134/s0097807818010098",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Pontus, Bithynia and the Bosporus",
+     "venue": "The Annual of the British School at Athens",
+     "year": 1918,
+     "url": "https://doi.org/10.1017/s0068245400009825",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Bridge across the Bosporus",
+     "venue": "Johns Hopkins University Press eBooks",
+     "year": 2019,
+     "url": "https://doi.org/10.1353/book.71584",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Istanbul and Bosporus big.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Istanbul_and_Bosporus_big.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Istanbul_and_Bosporus_big.jpg",
+    "author": "Astronaut photograph ISS008-E-21752",
+    "credit": "NASA Earth Observatory http://earthobservatory.nasa.gov/Newsroom/NewImages/images.php3?img_id=16539",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

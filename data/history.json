@@ -112,6 +112,14 @@
    "guid": "wpr-cografi-kesifler-4064749-6f0136b8",
    "last": "2026-11-27T17:18:52Z",
    "attempts": 0
+  },
+  "27045": {
+   "title": "İstanbul Boğazı",
+   "status": "published",
+   "category": "cografya",
+   "guid": "wpr-cografya-27045-f98c8289",
+   "last": "2026-11-27T17:24:21Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -196,6 +204,18 @@
      "title": "Bilimde kadınlar zaman çizelgesi",
      "pageid": 4064749,
      "pub": "2026-11-27T17:18:52Z"
+    }
+   ]
+  },
+  "cografya": {
+   "count": 1,
+   "last_pub": "2026-11-27T17:24:21Z",
+   "items": [
+    {
+     "guid": "wpr-cografya-27045-f98c8289",
+     "title": "İstanbul Boğazı Hakkında Kapsamlı Bilgi",
+     "pageid": 27045,
+     "pub": "2026-11-27T17:24:21Z"
     }
    ]
   }
