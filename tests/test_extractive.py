@@ -121,7 +121,7 @@ class PipelineExtractiveTests(unittest.TestCase):
         self.assertGreaterEqual(a["word_count"], 700)
         self.assertGreaterEqual(a["score"], 90)
         feed = read(os.path.join(self.root, "public", "makale", CAT, "rss.xml"))
-        self.assertIn("özgün bir anlatıma dönüştürülmüştür", feed)
+        self.assertIn("derlenmiştir", feed)
         self.assertNotIn("yeniden yazılmıştır", feed)
         self.assertIn("derleme; özgün yazım değildir", feed)
         self.assertEqual(validate_html(read(os.path.join(self.root, "data", "content", a["content_file"]))), [])
