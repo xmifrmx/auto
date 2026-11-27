@@ -1,0 +1,521 @@
+{
+ "categories": [
+  {
+   "slug": "bilim",
+   "label": "Bilim",
+   "description": "Bilimin temel kavramları, yasaları, teorileri ve bilim insanlarının çalışmaları.",
+   "style": "Bilimsel ve açıklayıcı bir anlatım kur: kavramı önce somut bir örnekle tanıt, sonra çalışma ilkesini ve kanıtları adım adım ver; kesin olmayan noktaları temkinle belirt.",
+   "search_queries": [
+    "fizik yasası",
+    "kimyasal element tarihi",
+    "biyoloji keşfi",
+    "bilimsel teori",
+    "matematik teoremi",
+    "jeoloji olgusu",
+    "bilimsel yöntem tarihi",
+    "enerji ve madde"
+   ],
+   "seed_categories": [
+    "Fizik"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "teknoloji",
+   "label": "Teknoloji",
+   "description": "Teknolojilerin gelişimi, çalışma biçimleri ve toplumsal etkileri.",
+   "style": "Teknik ama herkesin anlayacağı bir dille yaz: teknolojinin ortaya çıkış nedenini, çalışma mantığını ve toplumsal etkisini dengeli ele al; pazarlama diline kaçma.",
+   "search_queries": [
+    "bilgisayar tarihi",
+    "internetin gelişimi",
+    "yarı iletken teknolojisi",
+    "haberleşme teknolojisi",
+    "robotik",
+    "enerji teknolojisi",
+    "bilgisayar mimarisi",
+    "dijital teknoloji tarihi"
+   ],
+   "seed_categories": [
+    "Teknoloji"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "uzay-astronomi",
+   "label": "Uzay ve Astronomi",
+   "description": "Gezegenler, yıldızlar, uzay görevleri ve evrenin işleyişi.",
+   "style": "Bilimsel ve teknik bir yaklaşım kullan: ölçeği, mesafeleri ve gözlem yöntemlerini kaynaktaki verilerle anlat; görevlerde kronolojiyi ve mühendislik zorluklarını öne çıkar.",
+   "search_queries": [
+    "gezegen",
+    "uzay aracı görevi",
+    "yıldız türü",
+    "galaksi",
+    "teleskop gözlemevi",
+    "Güneş Sistemi uydusu",
+    "kozmoloji",
+    "astronot"
+   ],
+   "seed_categories": [
+    "Astronomi"
+   ],
+   "verifiers": [
+    "openalex",
+    "nasa",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "tarih",
+   "label": "Tarih",
+   "description": "Dünya ve Türk tarihinden dönemler, devletler ve süreçler.",
+   "style": "Tarihsel bir anlatım kur: nedenleri, dönüm noktalarını ve sonuçlarını kronolojik ve açıklayıcı biçimde işle; tarihçiler arasındaki görüş ayrılıklarını belirt.",
+   "search_queries": [
+    "tarihte devlet",
+    "imparatorluk tarihi",
+    "orta çağ tarihi",
+    "yakın çağ tarihi",
+    "Osmanlı tarihi",
+    "Roma tarihi",
+    "Bizans tarihi",
+    "savaş ve antlaşma"
+   ],
+   "seed_categories": [
+    "Tarih"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref",
+    "loc"
+   ]
+  },
+  {
+   "slug": "antik-uygarliklar",
+   "label": "Antik Uygarlıklar",
+   "description": "Eski çağ uygarlıkları, kültürleri ve mirasları.",
+   "style": "Tarihsel ve arkeolojik bir anlatım taşı: uygarlığın coğrafyasını, toplumsal düzenini ve maddi kalıntılarını kanıtlara dayanarak anlat; kesin olmayan tarihleri temkinli yaz.",
+   "search_queries": [
+    "antik uygarlık",
+    "Mezopotamya uygarlığı",
+    "Antik Mısır",
+    "Antik Yunan",
+    "Hitit uygarlığı",
+    "Etrüsk uygarlığı",
+    "Fenikeliler",
+    "Maya uygarlığı"
+   ],
+   "seed_categories": [
+    "Antik Mısır"
+   ],
+   "verifiers": [
+    "openalex",
+    "met",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "arkeoloji",
+   "label": "Arkeoloji",
+   "description": "Kazılar, buluntular ve arkeolojik yöntemler.",
+   "style": "Arkeolojik bir anlatım kur: buluntunun ortaya çıkış hikâyesini, tarihlendirme yöntemlerini ve yorum tartışmalarını ayır; yorum ile bulguyu karıştırma.",
+   "search_queries": [
+    "arkeolojik alan",
+    "arkeolojik kazı",
+    "höyük",
+    "antik kent kalıntıları",
+    "arkeolojik buluntu",
+    "tarih öncesi yerleşim",
+    "nekropol",
+    "arkeolojik tarihlendirme"
+   ],
+   "seed_categories": [
+    "Arkeoloji"
+   ],
+   "verifiers": [
+    "openalex",
+    "met",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "cografya",
+   "label": "Coğrafya",
+   "description": "Yeryüzü şekilleri, iklim, ülkeler ve bölgeler.",
+   "style": "Mekânsal bir anlatım kur: konumu, fiziki özellikleri, iklimi ve insan ilişkisini somut verilerle işle; haritayı zihinde canlandıracak betimlemeler kullan.",
+   "search_queries": [
+    "dağ silsilesi",
+    "nehir havzası",
+    "göl",
+    "ada",
+    "çöl",
+    "iklim bölgesi",
+    "plato ve ova",
+    "körfez ve boğaz"
+   ],
+   "seed_categories": [
+    "Coğrafya"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "doga",
+   "label": "Doğa",
+   "description": "Ekosistemler, doğa olayları ve doğal çevre.",
+   "style": "Gözleme dayalı, canlı ama bilimsel bir anlatım kur: ekosistemin işleyişini, tehditleri ve koruma çabalarını kaynaktaki verilerle anlat.",
+   "search_queries": [
+    "ekosistem",
+    "orman türü",
+    "doğa olayı",
+    "volkan",
+    "mercan resifi",
+    "milli park",
+    "iklim değişikliği etkisi",
+    "biyoçeşitlilik"
+   ],
+   "seed_categories": [
+    "Doğa"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "hayvanlar",
+   "label": "Hayvanlar",
+   "description": "Hayvan türleri, davranışları ve yaşam alanları.",
+   "style": "Doğa belgeseli netliğinde yaz: türün özelliklerini, davranışını, beslenmesini ve korunma durumunu sınıflandırma bilgisine dayanarak anlat; abartılı sıfatlardan kaçın.",
+   "search_queries": [
+    "memeli hayvan türü",
+    "kuş türü",
+    "sürüngen",
+    "deniz canlısı",
+    "böcek",
+    "nesli tükenmekte olan tür",
+    "balina",
+    "yırtıcı hayvan"
+   ],
+   "seed_categories": [
+    "Hayvanlar"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "insanlik-tarihi",
+   "label": "İnsanlık Tarihi",
+   "description": "İnsanın evrimi, toplumların ve medeniyetin gelişimi.",
+   "style": "Uzun soluklu ve bağlam kuran bir anlatım kur: gelişmeleri neden-sonuç zinciri içinde, farklı toplumları karşılaştırarak ele al.",
+   "search_queries": [
+    "insanın evrimi",
+    "neolitik devrim",
+    "yazının icadı",
+    "tarım devrimi",
+    "şehirleşme tarihi",
+    "ticaret yolları",
+    "sanayi devrimi",
+    "göç tarihi"
+   ],
+   "seed_categories": [
+    "İnsanlık tarihi"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref",
+    "loc"
+   ]
+  },
+  {
+   "slug": "buluslar",
+   "label": "Buluşlar",
+   "description": "Dünyayı değiştiren icatlar ve mucitler.",
+   "style": "Buluşun hikâyesini anlat: ihtiyacı, mucidi, denemeleri, patent/ilk uygulama tarihlerini ve sonraki etkisini doğrulanmış verilerle ver; mit ile gerçeği ayır.",
+   "search_queries": [
+    "icat",
+    "buluş tarihi",
+    "mucit",
+    "matbaa",
+    "buhar makinesi",
+    "elektrik motoru",
+    "telgraf",
+    "fotoğraf makinesinin icadı"
+   ],
+   "seed_categories": [
+    "Buluşlar"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref",
+    "loc"
+   ]
+  },
+  {
+   "slug": "muhendislik",
+   "label": "Mühendislik",
+   "description": "Mühendislik projeleri, yapılar ve teknik çözümler.",
+   "style": "Teknik ayrıntıyı sadeleştirerek anlat: sorunu, tasarım kararlarını, malzeme ve yöntemleri ve ölçüleri kaynaktaki verilerle ver.",
+   "search_queries": [
+    "köprü mühendisliği",
+    "baraj",
+    "tünel",
+    "mühendislik projesi",
+    "demiryolu hattı",
+    "kanal inşaatı",
+    "gökdelen yapım tekniği",
+    "hidroelektrik santral"
+   ],
+   "seed_categories": [
+    "Mühendislik"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "mimari",
+   "label": "Mimari",
+   "description": "Mimari üsluplar, mimarlar ve ünlü yapılar.",
+   "style": "Mekân ve biçim odaklı bir anlatım kur: üslubu, planı, malzemeyi ve mimarın yaklaşımını betimle; dönemin bağlamını ekle.",
+   "search_queries": [
+    "mimari üslup",
+    "Gotik mimari",
+    "Osmanlı mimarisi",
+    "mimar Sinan",
+    "Bizans mimarisi",
+    "modern mimari",
+    "kubbe",
+    "katedral"
+   ],
+   "seed_categories": [
+    "Mimarlık"
+   ],
+   "verifiers": [
+    "openalex",
+    "met",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "kultur-sanat",
+   "label": "Kültür ve Sanat",
+   "description": "Sanat akımları, sanatçılar, edebiyat ve müzik.",
+   "style": "Edebi ve kültürel bir duyarlılıkla yaz: eseri ve sanatçıyı bağlamı içinde yorumla, ama yorumları kaynaktaki görüşlere dayandır.",
+   "search_queries": [
+    "sanat akımı",
+    "ressam",
+    "heykeltıraş",
+    "edebiyat eseri",
+    "müzik geleneği",
+    "tiyatro tarihi",
+    "sinema tarihi",
+    "müze koleksiyonu"
+   ],
+   "seed_categories": [
+    "Sanat"
+   ],
+   "verifiers": [
+    "openalex",
+    "met",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "mitoloji",
+   "label": "Mitoloji",
+   "description": "Mitler, tanrılar ve efsaneler.",
+   "style": "Mit anlatısını canlı ama ölçülü aktar; kaynakların (antik yazarlar, farklı rivayetler) arasındaki farkları açıkça belirt, mitleri tarihsel gerçekmiş gibi sunma.",
+   "search_queries": [
+    "mitoloji",
+    "Yunan mitolojisi",
+    "Roma mitolojisi",
+    "Mısır mitolojisi",
+    "İskandinav mitolojisi",
+    "Mezopotamya mitolojisi",
+    "destan",
+    "efsanevi yaratık"
+   ],
+   "seed_categories": [
+    "Mitoloji"
+   ],
+   "verifiers": [
+    "openalex",
+    "met",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "biyografiler",
+   "label": "Biyografiler",
+   "description": "Tarihe damga vurmuş kişilerin yaşam öyküleri.",
+   "style": "Kişinin yaşamındaki dönüm noktalarını doğal bir hikâye akışıyla anlat; doğum/ölüm tarihlerini ve görevleri kaynaklara göre doğru ver, söylentileri ve doğrulanamayanları ayır.",
+   "search_queries": [
+    "bilim insanı biyografisi",
+    "mucit hayatı",
+    "filozof",
+    "hükümdar",
+    "kâşif hayatı",
+    "matematikçi",
+    "mimar biyografisi",
+    "yazar hayatı"
+   ],
+   "seed_categories": [
+    "Biyografiler"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref",
+    "loc"
+   ]
+  },
+  {
+   "slug": "cografi-kesifler",
+   "label": "Coğrafi Keşifler",
+   "description": "Keşif seferleri, kâşifler ve haritacılık.",
+   "style": "Sefer anlatısı kur: rotayı, gemileri, zorlukları ve sonuçları kronolojik ve doğrulanmış verilerle ver; sömürgeci bağlamı ve yerli halkların durumunu da dengeli ele al.",
+   "search_queries": [
+    "coğrafi keşifler",
+    "kâşif",
+    "deniz seferi",
+    "haritacılık tarihi",
+    "Kuzey Kutbu keşfi",
+    "Güney Kutbu keşfi",
+    "İpek Yolu",
+    "denizci"
+   ],
+   "seed_categories": [
+    "Coğrafi keşifler"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref",
+    "loc"
+   ]
+  },
+  {
+   "slug": "tarihi-yapilar",
+   "label": "Tarihi Yapılar",
+   "description": "Saraylar, kaleler, camiler, kiliseler ve anıtlar.",
+   "style": "Yapının hikâyesini anlat: yapım nedeni, banisi, mimarisi, geçirdiği onarımlar ve bugünkü durumu doğrulanmış ayrıntılarla.",
+   "search_queries": [
+    "tarihi yapı",
+    "kale",
+    "saray",
+    "cami tarihi",
+    "kilise",
+    "antik tiyatro",
+    "anıt",
+    "tarihi köprü"
+   ],
+   "seed_categories": [
+    "Tarihî yapılar"
+   ],
+   "verifiers": [
+    "openalex",
+    "met",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "dunya-mirasi",
+   "label": "Dünya Mirası",
+   "description": "UNESCO Dünya Mirası alanları ve koruma çalışmaları.",
+   "style": "Alanın evrensel değerini, tarihini ve koruma sürecini anlat; listeye alınış gerekçelerini ve karşılaştığı tehditleri kaynaklara dayanarak ver.",
+   "search_queries": [
+    "UNESCO Dünya Mirası alanı",
+    "dünya mirası listesi alanı",
+    "kültürel miras alanı",
+    "doğal miras alanı",
+    "dünya mirası şehir",
+    "tarihi kent merkezi koruma",
+    "kaya resimleri",
+    "antik şehir UNESCO"
+   ],
+   "seed_categories": [],
+   "verifiers": [
+    "openalex",
+    "crossref",
+    "met"
+   ]
+  },
+  {
+   "slug": "bilimsel-kesifler",
+   "label": "Bilimsel Keşifler",
+   "description": "Bilim tarihinin dönüm noktası olan keşifler.",
+   "style": "Keşfin hikâyesini anlat: soru, deney/gözlem, bulgu ve karşılanışı; bilimsel kanıtı ve tartışmaları doğrulanmış kaynaklarla ver, mit ve anekdotları ayır.",
+   "search_queries": [
+    "bilimsel keşif",
+    "deney",
+    "Nobel ödüllü keşif",
+    "DNA yapısının keşfi",
+    "radyoaktivite keşfi",
+    "gezegen keşfi",
+    "fosil keşfi",
+    "elektromanyetizma keşfi"
+   ],
+   "seed_categories": [
+    "Bilimsel keşifler"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref"
+   ]
+  },
+  {
+   "slug": "onemli-olaylar",
+   "label": "Önemli Olaylar",
+   "description": "Tarihin akışını değiştiren olaylar.",
+   "style": "Olayı öncesi, gelişimi ve sonrasıyla anlat; tarihleri, kişileri ve rakamları kaynaklardan doğrula; taraflı dilden kaçın, farklı yorumları belirt.",
+   "search_queries": [
+    "tarihi olay",
+    "büyük deprem",
+    "devrim",
+    "savaş",
+    "antlaşma imzalanması",
+    "kuşatma",
+    "büyük yangın",
+    "salgın hastalık tarihi"
+   ],
+   "seed_categories": [
+    "Tarihî olaylar"
+   ],
+   "verifiers": [
+    "openalex",
+    "crossref",
+    "loc"
+   ]
+  },
+  {
+   "slug": "ilginc-tarihsel-gercekler",
+   "label": "İlginç Tarihsel Gerçekler",
+   "description": "Az bilinen ama kaynaklarla doğrulanmış tarihsel ayrıntılar.",
+   "style": "Merak uyandıran ama sansasyonel olmayan bir anlatım kur: az bilinen ayrıntıyı bağlamıyla ver; yaygın yanlış bilinenleri kaynaklara dayanarak düzelt, efsaneleri gerçek gibi sunma.",
+   "search_queries": [
+    "tarihte garip olay",
+    "tarihî tuhaflık",
+    "yanlış bilinen tarihsel olay",
+    "tarihte ilkler",
+    "antik çağda bilinmeyen",
+    "tarihî keşif şaşırtıcı",
+    "tarihte rastlantı",
+    "eski bir gelenek"
+   ],
+   "seed_categories": [],
+   "verifiers": [
+    "openalex",
+    "crossref",
+    "loc"
+   ]
+  }
+ ]
+}

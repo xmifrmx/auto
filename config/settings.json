@@ -1,0 +1,80 @@
+{
+  "site": {
+    "title": "Wikipedia Premium RSS",
+    "author_name": "Editör Masası",
+    "author_email": "noreply@users.noreply.github.com",
+    "language": "tr",
+    "contact_email": ""
+  },
+  "schedule": {
+    "daily_limit": 4,
+    "articles_per_run": 1,
+    "max_attempts_per_run": 8,
+    "max_failures_per_topic": 2,
+    "max_infra_errors": 3,
+    "feed_items": 50,
+    "content_keep_days": 120,
+    "update_scan_batch": 50
+  },
+  "wikipedia": {
+    "lang": "tr",
+    "api": "https://tr.wikipedia.org/w/api.php",
+    "commons_api": "https://commons.wikimedia.org/w/api.php",
+    "min_page_bytes": 15000,
+    "min_source_chars": 8000,
+    "prompt_source_chars": 45000,
+    "candidate_pool": 120,
+    "searches_per_category": 4
+  },
+  "verification": {
+    "min_independent_sources": 2,
+    "min_relevance": 0.6,
+    "results_per_source": 8
+  },
+  "article": {
+    "min_words": 700,
+    "max_words": 3200,
+    "max_revisions": 2
+  },
+  "quality": {
+    "min_score": 90,
+    "min_review_avg": 80,
+    "max_copy_share": 0.15,
+    "max_verbatim_run": 11,
+    "max_unsupported_years": 2,
+    "max_unsupported_numbers": 2
+  },
+  "images": {
+    "min_width": 800,
+    "preferred_width": 1200,
+    "check_url": true,
+    "max_candidates": 12
+  },
+  "duplicates": {
+    "title_threshold": 0.85,
+    "content_threshold": 0.35,
+    "semantic_threshold": 0.82
+  },
+  "updates": {
+    "change_ratio": 0.15
+  },
+  "ai": {
+    "provider": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-4o",
+    "review_model": "",
+    "temperature": 0.6,
+    "review_temperature": 0.1,
+    "max_tokens": 8192,
+    "review_max_tokens": 3000,
+    "json_mode": true,
+    "timeout": 240,
+    "retries": 3
+  },
+  "http": {
+    "timeout": 25,
+    "retries": 4,
+    "pause": 0.15,
+    "max_requests_per_run": 600
+  }
+}

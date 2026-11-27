@@ -1,0 +1,2 @@
+# Çalışma zamanı bağımlılığı yoktur: proje yalnızca Python 3.10+ standart kütüphanesini kullanır.
+# (Testler de standart kütüphanedeki unittest ile çalışır.)
