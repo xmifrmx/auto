@@ -152,6 +152,14 @@
    "guid": "wpr-dunya-mirasi-6799-54318eaf",
    "last": "2026-11-27T17:51:14Z",
    "attempts": 0
+  },
+  "13309": {
+   "title": "Kuş",
+   "status": "published",
+   "category": "hayvanlar",
+   "guid": "wpr-hayvanlar-13309-fde50613",
+   "last": "2026-11-27T18:06:15Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -272,6 +280,18 @@
      "title": "Troya: Bilinmesi Gerekenler",
      "pageid": 6799,
      "pub": "2026-11-27T17:51:14Z"
+    }
+   ]
+  },
+  "hayvanlar": {
+   "count": 1,
+   "last_pub": "2026-11-27T18:06:15Z",
+   "items": [
+    {
+     "guid": "wpr-hayvanlar-13309-fde50613",
+     "title": "Kuş Hakkında Kapsamlı Bilgi",
+     "pageid": 13309,
+     "pub": "2026-11-27T18:06:15Z"
     }
    ]
   }

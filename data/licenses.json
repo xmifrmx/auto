@@ -1175,6 +1175,123 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-hayvanlar-13309-fde50613": {
+   "wikipedia": {
+    "title": "Kuş",
+    "pageid": 13309,
+    "url": "https://tr.wikipedia.org/wiki/Ku%C5%9F",
+    "lang": "tr",
+    "revid": 38704781,
+    "page_updated": "2026-11-26T05:24:02Z",
+    "accessed": "2026-11-27T18:06:15Z",
+    "created": "2005-07-31T23:31:17Z",
+    "created_by": "Fagus",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "1758'de tanımlanan kuşlar",
+     "Carl Linnaeus tarafından adlandırılmış kuş taksonları",
+     "Kuşlar"
+    ],
+    "reference_count": 299
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Kleptoparasitism in birds",
+     "venue": "Animal Behaviour",
+     "year": 1979,
+     "url": "https://doi.org/10.1016/0003-3472(79)90185-4",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Moult in birds",
+     "venue": "",
+     "year": 1983,
+     "url": "http://ci.nii.ac.jp/ncid/BA4904481X",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Birds of Peru",
+     "venue": "",
+     "year": 2007,
+     "url": "https://ci.nii.ac.jp/ncid/BB03922996",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Physiological Stress in Birds",
+     "venue": "BioScience",
+     "year": 1980,
+     "url": "https://doi.org/10.2307/1307973",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Ultraviolet Vision in Birds",
+     "venue": "Advances in the study of behavior",
+     "year": 2000,
+     "url": "https://doi.org/10.1016/s0065-3454(08)60105-9",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Body temperature in birds",
+     "venue": "Comparative Biochemistry and Physiology Part A Physiology",
+     "year": 1991,
+     "url": "https://doi.org/10.1016/0300-9629(91)90122-s",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Hybridization of Bird Species",
+     "venue": "Science",
+     "year": 1992,
+     "url": "https://doi.org/10.1126/science.256.5054.193",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Birds as monitors of pollutants",
+     "venue": "Springer eBooks",
+     "year": 1993,
+     "url": "https://doi.org/10.1007/978-94-015-1322-7_3",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Bird Dogs",
+     "venue": "Bird Dogs",
+     "year": 2022,
+     "url": "https://doi.org/10.5040/9781350868342",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Bird Brains and Bird Breath",
+     "venue": "Just Enough Physiology",
+     "year": 2011,
+     "url": "https://doi.org/10.1093/med/9780199797790.003.0016",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Bird Diversity 2013.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Bird_Diversity_2013.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Bird_Diversity_2013.png",
+    "author": "Concerto",
+    "credit": "Made from the following Wikimedia free images (some cropped and/or rotated): Row 1 (left to right) Red-crested Turaco RWD.jpg — Red-crested Turaco ( Tauraco erythrolophus ) Balaeniceps rex - Weltvogelpark Walsrode 09-2010 2.jpg — Shoebill ( Balaeniceps rex ) Phaethon lepturus (Warwick, Bermuda).jpg — White-tailed Tropicbird ( Phaethon lepturus ) Row 2 Haliaeetus pelagicus (Rausu, Japan).jpg — Steller's Sea Eagle ( Haliaeetus pelagicus ) Balearica regulorum (Tarime, Tanzania).jpg — Grey Crowned Crane ( Balearica regulorum ) Pavo cristatus -Castellar Zoo, Castellar de la Frontera, Spain-8a.png — Indian Peafowl ( Pavo cristatus ) Row 3 File:Rock dove - natures pics.jpg — Rock Dove( Columba livia ) Calypte anna -San Luis Obispo, California, USA -male -flying-8.jpg — Anna's Hummingbird ( Calypte anna ) Puffin Latrabjarg Iceland.jpg — Atlantic Puffin ( Fratercula arctica ) Row 4 Casuarius casuarius (Carmoo QLD, Australia).jpg — Southern Cassowary ( Casuarius casuarius ) Trichoglossus haematodus (Melbourne, Australia).jpg — Rainbow Lorikeet ( Trichoglossus haematodus moluccanus ) Caribbean flamingo at slimbridge arp.jpg — American Flamingo ( Phoenicopterus ruber ) Row 5 Antarctic, gentoo penguin (js) 16.jpg — Gentoo Penguin ( Pygoscelis papua ) Ardea cinerea 1.JPG — Grey Heron (Ardea cinerea) Sula nebouxii -Santa Cruz, Galapagos Islands, Ecuador-8 (2).jpg — Blue-footed Booby (Sula nebouxii) Row 6 Minla strigula - Doi Inthanon.jpg — Bar-throated Minla ( Minla strigula ) Eurasian Eagle-Owl RWD.jpg — Eurasian Eagle-Owl ( Bubo bubo ) Keel-billed toucan woodland.jpg — Keel-billed Toucan ( Ramphastos sulfuratus )",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
