@@ -31,7 +31,7 @@ class QualityTests(unittest.TestCase):
         r = Q.evaluate(ctx())
         self.assertTrue(r["passed"], (r["score"], r["criticals"], r["notes"]))
         self.assertGreaterEqual(r["score"], 90)
-        self.assertGreaterEqual(r["word_count"], 700)
+        self.assertGreaterEqual(r["word_count"], 400)
 
     def test_missing_review_blocks_publication_but_pre_ok(self):
         r = Q.evaluate(ctx(review=False))
@@ -217,8 +217,8 @@ class SeoAndSchemaTests(unittest.TestCase):
 
     def test_target_range_never_below_minimum(self):
         for sw in (500, 3000, 8000, 20000):
-            lo, hi = target_range(sw, 700, 3200)
-            self.assertGreaterEqual(lo, 700)
+            lo, hi = target_range(sw, 400, 4000)
+            self.assertGreaterEqual(lo, 400)
             self.assertGreater(hi, lo)
 
 

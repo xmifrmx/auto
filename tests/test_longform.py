@@ -9,7 +9,7 @@ from tests import fixtures as F
 def small_ai_settings(**art):
     s = F.settings()
     s["ai"].update(max_tokens=4000, max_input_chars=16000)
-    s["article"].update(min_words=700, max_words=4000, max_parts=3, **art)
+    s["article"].update(min_words=400, max_words=4000, max_parts=3, **art)
     return s
 
 
@@ -92,9 +92,39 @@ class LongFormTests(unittest.TestCase):
     def test_target_range_consistent(self):
         for sw in (500, 1500, 4000, 8000, 20000):
             for cap in (None, 800, 1565):
-                lo, hi = target_range(sw, 700, 4000, cap)
+                lo, hi = target_range(sw, 400, 4000, cap)
                 self.assertLessEqual(lo, hi)
-                self.assertGreaterEqual(lo, 700)
+                self.assertGreaterEqual(lo, 400)
+
+    def test_target_range_tiers_and_default(self):
+        from src.config import load_settings
+        a = load_settings(None, {})["article"]
+        self.assertEqual((a["min_words"], a["max_words"], a["target_words"]), (400, 4000, 1500))
+        self.assertEqual(target_range(1200, 400, 4000), (400, 800))        # kısa konular
+        self.assertEqual(target_range(4000, 400, 4000), (1000, 1500))      # orta kapsamlı
+        self.assertEqual(target_range(7000, 400, 4000), (1500, 2500))      # kapsamlı tarih ve bilim
+        self.assertEqual(target_range(15000, 400, 4000), (2500, 4000))     # çok kapsamlı araştırma
+
+    def test_plan_parts_leaves_headroom_below_max_words(self):
+        e = ArticleEngine(ScriptedAi(), small_ai_settings())
+        n, per = e.plan_parts(big_dossier(40000))
+        self.assertLessEqual(n * per, 4000 - 200 + n)          # hedef toplam, üst sınırın 200 kelime altında
+
+    def test_extractive_never_exceeds_max_words(self):
+        from src.extractive_engine import ExtractiveEngine
+        from src.html_builder import blocks_to_text
+        from src.text_utils import word_count
+        d = copy.deepcopy(F.dossier())
+        d["word_count"] = 15000
+        d["sections"] = [{"title": f"Bölüm {k}", "level": 1, "skip": False, "words": 600,
+                          "text": "\n".join("Kaynak cümlesi %d. " % i + " ".join(f"k{k}x{i}y{j}" for j in range(60)) + "."
+                                          for i in range(10))} for k in range(40)]
+        a = ExtractiveEngine(small_ai_settings(), log=lambda *x: None).write(
+            dossier=d, verification=F.verification(), category={"label": "K", "description": "d", "style": "s"},
+            image=F.image(), hints={})
+        wc = word_count(blocks_to_text(a["body"]))
+        self.assertLessEqual(wc, 4000)
+        self.assertGreaterEqual(wc, 2500)
 
     def test_split_text_covers_everything(self):
         t = "\n\n".join(f"p{i} " + "x" * 50 for i in range(30))

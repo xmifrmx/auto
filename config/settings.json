@@ -33,8 +33,9 @@
     "results_per_source": 8
   },
   "article": {
-    "min_words": 700,
+    "min_words": 400,
     "max_words": 4000,
+    "target_words": 1500,
     "max_revisions": 2,
     "max_parts": 3
   },

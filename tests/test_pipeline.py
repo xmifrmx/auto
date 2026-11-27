@@ -88,7 +88,7 @@ class PipelineTests(unittest.TestCase):
         a = arts[0]
         self.assertEqual(a["category"], CAT)
         self.assertGreaterEqual(a["score"], 90)
-        self.assertGreaterEqual(a["word_count"], 700)
+        self.assertGreaterEqual(a["word_count"], 400)
         self.assertEqual([c[0] for c in ai.calls], ["write", "review"])
         xml = read(self.feed_path())
         self.assertEqual(R.validate_feed(xml, expect_items=1), [])
@@ -187,7 +187,8 @@ class PipelineTests(unittest.TestCase):
 
     def test_short_article_fails_after_bounded_revisions(self):
         short = F.article()
-        short["body"] = short["body"][:10]
+        short["body"] = [dict(b, text=" ".join(b["text"].split()[:30])) if b["type"] == "p" else b
+                         for b in short["body"][:10]]            # 3 bölüm var ama 400 kelimenin altında
         ai = F.FakeAi(articles=[short])
         p = pipe(self.root, ai=ai)
         p.run(only=CAT)
@@ -243,7 +244,8 @@ class PipelineTests(unittest.TestCase):
 
     def test_topic_blocked_after_max_failures(self):
         short = F.article()
-        short["body"] = short["body"][:10]
+        short["body"] = [dict(b, text=" ".join(b["text"].split()[:30])) if b["type"] == "p" else b
+                         for b in short["body"][:10]]            # 3 bölüm var ama 400 kelimenin altında
         for i in range(3):
             pipe(self.root, ai=F.FakeAi(articles=[short]), now=NOW + timedelta(hours=6 * i)).run(only=CAT)
         topic = self.load("history.json")["topics"]["4242"]

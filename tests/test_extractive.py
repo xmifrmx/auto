@@ -118,7 +118,7 @@ class PipelineExtractiveTests(unittest.TestCase):
         self.assertEqual(ai.calls, [])
         a = self.load("articles.json")["articles"][0]
         self.assertEqual((a["mode"], a["ai"]["provider"]), ("extractive", "none"))
-        self.assertGreaterEqual(a["word_count"], 700)
+        self.assertGreaterEqual(a["word_count"], 400)
         self.assertGreaterEqual(a["score"], 90)
         feed = read(os.path.join(self.root, "public", "makale", CAT, "rss.xml"))
         self.assertIn("derlenmiştir", feed)

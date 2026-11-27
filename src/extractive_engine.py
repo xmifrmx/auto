@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 
 from .article_engine import ArticleFormatError, target_range, validate_article_json
+from .html_builder import blocks_to_text
 from .text_utils import sentences, slugify, smart_trim, word_count
 
 TITLE_VARIANTS = ["{t}: Ansiklopedik Bilgi ve Ayrıntılar", "{t} Hakkında Kapsamlı Bilgi",
@@ -66,7 +67,7 @@ class ExtractiveEngine:
     def write(self, *, dossier: dict, verification: dict, category: dict, image: dict, hints: dict,
               feedback=None, previous=None) -> dict:
         A = self.s["article"]
-        lo, hi = target_range(dossier["word_count"], A["min_words"], A["max_words"])
+        lo, hi = target_range(dossier["word_count"], A["min_words"], A["max_words"], None, A.get("target_words", 1500))
         topic = re.sub(r"\s*\(.*?\)", "", dossier["title"]).strip()
         lead = _paragraphs(dossier["lead"])
         if not lead:
@@ -82,6 +83,16 @@ class ExtractiveEngine:
                 continue
             if words >= hi and words >= lo and h2 >= 3:
                 break
+            room = int(A["max_words"]) - word_count(blocks_to_text(body)) - word_count(sec["title"])
+            kept = []                                  # üst sınırı aşacak paragraflar bölüme alınmaz
+            for t in paras:
+                room -= word_count(t)
+                if room < 0:
+                    break
+                kept.append(t)
+            if not kept:
+                break
+            paras = kept
             level = "h2" if sec["level"] == 1 else "h3"
             if level == "h3" and h2 == 0:
                 level = "h2"

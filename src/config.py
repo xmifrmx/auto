@@ -45,7 +45,7 @@ DEFAULTS: dict = {
         "min_relevance": 0.6,
         "results_per_source": 8,
     },
-    "article": {"min_words": 700, "max_words": 3200, "max_revisions": 2,
+    "article": {"min_words": 400, "max_words": 4000, "target_words": 1500, "max_revisions": 2,
                 "max_parts": 1},     # >1: model tek yanıta sığmayan uzun makaleyi bu kadar parçada yazar,
     "quality": {
         "min_score": 90,
@@ -101,6 +101,7 @@ ENV_MAP = {
     "FEED_ITEMS": ("schedule", "feed_items", int),
     "MIN_QUALITY_SCORE": ("quality", "min_score", int),
     "MIN_WORDS": ("article", "min_words", int),
+    "TARGET_WORDS": ("article", "target_words", int),
     "MIN_INDEPENDENT_SOURCES": ("verification", "min_independent_sources", int),
     "MAX_HTTP_REQUESTS": ("http", "max_requests_per_run", int),
 }

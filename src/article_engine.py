@@ -82,16 +82,18 @@ SYSTEM_REVIEWER = """Sen, makaleyi yazan kişiden BAĞIMSIZ çalışan, titiz bi
 }"""
 
 
-def target_range(source_words: int, min_words: int, max_words: int, cap: int | None = None) -> tuple[int, int]:
-    """Hedef kelime aralığı. cap: modelin tek yanıtta yazabileceği en fazla kelime (token sınırından türetilir)."""
-    if source_words < 2500:
-        lo, hi = min_words, max(min_words + 300, 1000)
-    elif source_words < 6000:
-        lo, hi = 1000, 1500
-    elif source_words < 10000:
-        lo, hi = 1500, 2000
-    else:
-        lo, hi = 1800, 2600
+def target_range(source_words: int, min_words: int, max_words: int, cap: int | None = None,
+                 target: int = 1500) -> tuple[int, int]:
+    """Hedef kelime aralığı. cap: modelin tek yanıtta yazabileceği en fazla kelime (token sınırından türetilir).
+    target: varsayılan hedef (1500); esnek aralık min_words-max_words (400-4000), konunun kapsamına göre kademelenir."""
+    if source_words < 2500:                 # kısa konular
+        lo, hi = min_words, max(min_words + 300, 800)
+    elif source_words < 6000:               # orta kapsamlı konular
+        lo, hi = 1000, target
+    elif source_words < 10000:              # kapsamlı tarih ve bilim konuları
+        lo, hi = target, 2500
+    else:                                   # çok kapsamlı araştırmalar
+        lo, hi = 2500, max_words
     top = max_words if not cap else min(max_words, max(cap, min_words + 200))
     hi = min(max(hi, min_words + 200), top)
     lo = max(min(lo, hi - 200), min_words)          # alt sınır üst sınırı aşamaz
@@ -220,7 +222,8 @@ class ArticleEngine:
     def build_user_prompt(self, *, dossier: dict, verification: dict, category: dict, image: dict,
                           hints: dict, feedback: list[str] | None, previous: dict | None) -> str:
         lo, hi = target_range(dossier["word_count"], self.s["article"]["min_words"], self.s["article"]["max_words"],
-                             self._part_cap or model_word_cap(self.s["ai"]["max_tokens"]))
+                             self._part_cap or model_word_cap(self.s["ai"]["max_tokens"]),
+                             self.s["article"].get("target_words", 1500))
         opening = OPENINGS[int(dossier["pageid"]) % len(OPENINGS)]
         cross = "\n".join("- " + c for c in verification.get("conflicts", [])) or "(çelişki bulunmadı)"
         checks = "\n".join(f"- {c['property']}: {c['year']} ({'Vikipedi metniyle uyumlu' if c['in_wikipedia_text'] else 'Vikipedi metninde geçmiyor'})"
@@ -290,10 +293,11 @@ Kaynak açıklaması: {image.get('description_source') or '-'}
         A = self.s["article"]
         cap = model_word_cap(self.s["ai"]["max_tokens"])
         max_parts = max(1, int(A.get("max_parts", 1) or 1))
-        _, hi = target_range(dossier["word_count"], A["min_words"], A["max_words"])
+        _, hi = target_range(dossier["word_count"], A["min_words"], A["max_words"], None, A.get("target_words", 1500))
         need = hi
         if dossier["word_count"] >= 10000:       # çok zengin kaynak: izin verilen üst sınıra yaklaş
             need = max(hi, min(int(A["max_words"]) - 200, int(dossier["word_count"] * 0.4)))
+        need = max(int(A["min_words"]), min(need, int(A["max_words"]) - 200))      # üst sınıra 200 kelime pay
         n = min(max_parts, max(1, -(-need // cap)))
         if n <= 1:
             return 1, cap

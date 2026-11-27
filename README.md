@@ -104,7 +104,7 @@ Bu modda sistem makaleyi **yazmaz, Vikipedi metninden derler**: giriş ve bölü
 * Metin **özgün değildir**; Vikipedi'nin derlemesidir. Gövdedeki atıf bu yüzden "yeniden yazılmıştır" yerine **"derlenmiştir"** der ve RSS `dc:rights` alanı "özgün yazım değildir" notunu taşır. CC BY-SA 4.0 atıf ve aynı lisansla paylaşım zorunluluğu sürer.
 * Aynı metin Vikipedi'de de bulunduğu için arama motorları **yinelenen içerik** sayabilir; Blogger/reklam politikaları kopya içeriği kısıtlayabilir. Kendi sitenizde gelir veya sıralama beklentisi varsa bu modu kullanmadan önce bunu değerlendirin.
 * Bu modda **uygulanmayan** kapılar: bağımsız kaynak sayısı, kaynaktan kopya denetimi, yapay zekâ denetçisi, özgünlük ve doğal anlatım puanları (puan, uygulanan bileşenler üzerinden 100'e ölçeklenir). Bağımsız kaynaklar yine aranır ve kayda yazılır, ama yayını engellemez.
-* **Yine uygulanan** kapılar: en az 700 kelime ve 3 bölüm, geçerli HTML, meta açıklama ≤160 karakter, lisanslı ve erişilebilir görsel, atıf metni, RSS geçerliliği, tekrar (yinelenen konu) kontrolü, başlık/SEO kuralları.
+* **Yine uygulanan** kapılar: en az 400 kelime ve 3 bölüm, geçerli HTML, meta açıklama ≤160 karakter, lisanslı ve erişilebilir görsel, atıf metni, RSS geçerliliği, tekrar (yinelenen konu) kontrolü, başlık/SEO kuralları.
 * Sonuç kalitesi kaynak maddenin kalitesine bağlıdır; bölümleri az veya parçalı maddeler reddedilir.
 
 Kayıtlarda (`data/articles.json`) bu makaleler `"mode": "extractive"` ile işaretlenir.
@@ -179,7 +179,7 @@ Tüm ayarlar `config/settings.json` içindedir; ortam değişkenleri (Variables)
 * `schedule`: günlük sınır, çalışma başına makale, deneme sınırları, RSS'te tutulan öğe sayısı.
 * `wikipedia`: API adresleri, minimum kaynak uzunluğu, modele verilecek kaynak boyutu.
 * `verification`: minimum bağımsız kaynak sayısı ve alaka eşiği.
-* `article`: minimum/maksimum kelime (700 / 3200), revizyon sayısı.
+* `article`: minimum/maksimum kelime (400 / 4000), varsayılan hedef (1500), revizyon sayısı. Hedef konunun kapsamına göre kademelenir: kısa konular 400–800, orta kapsamlı 1.000–1.500, kapsamlı tarih ve bilim 1.500–2.500, çok kapsamlı araştırmalar 2.500–4.000 kelime.
 * `quality`: yayın puanı (90), denetçi ortalaması (80), kopya ve uydurma sayı/yıl toleransları.
 * `images`: minimum genişlik (800 px), tercih edilen genişlik (1200 px), URL doğrulaması.
 * `duplicates`: başlık/içerik/anlamsal benzerlik eşikleri.
@@ -204,7 +204,7 @@ Puan 100 üzerindendir, varsayılan yayın eşiği **90**'dır. Bileşen ağırl
 | Doğal anlatım | 6 | RSS uyumluluğu | 5 |
 | Özgünlük | 8 | Paragraf bütünlüğü | 4 |
 
-**Kritik hatalar (puan ne olursa olsun yayın yok):** 700 kelimenin altı · yetersiz bağımsız kaynak · kaynaktan 12+ kelimelik birebir kopya ya da yüksek ortak ifade oranı · kaynaklarda bulunmayan yıllar/sayılar/çok sayıda isim · meta açıklama >160 karakter · geçersiz HTML (yasak etiket, URL, markdown kalıntısı) · görsel yok / lisansı kabul edilemez / URL'si erişilemez · atıf metni eksik · RSS öğesi geçersiz · yinelenen içerik · denetçi raporu yok, denetçi kritik sorun buldu ya da makaleyi reddetti · denetçi puan ortalaması düşük.
+**Kritik hatalar (puan ne olursa olsun yayın yok):** 400 kelimenin altı · yetersiz bağımsız kaynak · kaynaktan 12+ kelimelik birebir kopya ya da yüksek ortak ifade oranı · kaynaklarda bulunmayan yıllar/sayılar/çok sayıda isim · meta açıklama >160 karakter · geçersiz HTML (yasak etiket, URL, markdown kalıntısı) · görsel yok / lisansı kabul edilemez / URL'si erişilemez · atıf metni eksik · RSS öğesi geçersiz · yinelenen içerik · denetçi raporu yok, denetçi kritik sorun buldu ya da makaleyi reddetti · denetçi puan ortalaması düşük.
 
 **Temellendirme (grounding):** makaledeki her yıl, sayı ve özel isim, Vikipedi metninde ve bağımsız kanıtlarda aranır; bulunmayanlar "uydurma riski" sayılır. Bu, yapay zekânın kendi belleğinden bilgi eklemesini yakalamak için kural tabanlı bir güvencedir.
 
