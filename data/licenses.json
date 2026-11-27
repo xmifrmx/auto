@@ -134,6 +134,1235 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-arkeoloji-94952-570282e5": {
+   "wikipedia": {
+    "title": "Demir Çağı",
+    "pageid": 94952,
+    "url": "https://tr.wikipedia.org/wiki/Demir_%C3%87a%C4%9F%C4%B1",
+    "lang": "tr",
+    "revid": 38612672,
+    "page_updated": "2026-11-16T20:52:38Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2006-06-19T20:00:20Z",
+    "created_by": "Serkansporfc",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Demir Çağı"
+    ],
+    "reference_count": 59
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Different Iron Ages: Studies on the Iron Age in Temperate Europe",
+     "venue": "University of Michigan Press eBooks",
+     "year": 1995,
+     "url": "https://doi.org/10.30861/9780860547792",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Homer and the Iron Age",
+     "venue": "BRILL eBooks",
+     "year": 1997,
+     "url": "https://doi.org/10.1163/9789004217607_025",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Iron Age",
+     "venue": "Cambridge University Press eBooks",
+     "year": 2003,
+     "url": "https://doi.org/10.1017/chol9780521472999.005",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Iron Age Communities in Britain",
+     "venue": "Routledge eBooks",
+     "year": 2004,
+     "url": "https://doi.org/10.4324/9780203326053",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Local Responses to Colonization in the Iron Age Meditarranean",
+     "venue": "Routledge eBooks",
+     "year": 2006,
+     "url": "https://doi.org/10.4324/9780203969373",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Iron Age Myth and Materiality",
+     "venue": "Routledge eBooks",
+     "year": 2011,
+     "url": "https://doi.org/10.4324/9780203829714",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Urals and Western Siberia in the Bronze and Iron Ages",
+     "venue": "Cambridge University Press eBooks",
+     "year": 2007,
+     "url": "https://doi.org/10.1017/cbo9780511618451",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Iron and the Iron Age",
+     "venue": "Archaeopress Publishing Ltd eBooks",
+     "year": 2025,
+     "url": "https://doi.org/10.2307/jj.40303014",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Anadolu'da Demir Çağı Hakkında",
+     "venue": "Tarih Dergisi / Turkish Journal of History",
+     "year": 1953,
+     "url": "https://dergipark.org.tr/tr/pub/iutarih/issue/9583/119588",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Vezirköprü/Oymaağaç Höyük Demir Çağı seramikleri",
+     "venue": "Ataturk University - AVESIS",
+     "year": 2015,
+     "url": "https://avesis.atauni.edu.tr/advisingTheses/details/156782f8-75ad-4fce-aff2-dac66659a92f/oai",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "başlangıç tarihi",
+     "year": 1200,
+     "in_wikipedia_text": false
+    },
+    {
+     "property": "başlangıç tarihi",
+     "year": 800,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [
+    "Wikidata başlangıç tarihi olarak 1200 yılını gösteriyor; Vikipedi metninde bu yıl geçmiyor."
+   ],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Iron Age, Tankard Handle (FindID 526570).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Iron_Age%2C_Tankard_Handle_%28FindID_526570%29.jpg/1280px-Iron_Age%2C_Tankard_Handle_%28FindID_526570%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Iron_Age,_Tankard_Handle_(FindID_526570).jpg",
+    "author": "Birmingham Museums Trust, Peter Reavill, 2014-06-20 16:37:53",
+    "credit": "https://finds.org.uk/database/ajax/download/id/473671 Catalog: https://finds.org.uk/database/images/image/id/473671/recordtype/artefacts archive copy at the Wayback Machine Artefact: https://finds.org.uk/database/artefacts/record/id/526570",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-bilim-11090-1f5ef5c6": {
+   "wikipedia": {
+    "title": "Evrim",
+    "pageid": 11090,
+    "url": "https://tr.wikipedia.org/wiki/Evrim",
+    "lang": "tr",
+    "revid": 38625944,
+    "page_updated": "2026-11-18T22:28:38Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2005-07-03T19:14:26Z",
+    "created_by": "Barocan",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Biyoloji teorileri",
+     "Biyolojik evrim",
+     "Evrim",
+     "Evrimsel biyoloji"
+    ],
+    "reference_count": 716
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Developmental Plasticity and Evolution",
+     "venue": "Oxford University Press eBooks",
+     "year": 2003,
+     "url": "https://doi.org/10.1093/oso/9780195122343.001.0001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "CLIMATE AND EVOLUTION",
+     "venue": "Annals of the New York Academy of Sciences",
+     "year": 1914,
+     "url": "https://doi.org/10.1111/j.1749-6632.1914.tb55346.x",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Oxygen and Evolution",
+     "venue": "Science",
+     "year": 2007,
+     "url": "https://doi.org/10.1126/science.1140273",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Evolution and the Theory of Games",
+     "venue": "Springer eBooks",
+     "year": 1988,
+     "url": "https://doi.org/10.1007/978-1-4684-7862-4_22",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Evolution and Tinkering",
+     "venue": "Science",
+     "year": 1977,
+     "url": "https://doi.org/10.1126/science.860134",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The evolution of cultural evolution",
+     "venue": "Evolutionary Anthropology Issues News and Reviews",
+     "year": 2003,
+     "url": "https://doi.org/10.1002/evan.10110",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "What Evolution Is",
+     "venue": "DigitalGeorgetown (Georgetown University Library)",
+     "year": 2001,
+     "url": "http://www.worldcat.org/search?q=ti%3AWHAT+EVOLUTION+IS&qt=advanced",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Evolution in the tropics.",
+     "venue": "Cold Spring Harbor Laboratory Institutional Repository (Cold Spring Harbor Laboratory)",
+     "year": 1950,
+     "url": "https://doi.org/10.5281/zenodo.10742745",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Evolution in Space",
+     "venue": "Evolution",
+     "year": 2022,
+     "url": "https://doi.org/10.1093/hesc/9780197619629.003.0013",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Evolution and Development",
+     "venue": "Evolution",
+     "year": 2022,
+     "url": "https://doi.org/10.1093/hesc/9780197619629.003.0017",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Evolution of a Tornado.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Evolution_of_a_Tornado.jpg/1280px-Evolution_of_a_Tornado.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Evolution_of_a_Tornado.jpg",
+    "author": "JasonWeingart",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-bilimsel-kesifler-11904-88fac486": {
+   "wikipedia": {
+    "title": "Genel görelilik",
+    "pageid": 11904,
+    "url": "https://tr.wikipedia.org/wiki/Genel_g%C3%B6relilik",
+    "lang": "tr",
+    "revid": 38241448,
+    "page_updated": "2026-10-13T17:03:38Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2005-07-17T01:03:04Z",
+    "created_by": "213.118.141.69",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Albert Einstein",
+     "Genel görelilik",
+     "Stephen Hawking"
+    ],
+    "reference_count": 530
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "General Relativity",
+     "venue": "University of Chicago Press eBooks",
+     "year": 1984,
+     "url": "https://doi.org/10.7208/chicago/9780226870373.001.0001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "General Relativity: An Introduction for Physicists",
+     "venue": "Cambridge University Press eBooks",
+     "year": 2006,
+     "url": "https://doi.org/10.1017/cbo9780511790904",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Republication of: The dynamics of general relativity",
+     "venue": "General Relativity and Gravitation",
+     "year": 2008,
+     "url": "https://doi.org/10.1007/s10714-008-0661-1",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "General Relativity and the Einstein Equations",
+     "venue": "",
+     "year": 2008,
+     "url": "https://doi.org/10.1093/acprof:oso/9780199230723.001.0001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A First Course in General Relativity",
+     "venue": "Cambridge University Press eBooks",
+     "year": 2009,
+     "url": "https://doi.org/10.1017/cbo9780511984181",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Observables in General Relativity",
+     "venue": "Reviews of Modern Physics",
+     "year": 1961,
+     "url": "https://doi.org/10.1103/revmodphys.33.510",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Introduction to General Relativity",
+     "venue": "Cambridge University Press eBooks",
+     "year": 2009,
+     "url": "https://doi.org/10.1017/cbo9780511809033",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "General Relativity and Cosmology",
+     "venue": "General Relativity",
+     "year": null,
+     "url": "https://doi.org/10.1007/0-387-27406-5_9",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Is General Relativity Really General Relativity?",
+     "venue": "Elsevier BV",
+     "year": 2025,
+     "url": "https://doi.org/10.2139/ssrn.5441558",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Generalizing General Relativity",
+     "venue": "Covariant Physics",
+     "year": 2021,
+     "url": "https://doi.org/10.1093/oso/9780198864899.003.0010",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "kuruluş/yapım tarihi",
+     "year": 1916,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:GPB circling earth.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/GPB_circling_earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:GPB_circling_earth.jpg",
+    "author": "NASA",
+    "credit": "http://www.nasa.gov/mission_pages/gpb/gpb_012.html",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-biyografiler-11084-912009c6": {
+   "wikipedia": {
+    "title": "Platon",
+    "pageid": 11084,
+    "url": "https://tr.wikipedia.org/wiki/Platon",
+    "lang": "tr",
+    "revid": 37612089,
+    "page_updated": "2026-07-29T07:40:11Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2005-07-03T16:37:45Z",
+    "created_by": "Eşref",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Antik Atinalılar",
+     "Antik Siraküza",
+     "Antik Yunan filozoflar",
+     "Antik Yunan fizikçiler",
+     "Antik Yunanistan'da felsefe",
+     "Antik Yunanistan'da kölelik",
+     "Geometriciler",
+     "Hukuk filozofları",
+     "Klasik teizm",
+     "Mantık felsefecileri",
+     "MÖ 340'larda ölenler",
+     "MÖ 4. yüzyılda Yunanlar",
+     "MÖ 420'lerde doğanlar",
+     "Platon",
+     "Sokrates'in öğrencileri",
+     "İdealist filozoflar"
+    ],
+    "reference_count": 51
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Plato's Ethics",
+     "venue": "",
+     "year": 1995,
+     "url": "https://doi.org/10.1093/0195086457.001.0001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Plato's Progress",
+     "venue": "",
+     "year": 1966,
+     "url": "http://ci.nii.ac.jp/ncid/BA1047987X",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Plato's Phaedo",
+     "venue": "",
+     "year": 1986,
+     "url": "http://ci.nii.ac.jp/ncid/BA00316198",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Plato's Meno",
+     "venue": "Cambridge University Press eBooks",
+     "year": 2006,
+     "url": "https://doi.org/10.1017/cbo9780511482632",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Plato's Individuals",
+     "venue": "Princeton University Press eBooks",
+     "year": 1994,
+     "url": "https://doi.org/10.1515/9780691219448",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Plato: Political Philosophy",
+     "venue": "",
+     "year": 2006,
+     "url": "https://doi.org/10.1093/oso/9780199249619.001.0001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Plato: Alcibiades",
+     "venue": "Cambridge University Press eBooks",
+     "year": 2001,
+     "url": "https://doi.org/10.1017/cbo9781139167079",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Chronology of Plato's Dialogues",
+     "venue": "Cambridge University Press eBooks",
+     "year": 1990,
+     "url": "https://doi.org/10.1017/cbo9780511753572",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Platonism and Anti-Platonism in Mathematics",
+     "venue": "",
+     "year": 1998,
+     "url": "https://doi.org/10.1093/oso/9780195122305.001.0001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "From Plato to Platonism",
+     "venue": "Cornell University Press eBooks",
+     "year": 2013,
+     "url": "https://doi.org/10.7591/9780801469183",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "doğum tarihi",
+     "year": 427,
+     "in_wikipedia_text": true
+    },
+    {
+     "property": "doğum tarihi",
+     "year": 429,
+     "in_wikipedia_text": false
+    },
+    {
+     "property": "ölüm tarihi",
+     "year": 347,
+     "in_wikipedia_text": true
+    },
+    {
+     "property": "ölüm tarihi",
+     "year": 348,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [
+    "Wikidata doğum tarihi olarak 429 yılını gösteriyor; Vikipedi metninde bu yıl geçmiyor."
+   ],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Plato Silanion Musei Capitolini MC1377.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Plato_Silanion_Musei_Capitolini_MC1377.jpg/1280px-Plato_Silanion_Musei_Capitolini_MC1377.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Plato_Silanion_Musei_Capitolini_MC1377.jpg",
+    "author": "Marie-Lan Nguyen",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-buluslar-564278-04c2ca0f": {
+   "wikipedia": {
+    "title": "Kuru temizleme",
+    "pageid": 564278,
+    "url": "https://tr.wikipedia.org/wiki/Kuru_temizleme",
+    "lang": "tr",
+    "revid": 38702329,
+    "page_updated": "2026-11-25T18:45:44Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2008-05-11T16:14:07Z",
+    "created_by": "85.108.53.133",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Kuru temizleme",
+     "İş sağlığı ve güvenliği"
+    ],
+    "reference_count": 50
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Dry-cleaning of graphene",
+     "venue": "Applied Physics Letters",
+     "year": 2014,
+     "url": "https://doi.org/10.1063/1.4871997",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Dry Cleaning",
+     "venue": "Springer eBooks",
+     "year": 1998,
+     "url": "https://doi.org/10.1007/978-3-662-03535-1_40",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Dry Cleaning of Turkish Coal",
+     "venue": "Energy Sources Part A Recovery Utilization and Environmental Effects",
+     "year": 2008,
+     "url": "https://doi.org/10.1080/15459620600826449",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Dry Cleaning of Textiles",
+     "venue": "Elsevier eBooks",
+     "year": 2007,
+     "url": "https://doi.org/10.1016/b978-044451664-0/50011-5",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "THE HAZARDS OF DRY CLEANING",
+     "venue": "JAMA",
+     "year": 1934,
+     "url": "https://doi.org/10.1001/jama.1934.02750010066025",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Mortality in dry-cleaning workers: An update",
+     "venue": "American Journal of Industrial Medicine",
+     "year": 2001,
+     "url": "https://doi.org/10.1002/1097-0274(200102)39:2<121::aid-ajim1000>3.0.co;2-h",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Cleaning robots for household use. Dry cleaning: Methods of measuring performance",
+     "venue": "BSI British Standards",
+     "year": null,
+     "url": "https://doi.org/10.3403/30219352",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Bioinspired Photodetachable Dry Self-Cleaning Surface",
+     "venue": "American Chemical Society (ACS)",
+     "year": null,
+     "url": "https://doi.org/10.1021/acs.langmuir.8b04310.s001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "In-depth survey report: evaluation of control technology for perchloroethylene in dry cleaning shops at Dry Cleaning Depot, New York, New York.",
+     "venue": "U.S. Department of Health and Human Services, Public Health Service, Centers for Disease Control and Prevention, National Institute for Occupational Safety and Health",
+     "year": 1999,
+     "url": "https://doi.org/10.26616/nioshectb24015",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Self-Cleaning Porous Surfaces for Dry Condensation",
+     "venue": "American Chemical Society (ACS)",
+     "year": null,
+     "url": "https://doi.org/10.1021/acsami.8b07261.s002",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:EazyClean EC124 dry cleaning machine.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/EazyClean_EC124_dry_cleaning_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:EazyClean_EC124_dry_cleaning_machine.jpg",
+    "author": "Mr.CalabiYau",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-cografi-kesifler-6238-be59f914": {
+   "wikipedia": {
+    "title": "Antarktika",
+    "pageid": 6238,
+    "url": "https://tr.wikipedia.org/wiki/Antarktika",
+    "lang": "tr",
+    "revid": 38654967,
+    "page_updated": "2026-11-22T07:55:23Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2005-03-17T10:58:14Z",
+    "created_by": "Pinar",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Antarktika"
+    ],
+    "reference_count": 139
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Choosing the future of Antarctica",
+     "venue": "Nature",
+     "year": 2018,
+     "url": "https://doi.org/10.1038/s41586-018-0173-4",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Development of Paleoseaways Around Antarctica",
+     "venue": "Antarctic research series",
+     "year": 2013,
+     "url": "https://doi.org/10.1029/ar056p0007",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Landsat Image Mosaic of Antarctica",
+     "venue": "Remote Sensing of Environment",
+     "year": 2008,
+     "url": "https://doi.org/10.1016/j.rse.2008.07.006",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Macroplastics at sea around Antarctica",
+     "venue": "Marine Environmental Research",
+     "year": 2010,
+     "url": "https://doi.org/10.1016/j.marenvres.2010.05.006",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The international politics of Antarctica",
+     "venue": "",
+     "year": 1986,
+     "url": "http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=003343438&sequence=000002&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Rapid and early export of Phaeocystis antarctica blooms in the Ross Sea, Antarctica",
+     "venue": "Nature",
+     "year": 2000,
+     "url": "https://doi.org/10.1038/35007061",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Heat Flux Distribution of Antarctica Unveiled",
+     "venue": "Geophysical Research Letters",
+     "year": 2017,
+     "url": "https://doi.org/10.1002/2017gl075609",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Geology of Antarctica",
+     "venue": "Clarendon Press eBooks",
+     "year": 1991,
+     "url": "http://ci.nii.ac.jp/ncid/BA14244266",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Antarktika Antlaşmalar Sistemi Kapsamında Çevre Örgütlerinin Rolü: Antarktika ve Güney Okyanusu Koalisyonu Örneği",
+     "venue": "International Journal of Politics and Security",
+     "year": 2021,
+     "url": "https://doi.org/10.53451/ijps.866970",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Avustralya’nın Antarktika Politikası",
+     "venue": "Akdeniz Üniversitesi İktisadi ve İdari Bilimler Fakültesi Dergisi",
+     "year": 2019,
+     "url": "https://doi.org/10.25294/auiibfd.632970",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "keşif tarihi",
+     "year": 1820,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Antarctica (orthographic projection).svg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Antarctica_%28orthographic_projection%29.svg/1280px-Antarctica_%28orthographic_projection%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Antarctica_(orthographic_projection).svg",
+    "author": "Heraldry",
+    "credit": "Yükleyenin kendi çalışması The map has been created with the Generic Mapping Tools : https://www.generic-mapping-tools.org/ using one or more of these public-domain datasets for the relief: ETOPO2 ( topography / bathymetry ): http://www.ngdc.noaa.gov/mgg/global/global.html GLOBE ( topography ): http://www.ngdc.noaa.gov/mgg/topo/gltiles.html SRTM ( topography ): http://www2.jpl.nasa.gov/srtm/ বাংলা ∙ English ∙ español ∙ français ∙ italiano ∙ 日本語 ∙ македонски ∙ sicilianu ∙ 中文（简体） ∙ 中文（繁體） ∙ +/− Bu belgenin GNU Özgür Belgeleme Lisansı , Sürüm 1.2 veya Özgür Yazılım Vakfı tarafından yayımlanan sonraki herhangi bir sürüm şartları altında bu belgenin kopyalanması, dağıtılması ve/veya değiştirilmesi için izin verilmiştir; Değişmeyen Bölümler, Ön Kapak Metinleri ve Arka Kapak Metinleri yoktur. Lisansın bir kopyası GNU Özgür Belgeleme Lisansı sayfasında yer almaktadır. http://www.gnu.org/copyleft/fdl.html GFDL GNU Free Documentation License true true",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-cografya-2466226-a131fdb2": {
+   "wikipedia": {
+    "title": "İklim değişikliğini hafifletme",
+    "pageid": 2466226,
+    "url": "https://tr.wikipedia.org/wiki/%C4%B0klim_de%C4%9Fi%C5%9Fikli%C4%9Fini_hafifletme",
+    "lang": "tr",
+    "revid": 38502579,
+    "page_updated": "2026-11-07T02:14:58Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2019-10-02T10:43:36Z",
+    "created_by": "Uralunlucayakli",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "İklim değişikliği politikası"
+    ],
+    "reference_count": 717
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Biochar in climate change mitigation",
+     "venue": "Nature Geoscience",
+     "year": 2021,
+     "url": "https://doi.org/10.1038/s41561-021-00852-8",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Bioenergy and climate change mitigation: an assessment",
+     "venue": "GCB Bioenergy",
+     "year": 2014,
+     "url": "https://doi.org/10.1111/gcbb.12205",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A review of climate change, mitigation and adaptation",
+     "venue": "Renewable and Sustainable Energy Reviews",
+     "year": 2011,
+     "url": "https://doi.org/10.1016/j.rser.2011.09.009",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Aligning artificial intelligence with climate change mitigation",
+     "venue": "Nature Climate Change",
+     "year": 2022,
+     "url": "https://doi.org/10.1038/s41558-022-01377-7",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Cities: The core of climate change mitigation",
+     "venue": "Journal of Cleaner Production",
+     "year": 2018,
+     "url": "https://doi.org/10.1016/j.jclepro.2018.10.034",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Managing Forests for Climate Change Mitigation",
+     "venue": "Science",
+     "year": 2008,
+     "url": "https://doi.org/10.1126/science.1155458",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Transport: A roadblock to climate change mitigation?",
+     "venue": "Science",
+     "year": 2015,
+     "url": "https://doi.org/10.1126/science.aac8033",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "An Overview of the Role of Forests in Climate Change Mitigation",
+     "venue": "Sustainability",
+     "year": 2024,
+     "url": "https://doi.org/10.3390/su16146089",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Climate change mitigation",
+     "venue": "Climate Change and Law Collection",
+     "year": null,
+     "url": "https://doi.org/10.1163/9789004322714_cclc_2019-0012-071",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Climate Change Mitigation (Summary in French)",
+     "venue": "Climate Change Mitigation",
+     "year": 2015,
+     "url": "https://doi.org/10.1787/79c0724f-fr",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Global Warming Observed CO2 Emissions from fossil fuel burning vs IPCC scenarios-TR.svg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Global_Warming_Observed_CO2_Emissions_from_fossil_fuel_burning_vs_IPCC_scenarios-TR.svg/1280px-Global_Warming_Observed_CO2_Emissions_from_fossil_fuel_burning_vs_IPCC_scenarios-TR.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Global_Warming_Observed_CO2_Emissions_from_fossil_fuel_burning_vs_IPCC_scenarios-TR.svg",
+    "author": "Dana Nuccitelli, vectorized by User:Dcoetzee",
+    "credit": "Based on File:Global Warming Observed CO2 Emissions from fossil fuel burning vs IPCC scenarios.jpg, originally from http://www.skepticalscience.com/graphics.php",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-doga-2888954-5c76ef31": {
+   "wikipedia": {
+    "title": "İnsanın çevre üzerindeki etkisi",
+    "pageid": 2888954,
+    "url": "https://tr.wikipedia.org/wiki/%C4%B0nsan%C4%B1n_%C3%A7evre_%C3%BCzerindeki_etkisi",
+    "lang": "tr",
+    "revid": 38044071,
+    "page_updated": "2026-09-22T15:55:22Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2021-01-08T02:26:21Z",
+    "created_by": "Heidelbergensis",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Nüfusla gelişen çevre sorunları",
+     "Çevresel etkileri"
+    ],
+    "reference_count": 207
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Human Impact on the Environment",
+     "venue": "Springer eBooks",
+     "year": 2016,
+     "url": "https://doi.org/10.1007/978-3-319-24957-5",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Human impact on the environment in the Ethiopian and Eritrean highlands—a state of the art",
+     "venue": "Earth-Science Reviews",
+     "year": 2003,
+     "url": "https://doi.org/10.1016/s0012-8252(03)00078-3",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Earth Transformed: An Introduction to Human Impacts on the Environment",
+     "venue": "",
+     "year": 1997,
+     "url": "http://ci.nii.ac.jp/ncid/BA33678864",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Causality and the choice of measurements for detecting human impacts in marine environments.",
+     "venue": "Australian Journal of Marine and Freshwater Research",
+     "year": 1991,
+     "url": "https://doi.org/10.1071/mf9910539",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "HUMAN IMPACTS ON THE ENVIRONMENT: UNPREDICTABILITY AND THE PRIMACY OF PLACE",
+     "venue": "Physical Geography",
+     "year": 2001,
+     "url": "https://doi.org/10.1080/02723646.2001.10642746",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Human impact and changing environment",
+     "venue": "HAL",
+     "year": 2013,
+     "url": "https://hal.science/hal-02046367",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Human Impact on the Environment",
+     "venue": "Geography",
+     "year": 1991,
+     "url": "https://doi.org/10.1080/20436564.1991.12452299",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Human Impact on the Environment [Working Title]",
+     "venue": "IntechOpen",
+     "year": 2019,
+     "url": "https://doi.org/10.5772/intechopen.77733",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "The Impact of built Environment on human Behaviors",
+     "venue": "International Experts for Research Enrichment and Knowledge Exchange (IEREK)",
+     "year": null,
+     "url": "https://doi.org/10.21625/essd.v2i1.157.s11",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "HUMAN IMPACT ON ENVIRONMENT",
+     "venue": "Encyclopedia of Environmental Change",
+     "year": 2014,
+     "url": "https://doi.org/10.4135/9781446247501.n1918",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:The Earth seen from Apollo 17 with transparent background.png",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/The_Earth_seen_from_Apollo_17_with_transparent_background.png/1280px-The_Earth_seen_from_Apollo_17_with_transparent_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17_with_transparent_background.png",
+    "author": "NASA",
+    "credit": "http://nssdc.gsfc.nasa.gov/imgcat/html/object_page/a17_h_148_22727.html",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-dunya-mirasi-2179769-d3360a00": {
+   "wikipedia": {
+    "title": "Kültürel çalışmalar",
+    "pageid": 2179769,
+    "url": "https://tr.wikipedia.org/wiki/K%C3%BClt%C3%BCrel_%C3%A7al%C4%B1%C5%9Fmalar",
+    "lang": "tr",
+    "revid": 35878002,
+    "page_updated": "2025-08-21T20:11:10Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2016-12-04T22:57:46Z",
+    "created_by": "Handedemirhan",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Kültürel çalışmalar",
+     "Toplum felsefesi"
+    ],
+    "reference_count": 21
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "The Cultural Studies Reader",
+     "venue": "Taylor & Francis eBooks",
+     "year": 1993,
+     "url": "https://doi.org/10.4324/9780203190784",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "On \"Cultural Studies\"",
+     "venue": "Social Text",
+     "year": 1993,
+     "url": "https://doi.org/10.2307/466353",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Cultural Studies in the Future Tense",
+     "venue": "Duke University Press eBooks",
+     "year": 2010,
+     "url": "https://doi.org/10.1515/9780822393313",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The SAGE Dictionary of Cultural Studies",
+     "venue": "SAGE Publications Ltd eBooks",
+     "year": 2004,
+     "url": "https://doi.org/10.4135/9781446221280",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Cultural Studies in Question",
+     "venue": "SAGE Publications Ltd eBooks",
+     "year": 1997,
+     "url": "https://doi.org/10.4135/9781446278994",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Research Methods for Cultural Studies",
+     "venue": "Edinburgh University Press eBooks",
+     "year": 2008,
+     "url": "https://doi.org/10.1515/9780748631193",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Emergence of Cultural Studies and the Crisis of the Humanities",
+     "venue": "October",
+     "year": 1990,
+     "url": "https://doi.org/10.2307/778912",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Uses of Cultural Studies: A Textbook",
+     "venue": "SAGE Publications Ltd eBooks",
+     "year": 2005,
+     "url": "https://doi.org/10.4135/9781446212318",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Cultural studies after the cultural studies paradigm",
+     "venue": "Cultural Studies",
+     "year": 2005,
+     "url": "https://doi.org/10.1080/09502380500040407",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "From British Cultural Studies to International Cultural Studies",
+     "venue": "Cultural Studies: The Basics",
+     "year": 2011,
+     "url": "https://doi.org/10.4135/9781446278840.n4",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Signpost to the Institute of Cultural Studies, Obafemi Awolowo University, Ile Ife.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Signpost_to_the_Institute_of_Cultural_Studies%2C_Obafemi_Awolowo_University%2C_Ile_Ife.jpg/1280px-Signpost_to_the_Institute_of_Cultural_Studies%2C_Obafemi_Awolowo_University%2C_Ile_Ife.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Signpost_to_the_Institute_of_Cultural_Studies,_Obafemi_Awolowo_University,_Ile_Ife.jpg",
+    "author": "BigDareLibrary",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-hayvanlar-428967-cd5946b7": {
+   "wikipedia": {
+    "title": "Veganlık",
+    "pageid": 428967,
+    "url": "https://tr.wikipedia.org/wiki/Veganl%C4%B1k",
+    "lang": "tr",
+    "revid": 36711750,
+    "page_updated": "2026-01-26T04:37:48Z",
+    "accessed": "2026-11-27T08:15:30Z",
+    "created": "2004-11-11T07:36:17Z",
+    "created_by": "NYHC",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "1944 tanıtımları",
+     "Diyetler",
+     "Etik teorileri",
+     "Hayvan hakları",
+     "Sürdürülebilir gıda",
+     "Uygulamalı etik",
+     "Veganlık",
+     "Yaşam tarzları",
+     "Yeme alışkanlıkları"
+    ],
+    "reference_count": 83
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Vegan food geographies and the rise of Big Veganism",
+     "venue": "Progress in Human Geography",
+     "year": 2022,
+     "url": "https://doi.org/10.1177/03091325211051021",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Veganism as status passage",
+     "venue": "Appetite",
+     "year": 2003,
+     "url": "https://doi.org/10.1016/s0195-6663(03)00045-x",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Veganism, Identity and the Quest for Authenticity",
+     "venue": "Food Culture & Society",
+     "year": 2012,
+     "url": "https://doi.org/10.2752/175174412x13190510222101",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Veganism as a Cultural Movement: A Relational Approach",
+     "venue": "Social movement studies",
+     "year": 2006,
+     "url": "https://doi.org/10.1080/14742830600807543",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Political Veganism: An Empirical Analysis of Vegans’ Motives, Aims, and Political Engagement",
+     "venue": "Political Studies",
+     "year": 2020,
+     "url": "https://doi.org/10.1177/0032321720930179",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Veganism as a lifestyle movement",
+     "venue": "Sociology Compass",
+     "year": 2021,
+     "url": "https://doi.org/10.1111/soc4.12877",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Techno-Veganism",
+     "venue": "What Is Veganism For?",
+     "year": 2024,
+     "url": "https://doi.org/10.56687/9781529234343-008",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Losing Veganism",
+     "venue": "Veganism and Eating Disorder Recovery",
+     "year": 2022,
+     "url": "https://doi.org/10.4324/9781003310617-12",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Criminalising Veganism",
+     "venue": "Understanding Veganism",
+     "year": 2017,
+     "url": "https://doi.org/10.1007/978-3-319-52102-2_6",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Intersectional Veganism(s)",
+     "venue": "Veganism",
+     "year": 2021,
+     "url": "https://doi.org/10.5040/9781350124950.0010",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Vegan activism Madrid.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Vegan_activism_Madrid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Vegan_activism_Madrid.jpg",
+    "author": "Ertly",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

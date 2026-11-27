@@ -24,6 +24,150 @@
    "guid": "wpr-antik-uygarliklar-3478661-11f673bd",
    "last": "2026-11-27T07:54:41Z",
    "attempts": 0
+  },
+  "94952": {
+   "title": "Demir Çağı",
+   "status": "published",
+   "category": "arkeoloji",
+   "guid": "wpr-arkeoloji-94952-570282e5",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
+  },
+  "11090": {
+   "title": "Evrim",
+   "status": "published",
+   "category": "bilim",
+   "guid": "wpr-bilim-11090-1f5ef5c6",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
+  },
+  "3005320": {
+   "title": "Nobel Ödülü tartışmaları",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T08:15:30Z",
+   "category": "bilimsel-kesifler",
+   "stage": "görsel"
+  },
+  "11904": {
+   "title": "Genel görelilik",
+   "status": "published",
+   "category": "bilimsel-kesifler",
+   "guid": "wpr-bilimsel-kesifler-11904-88fac486",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
+  },
+  "1047": {
+   "title": "Bilim",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T08:15:30Z",
+   "category": "biyografiler",
+   "stage": "kalite"
+  },
+  "20908": {
+   "title": "Apollonios (Pergeli matematikçi)",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T08:15:30Z",
+   "category": "biyografiler",
+   "stage": "kalite"
+  },
+  "11084": {
+   "title": "Platon",
+   "status": "published",
+   "category": "biyografiler",
+   "guid": "wpr-biyografiler-11084-912009c6",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
+  },
+  "564278": {
+   "title": "Kuru temizleme",
+   "status": "published",
+   "category": "buluslar",
+   "guid": "wpr-buluslar-564278-04c2ca0f",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
+  },
+  "6238": {
+   "title": "Antarktika",
+   "status": "published",
+   "category": "cografi-kesifler",
+   "guid": "wpr-cografi-kesifler-6238-be59f914",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
+  },
+  "2466226": {
+   "title": "İklim değişikliğini hafifletme",
+   "status": "published",
+   "category": "cografya",
+   "guid": "wpr-cografya-2466226-a131fdb2",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
+  },
+  "2888954": {
+   "title": "İnsanın çevre üzerindeki etkisi",
+   "status": "published",
+   "category": "doga",
+   "guid": "wpr-doga-2888954-5c76ef31",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
+  },
+  "4472824": {
+   "title": "Rusya'nın Ukrayna'yı işgali sırasında kültürel mirasın tahribi (2022-günümüz)",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T08:15:30Z",
+   "category": "dunya-mirasi",
+   "stage": "görsel"
+  },
+  "1205852": {
+   "title": "Arap ülkelerindeki Dünya Mirasları",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T08:15:30Z",
+   "category": "dunya-mirasi",
+   "stage": "kaynak"
+  },
+  "1784896": {
+   "title": "Somut olmayan kültürel miras",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T08:15:30Z",
+   "category": "dunya-mirasi",
+   "stage": "kaynak"
+  },
+  "2179769": {
+   "title": "Kültürel çalışmalar",
+   "status": "published",
+   "category": "dunya-mirasi",
+   "guid": "wpr-dunya-mirasi-2179769-d3360a00",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
+  },
+  "2782826": {
+   "title": "Hayvan bilişi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T08:15:30Z",
+   "category": "hayvanlar",
+   "stage": "görsel"
+  },
+  "90712": {
+   "title": "Ornitorenk",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T08:15:30Z",
+   "category": "hayvanlar",
+   "stage": "kalite"
+  },
+  "428967": {
+   "title": "Veganlık",
+   "status": "published",
+   "category": "hayvanlar",
+   "guid": "wpr-hayvanlar-428967-cd5946b7",
+   "last": "2026-11-27T08:15:30Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -36,6 +180,126 @@
      "title": "Uruk dönemi Hakkında Kapsamlı Bilgi",
      "pageid": 3478661,
      "pub": "2026-11-27T07:54:41Z"
+    }
+   ]
+  },
+  "arkeoloji": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-arkeoloji-94952-570282e5",
+     "title": "Demir Çağı: Ansiklopedik Bilgi ve Ayrıntılar",
+     "pageid": 94952,
+     "pub": "2026-11-27T08:15:30Z"
+    }
+   ]
+  },
+  "bilim": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-bilim-11090-1f5ef5c6",
+     "title": "Evrim: Tarihçe, Özellikler ve Önemi",
+     "pageid": 11090,
+     "pub": "2026-11-27T08:15:30Z"
+    }
+   ]
+  },
+  "bilimsel-kesifler": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-bilimsel-kesifler-11904-88fac486",
+     "title": "Genel görelilik: Ansiklopedik Bilgi ve Ayrıntılar",
+     "pageid": 11904,
+     "pub": "2026-11-27T08:15:30Z"
+    }
+   ]
+  },
+  "biyografiler": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-biyografiler-11084-912009c6",
+     "title": "Platon: Ansiklopedik Bilgi ve Ayrıntılar",
+     "pageid": 11084,
+     "pub": "2026-11-27T08:15:30Z"
+    }
+   ]
+  },
+  "buluslar": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-buluslar-564278-04c2ca0f",
+     "title": "Kuru temizleme: Tarihçe, Özellikler ve Önemi",
+     "pageid": 564278,
+     "pub": "2026-11-27T08:15:30Z"
+    }
+   ]
+  },
+  "cografi-kesifler": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-cografi-kesifler-6238-be59f914",
+     "title": "Antarktika: Tarihçe, Özellikler ve Önemi",
+     "pageid": 6238,
+     "pub": "2026-11-27T08:15:30Z"
+    }
+   ]
+  },
+  "cografya": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-cografya-2466226-a131fdb2",
+     "title": "İklim değişikliğini hafifletme",
+     "pageid": 2466226,
+     "pub": "2026-11-27T08:15:30Z"
+    }
+   ]
+  },
+  "doga": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-doga-2888954-5c76ef31",
+     "title": "İnsanın çevre üzerindeki etkisi",
+     "pageid": 2888954,
+     "pub": "2026-11-27T08:15:30Z"
+    }
+   ]
+  },
+  "dunya-mirasi": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-dunya-mirasi-2179769-d3360a00",
+     "title": "Kültürel çalışmalar Hakkında Kapsamlı Bilgi",
+     "pageid": 2179769,
+     "pub": "2026-11-27T08:15:30Z"
+    }
+   ]
+  },
+  "hayvanlar": {
+   "count": 1,
+   "last_pub": "2026-11-27T08:15:30Z",
+   "items": [
+    {
+     "guid": "wpr-hayvanlar-428967-cd5946b7",
+     "title": "Veganlık: Bilinmesi Gerekenler",
+     "pageid": 428967,
+     "pub": "2026-11-27T08:15:30Z"
     }
    ]
   }
