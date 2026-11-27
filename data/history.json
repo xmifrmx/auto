@@ -120,6 +120,22 @@
    "guid": "wpr-cografya-27045-f98c8289",
    "last": "2026-11-27T17:24:21Z",
    "attempts": 0
+  },
+  "13801": {
+   "title": "Dünya",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T17:39:42Z",
+   "category": "doga",
+   "stage": "kalite"
+  },
+  "13912": {
+   "title": "Doğa",
+   "status": "published",
+   "category": "doga",
+   "guid": "wpr-doga-13912-5c7cf203",
+   "last": "2026-11-27T17:39:42Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -216,6 +232,18 @@
      "title": "İstanbul Boğazı Hakkında Kapsamlı Bilgi",
      "pageid": 27045,
      "pub": "2026-11-27T17:24:21Z"
+    }
+   ]
+  },
+  "doga": {
+   "count": 1,
+   "last_pub": "2026-11-27T17:39:42Z",
+   "items": [
+    {
+     "guid": "wpr-doga-13912-5c7cf203",
+     "title": "Doğa: Ansiklopedik Bilgi ve Ayrıntılar",
+     "pageid": 13912,
+     "pub": "2026-11-27T17:39:42Z"
     }
    ]
   }

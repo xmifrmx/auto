@@ -933,6 +933,122 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-doga-13912-5c7cf203": {
+   "wikipedia": {
+    "title": "Doğa",
+    "pageid": 13912,
+    "url": "https://tr.wikipedia.org/wiki/Do%C4%9Fa",
+    "lang": "tr",
+    "revid": 38632766,
+    "page_updated": "2026-11-19T20:19:11Z",
+    "accessed": "2026-11-27T17:39:42Z",
+    "created": "2005-08-08T20:17:09Z",
+    "created_by": "83.78.184.127",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Doğa",
+     "Kavramlar"
+    ],
+    "reference_count": 146
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Nature",
+     "venue": "Routledge eBooks",
+     "year": 2005,
+     "url": "https://doi.org/10.4324/9780203448410",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Neoliberal nature and the nature of neoliberalism",
+     "venue": "Geoforum",
+     "year": 2004,
+     "url": "https://doi.org/10.1016/j.geoforum.2003.07.003",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Contested Natures",
+     "venue": "SAGE Publications Ltd eBooks",
+     "year": 1999,
+     "url": "https://doi.org/10.4135/9781446217337",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Marx and Nature",
+     "venue": "Palgrave Macmillan US eBooks",
+     "year": 1999,
+     "url": "https://doi.org/10.1057/9780312299651",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Humans and Nature: How Knowing and Experiencing Nature Affect Well-Being",
+     "venue": "Annual Review of Environment and Resources",
+     "year": 2013,
+     "url": "https://doi.org/10.1146/annurev-environ-012312-110838",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Value in Nature and the Nature of Value",
+     "venue": "Royal Institute of Philosophy Supplement",
+     "year": 1994,
+     "url": "https://doi.org/10.1017/s1358246100006421",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Experience and nature.",
+     "venue": "W W Norton & Co eBooks",
+     "year": 1929,
+     "url": "https://doi.org/10.1037/13377-000",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Reconfiguring the Natures of Childhood",
+     "venue": "Routledge eBooks",
+     "year": 2013,
+     "url": "https://doi.org/10.4324/9780203582046",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Nature weekly news alert",
+     "venue": "Nature",
+     "year": 2015,
+     "url": "https://doi.org/10.1038/nature.2015.9777",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "The Nature Pub Quiz",
+     "venue": "Nature",
+     "year": 2015,
+     "url": "https://doi.org/10.1038/nature.2015.17953",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Carina Nebula.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Carina_Nebula.jpg/1280px-Carina_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Carina_Nebula.jpg",
+    "author": "ESO/T. Preibisch",
+    "credit": "http://www.eso.org/public/images/eso1208a/",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
