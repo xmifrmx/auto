@@ -71,8 +71,9 @@ Her aday konu şu sırayla işlenir; **herhangi bir aşamada başarısız olan k
 | `AI_REVIEW_MODEL` | (aynı model) | Bağımsız denetçi için farklı bir model (önerilir) |
 | `AI_TEMPERATURE` | `0.6` | Yazım sıcaklığı |
 | `AI_MAX_TOKENS` | `8192` | Çıktı token sınırı (kesilen yanıt hata sayılır; 2.000+ kelimelik makaleler için artırın) |
-| `DAILY_LIMIT` | `4` | Günlük en fazla yeni makale |
-| `ARTICLES_PER_RUN` | `1` | Çalışma başına yeni makale (6 saatte bir × 1 = günde 4) |
+| `DAILY_LIMIT` | `40` | Günlük en fazla yeni makale (kategori kotası açıkken en az `kategori sayısı × PER_CATEGORY_DAILY` olur; `0` = üretimi kapatır) |
+| `PER_CATEGORY_DAILY` | `2` | Her kategoriden günde üretilecek makale; bugün en az üretilen kategori önce işlenir (`0` = kota yok) |
+| `ARTICLES_PER_RUN` | `1` | Çalışma başına yeni makale (3 saatte bir × 1 = günde 8) |
 | `FEED_ITEMS` | `50` | Her RSS'te tutulan en yeni makale sayısı |
 | `MIN_QUALITY_SCORE` | `90` | Minimum yayın puanı |
 | `MIN_INDEPENDENT_SOURCES` | `2` | Gerekli bağımsız kaynak sayısı |
@@ -132,7 +133,7 @@ Ayrıca **Settings → Actions → General → Workflow permissions** altında *
 
 ## Otomatik çalışma ve manuel çalıştırma
 
-* **Zamanlama:** her 6 saatte bir (`17 */6 * * *`, UTC). Günlük sınır 4 makaledir; sınıra ulaşıldığında çalışma yapay zekâya hiç gitmez.
+* **Zamanlama:** her 3 saatte bir (`17 */3 * * *`, UTC). Çalışma başına 1 makale üretilir; günlük sınıra ulaşıldığında çalışma yapay zekâya hiç gitmez. Kategori kotası (`PER_CATEGORY_DAILY`) açıkken sıra, bugün en az makale üretilmiş kategoriden başlar.
 * **Kategori dengesi:** en az makalesi olan kategori önce işlenir.
 * **Manuel:** *Actions → Wikipedia Premium RSS → Run workflow*. Girdiler: makale sayısı, tek kategori (slug), yalnızca RSS'i yeniden kur.
 * **Eşzamanlılık:** aynı anda tek çalışma (`concurrency`), kayıtlar çakışmaz.
