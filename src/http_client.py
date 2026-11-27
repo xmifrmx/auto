@@ -115,8 +115,7 @@ class HttpClient:
         try:
             return json.loads(body.decode("utf-8"))
         except ValueError:
-            snippet = " ".join(body.decode("utf-8", "replace").split())[:160]      # tanı için yanıtın başı
-            raise HttpError(f"geçersiz JSON yanıtı (POST): {snippet or 'boş yanıt'}", transient=True)
+            raise HttpError("geçersiz JSON yanıtı (POST)", transient=True)
 
     def head_ok(self, url: str) -> dict:
         """Görsel gibi kaynakların erişilebilirliğini doğrular. -> {'ok', 'status', 'content_type'}"""
