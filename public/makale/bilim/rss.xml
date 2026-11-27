@@ -6,7 +6,7 @@
     <description>Bilimin temel kavramları, yasaları, teorileri ve bilim insanlarının çalışmaları.</description>
     <language>tr</language>
     <copyright>Makaleler Vikipedi içeriğinden türetilmiştir; CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)</copyright>
-    <lastBuildDate>Fri, 27 Nov 2026 11:00:11 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 11:35:12 +0000</lastBuildDate>
     <ttl>360</ttl>
     <generator>wikipedia-premium-rss</generator>
     <atom:link href="https://xmifrmx.github.io/auto/makale/bilim/rss.xml" rel="self" type="application/rss+xml" />
@@ -14,7 +14,7 @@
       <title>Evrim: Tarihçe, Özellikler ve Önemi</title>
       <link>https://tr.wikipedia.org/wiki/Evrim</link>
       <description>Evrim, popülasyondaki gen ve özellik dağılımının nesiller içerisinde seçilim baskısıyla değişmesidir. Bazen dünyanın evrimi, evrenin evrimi ya da kimyasal evrim gibi kavramlardan ayırmak amacıyla organik evrim ya da biyolojik evrim olarak da adlandırılır.</description>
-      <pubDate>Fri, 27 Nov 2026 08:15:30 +0000</pubDate>
+      <pubDate>Fri, 27 Nov 2026 11:35:12 +0000</pubDate>
       <guid isPermaLink="false">wpr-bilim-11090-1f5ef5c6</guid>
       <category>Bilim</category>
       <category>Evrim</category>
@@ -98,7 +98,7 @@
 <p>Mutasyonlar, genellikle genetik rekombinasyonlarla çoğaltılan (bkz. Gen duplikasyonu) kromozomların büyük bölümlerini içerebilirler ve böylece, bu genetik rekombinasyonlar sayesinde, genomda bir genin ek bir kopyası ortaya çıkabilir. Genlerin ek olarak kopyalanması, yeni genlerin geliştirilebilmesi için gerekli olan hammaddenin önemli bir kaynağıdır. En yeni genler, ortak ataları paylaşan ve kendinden önce var olmuş olan genlerin gen ailelerinden oluştuğu için bu genlerin ek olarak kopyalanması önemlidir. Örneğin, insan gözü ışığı algılayan yapılar oluşturmak için dört adet değişik gen kullanır: Bu genlerden üçü, renkli görmek için ve bir tanesi ise gece görüşü için kullanılır. Bu dört genin hepsi de, tek bir atasal genden türemiştir.</p>
 <p>Atasal bir gen, bu genin bir kopyası mutasyona uğrayıp yeni bir fonksiyona sahip olduğunda, yeni tür genler oluşturabilir. Bu yöntem, sistemin yedeklenmesini artırdığı için bir genin kopyalanması durumunda daha kolaydır. Bu şekilde, gen çiftindeki bir gen, yeni bir işlev kazanırken diğer gen kopyası, eski işlevini sürdürmeye devam eder. Diğer tip mutasyonlar ise, daha önceki şifrelenmemiş genlerden tamamen yeni genler bile oluşturabilirler.</p>
 <p>Yeni bir gen nesli, aynı zamanda kopyalanan birçok genin küçük parçalarını da içerebilir ve bu parçalarla yeni fonksiyonlara sahip yeni kombinasyonlar oluşturabilirler. Yeni genler, daha önceki parçaların karışmasıyla bir araya getirilirken bu parçalardan oluşan kümeler, daha karışık işlevlere sahip yeni kombinasyonların oluşması için birbirleriyle karıştırılabileceği, bağımsız ve basit işlevlere sahip modüller gibi davranırlar. Örneğin, poliketit sentazları, antibiyotik oluşturan büyük enzimlerdir ve montaj hattındaki her bir adım gibi, tüm süreçlerdeki her kataliz de böyle bir adım olup yaklaşık yüz kadar küme içermektedir.</p>
-<p>Bu yazı, Vikipedi’deki “Evrim” maddesinden (38625944 numaralı sürüm) derlenmiştir; metin yapay zekâ kullanılmadan kısaltılmış ve yeniden düzenlenmiştir. Vikipedi metinleri CC BY-SA 4.0 lisansı altındadır; bu derleme de aynı lisansla, Vikipedi katkıda bulunanlarına atıf yapılarak paylaşılır.</p>
+<p>Bu içerik, Vikipedi’deki “Evrim” maddesinden derlenmiştir; metin kısaltılmış ve yeniden düzenlenmiştir. Vikipedi kaynaklı içerikler CC BY-SA 4.0 lisansı kapsamında paylaşılmaktadır.</p>
 ]]></content:encoded>
     </item>
   </channel>

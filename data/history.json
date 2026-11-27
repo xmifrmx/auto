@@ -56,6 +56,14 @@
    "guid": "wpr-arkeoloji-3302415-f9e4880b",
    "last": "2026-11-27T11:23:40Z",
    "attempts": 0
+  },
+  "11090": {
+   "title": "Evrim",
+   "status": "published",
+   "category": "bilim",
+   "guid": "wpr-bilim-11090-1f5ef5c6",
+   "last": "2026-11-27T11:35:12Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -80,6 +88,18 @@
      "title": "Gravettiyen: Bilinmesi Gerekenler",
      "pageid": 3302415,
      "pub": "2026-11-27T11:23:40Z"
+    }
+   ]
+  },
+  "bilim": {
+   "count": 1,
+   "last_pub": "2026-11-27T11:35:12Z",
+   "items": [
+    {
+     "guid": "wpr-bilim-11090-1f5ef5c6",
+     "title": "Evrim: Tarihçe, Özellikler ve Önemi",
+     "pageid": 11090,
+     "pub": "2026-11-27T11:35:12Z"
     }
    ]
   }

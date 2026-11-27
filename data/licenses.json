@@ -265,6 +265,108 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-bilim-11090-1f5ef5c6": {
+   "wikipedia": {
+    "title": "Evrim",
+    "pageid": 11090,
+    "url": "https://tr.wikipedia.org/wiki/Evrim",
+    "lang": "tr",
+    "revid": 38625944,
+    "page_updated": "2026-11-18T22:28:38Z",
+    "accessed": "2026-11-27T11:35:12Z",
+    "created": "2005-07-03T19:14:26Z",
+    "created_by": "Barocan",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Biyoloji teorileri",
+     "Biyolojik evrim",
+     "Evrim",
+     "Evrimsel biyoloji"
+    ],
+    "reference_count": 716
+   },
+   "independent_sources": [
+    {
+     "verifier": "crossref",
+     "title": "Evolution and Society",
+     "venue": "Evolution",
+     "year": 2022,
+     "url": "https://doi.org/10.1093/hesc/9780197619629.003.0030",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Evolution in Space",
+     "venue": "Evolution",
+     "year": 2022,
+     "url": "https://doi.org/10.1093/hesc/9780197619629.003.0013",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Introducing Evolution",
+     "venue": "Evolution",
+     "year": 2021,
+     "url": "https://doi.org/10.1093/hesc/9780198862574.003.0001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Evolution and Development",
+     "venue": "Evolution",
+     "year": 2022,
+     "url": "https://doi.org/10.1093/hesc/9780197619629.003.0017",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Experimental Evolution",
+     "venue": "The Evolution of Life",
+     "year": 2014,
+     "url": "https://doi.org/10.1093/hesc/9780198712572.003.0013",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Morphogenesis and Evolution",
+     "venue": "Morphogenesis and Evolution",
+     "year": 1988,
+     "url": "https://doi.org/10.1093/oso/9780195049121.003.0011",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Adaptive Evolution",
+     "venue": "Developmental Plasticity and Evolution",
+     "year": 2003,
+     "url": "https://doi.org/10.1093/oso/9780195122343.003.0011",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Patterns of Evolution",
+     "venue": "Morphogenesis and Evolution",
+     "year": 1988,
+     "url": "https://doi.org/10.1093/oso/9780195049121.003.0010",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Evolution of a Tornado.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Evolution_of_a_Tornado.jpg/1280px-Evolution_of_a_Tornado.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Evolution_of_a_Tornado.jpg",
+    "author": "JasonWeingart",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
