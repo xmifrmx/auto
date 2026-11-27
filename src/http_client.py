@@ -31,6 +31,24 @@ def safe_url(url: str) -> str:
     return _SECRET_Q.sub(r"\1***", url)
 
 
+_SECRET_BODY = re.compile(r"(?i)(sk-|key[-_ ]?|bearer )[\w*.\-]{4,}")
+
+
+def error_reason(err) -> str:
+    """HTTP hata gövdesinden kısa, anahtar içermeyen neden (tanı için)."""
+    try:
+        raw = err.read()[:2000].decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001
+        return ""
+    try:
+        d = json.loads(raw)
+        e = d.get("error", d) if isinstance(d, dict) else d
+        raw = (e.get("message") or e.get("code") or str(e)) if isinstance(e, dict) else str(e)
+    except ValueError:
+        pass
+    return _SECRET_BODY.sub("***", " ".join(str(raw).split()))[:220]
+
+
 def _retry_after(err) -> int | None:
     try:
         return int(err.headers.get("Retry-After"))
@@ -55,7 +73,7 @@ class HttpClient:
         hdrs = {"User-Agent": self.user_agent, "Accept": "*/*"}
         hdrs.update(headers or {})
         retries = self.retries if retries is None else retries
-        last = None
+        last, last_status = None, None
         for n in range(retries + 1):
             if self.max_requests and self.count >= self.max_requests:
                 raise BudgetExceeded("çalışma başına HTTP istek bütçesi doldu")
@@ -70,14 +88,15 @@ class HttpClient:
                 self.sleep(self.pause)
                 return status, rh, body
             except urllib.error.HTTPError as e:
+                why = error_reason(e)
                 if e.code not in TRANSIENT:
-                    raise HttpError(f"HTTP {e.code}: {safe_url(url)[:200]}", status=e.code)
-                last, wait = f"HTTP {e.code}", _retry_after(e) or wait
+                    raise HttpError(f"HTTP {e.code}: {safe_url(url)[:200]}" + (f" — {why}" if why else ""), status=e.code)
+                last, last_status, wait = f"HTTP {e.code}" + (f" — {why}" if why else ""), e.code, _retry_after(e) or wait
             except (urllib.error.URLError, TimeoutError, OSError) as e:
                 last = str(getattr(e, "reason", e))
             if n < retries:
                 self.sleep(min(wait, 30))
-        raise HttpError(f"yanıt alınamadı ({last}): {safe_url(url)[:200]}", transient=True)
+        raise HttpError(f"yanıt alınamadı ({last}): {safe_url(url)[:200]}", status=last_status, transient=True)
 
     # ------------------------------------------------------------ kolaylıklar
     def get_json(self, url: str, params: dict | None = None, headers: dict | None = None, **kw):

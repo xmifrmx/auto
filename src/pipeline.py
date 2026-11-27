@@ -254,6 +254,16 @@ class Pipeline:
         if cap <= 0:
             self.log(f"Günlük sınıra ulaşıldı ({done_today}/{sch['daily_limit']}); yeni makale üretilmeyecek.")
             return
+        ping = getattr(self.ai, "ping", None)
+        if ping:                       # anahtar/model/kota sorunuysa Wikipedia ve doğrulama istekleri boşa harcanmasın
+            try:
+                ping()
+            except AiError as e:
+                self.stats["infra"] += 1
+                self.log(f"::error::AI ön kontrolü başarısız, üretim atlandı: {e}")
+                self.failed["jobs"].append({"time": iso(self.now), "category": "-", "title": "-", "pageid": 0,
+                                            "stage": "altyapı", "reasons": [str(e)[:400]], "score": None})
+                return
         rng = random.Random(f"{today}-{len(self.arts)}-{self.now.hour}")
         attempts = streak = 0
         for cat in self.category_order(only):

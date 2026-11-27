@@ -88,40 +88,61 @@ class AiClient:
         mt = int(max_tokens or self.cfg["max_tokens"])
         jm = self.cfg["json_mode"] if json_mode is None else json_mode
         kw = {"timeout": float(self.cfg["timeout"]), "retries": int(self.cfg["retries"])}
-        try:
-            if self.provider == "anthropic":
-                base = "https://api.anthropic.com/v1" if "api.openai.com" in self.base else self.base
-                url = base + "/messages"
-                d = self.http.post_json(url, {"model": model, "max_tokens": mt, "temperature": temp,
-                                              "system": system, "messages": [{"role": "user", "content": user}]},
-                                        headers={"x-api-key": self.key, "anthropic-version": "2023-06-01"}, **kw)
-                text = "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text")
-                finish = d.get("stop_reason")
-                truncated = finish == "max_tokens"
-                u = d.get("usage") or {}
-                self._count(u.get("input_tokens"), u.get("output_tokens"))
-            else:
-                payload = {"model": model, "temperature": temp, "max_tokens": mt,
-                           "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
-                if jm:
-                    payload["response_format"] = {"type": "json_object"}
-                d = self.http.post_json(f"{self.base}/chat/completions", payload,
-                                        headers={"Authorization": f"Bearer {self.key}"}, **kw)
-                choice = (d.get("choices") or [{}])[0]
-                text = (choice.get("message") or {}).get("content") or ""
-                finish = choice.get("finish_reason")
-                truncated = finish == "length"
-                u = d.get("usage") or {}
-                self._count(u.get("prompt_tokens"), u.get("completion_tokens"))
-        except HttpError as e:
-            if e.status in (400, 404, 422):
-                raise AiError(f"AI isteği reddedildi (HTTP {e.status}); model/parametre ayarlarını kontrol edin")
-            raise AiInfraError(f"AI servisine ulaşılamadı: {e}")
+        payload = None
+        for _ in range(3):      # bazı yeni OpenAI modelleri max_tokens/temperature yerine farklı parametre ister
+            try:
+                if self.provider == "anthropic":
+                    base = "https://api.anthropic.com/v1" if "api.openai.com" in self.base else self.base
+                    d = self.http.post_json(base + "/messages", {
+                        "model": model, "max_tokens": mt, "temperature": temp, "system": system,
+                        "messages": [{"role": "user", "content": user}]},
+                        headers={"x-api-key": self.key, "anthropic-version": "2023-06-01"}, **kw)
+                    text = "".join(b.get("text", "") for b in d.get("content") or [] if b.get("type") == "text")
+                    truncated = d.get("stop_reason") == "max_tokens"
+                    u = d.get("usage") or {}
+                    self._count(u.get("input_tokens"), u.get("output_tokens"))
+                else:
+                    if payload is None:
+                        payload = {"model": model, "temperature": temp, "max_tokens": mt,
+                                   "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
+                        if jm:
+                            payload["response_format"] = {"type": "json_object"}
+                    d = self.http.post_json(f"{self.base}/chat/completions", payload,
+                                            headers={"Authorization": f"Bearer {self.key}"}, **kw)
+                    choice = (d.get("choices") or [{}])[0]
+                    text = (choice.get("message") or {}).get("content") or ""
+                    truncated = choice.get("finish_reason") == "length"
+                    u = d.get("usage") or {}
+                    self._count(u.get("prompt_tokens"), u.get("completion_tokens"))
+                break
+            except HttpError as e:
+                msg = str(e)
+                if self.provider == "openai" and payload is not None and e.status == 400:
+                    if "max_completion_tokens" in msg and "max_tokens" in payload:
+                        payload["max_completion_tokens"] = payload.pop("max_tokens")
+                        continue
+                    if "temperature" in msg and "temperature" in payload:
+                        payload.pop("temperature")
+                        continue
+                if e.status in (400, 404, 422):
+                    raise AiError(f"AI isteği reddedildi (HTTP {e.status}); model/parametre ayarlarını kontrol edin: {msg[-220:]}")
+                hint = ""
+                if e.status == 429:
+                    hint = " [429: hesapta kredi/kota yok ya da istek sınırı aşıldı; sağlayıcı panelinden faturalandırma ve limitleri kontrol edin]"
+                elif e.status in (401, 403):
+                    hint = " [yetki hatası: AI_API_KEY geçersiz ya da bu modele erişim yok]"
+                raise AiInfraError(f"AI servisine ulaşılamadı: {msg}{hint}")
+        else:
+            raise AiError("AI isteği parametre uyumsuzluğu nedeniyle tamamlanamadı")
         if truncated:
             raise AiError("model yanıtı token sınırında kesildi (yarım makale); AI_MAX_TOKENS değerini artırın")
         if not text.strip():
             raise AiError("model boş yanıt döndürdü")
         return text
+
+    def ping(self) -> None:
+        """Çok küçük bir istekle anahtarı, modeli ve kotayı doğrular (başarısızsa hızlıca durmak için)."""
+        self.complete("Kısa yanıt ver.", "Yalnızca 'tamam' yaz.", max_tokens=16, temperature=0, json_mode=False)
 
     def complete_json(self, system: str, user: str, **kw) -> dict:
         return extract_json(self.complete(system, user, **kw))

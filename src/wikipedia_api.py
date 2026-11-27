@@ -43,10 +43,13 @@ class WikipediaClient:
         raise WikiError("maxlag: sunucu meşgul")
 
     def query_all(self, params: dict, base: str | None = None) -> dict:
-        """`continue` belirteçlerini izleyerek sayfa verilerini birleştirir. -> {pageid|title: sayfa}"""
+        """`continue` belirteçlerini izleyerek sayfa verilerini birleştirir. -> {pageid|title: sayfa}
+
+        Korumalar: aynı belirteç tekrar gelirse döngü kesilir; sunucu aynı metni her devamda yeniden
+        gönderirse metin çoğaltılmaz ve metin devamı bırakılır; üst sınır MAX_CONTINUES."""
         p = dict(params)
         acc: dict = {}
-        ext_cont = False
+        ext_cont, drop_ex, prev = False, False, None
         for _ in range(MAX_CONTINUES):
             data = self.api(p, base)
             for page in (data.get("query") or {}).get("pages", []):
@@ -54,16 +57,27 @@ class WikipediaClient:
                 for k, v in page.items():
                     if isinstance(v, list):
                         cur.setdefault(k, []).extend(v)
-                    elif k == "extract" and ext_cont and k in cur:
-                        cur[k] += v
+                    elif k == "extract" and k in cur:
+                        if ext_cont and v and v not in cur[k]:
+                            cur[k] += v
+                        elif v and v in cur[k]:
+                            drop_ex = True          # aynı metin yeniden geldi: metin devamı yok say
                     elif isinstance(v, dict):
                         cur.setdefault(k, {}).update(v)
                     else:
                         cur[k] = v
-            cont = data.get("continue")
-            if not cont:
+            cont = dict(data.get("continue") or {})
+            if drop_ex:
+                cont.pop("excontinue", None)
+            if not cont or set(cont) <= {"continue"}:
                 return acc
+            if cont == prev:
+                self.log("::warning::API aynı devam belirtecini tekrarladı; döngü kesildi")
+                return acc
+            prev = cont
             ext_cont = "excontinue" in cont
+            for k in [k for k in p if k.endswith("continue") and k not in cont]:
+                p.pop(k)
             p.update(cont)
         self.log(f"::warning::devam belirteci sınırı ({MAX_CONTINUES}) aşıldı; sonuç kısmi olabilir")
         return acc
@@ -116,24 +130,31 @@ class WikipediaClient:
 
     # ------------------------------------------------------------ tam sayfa
     def fetch_page(self, title: str) -> dict:
-        pages = self.query_all({
-            "action": "query", "titles": title, "redirects": "1",
-            "prop": "extracts|info|pageprops|pageimages|categories|langlinks|extlinks|revisions|images",
-            "explaintext": "1", "exsectionformat": "wiki", "inprop": "url",
-            "ppprop": "disambiguation|wikibase_item", "piprop": "name|original",
-            "clshow": "!hidden", "cllimit": "max", "lllang": "en", "lllimit": "max",
-            "ellimit": "max", "rvprop": "ids|timestamp|size", "imlimit": "max",
-        })
+        base = {"action": "query", "titles": title, "redirects": "1"}
+        # 1) metin ve temel bilgiler
+        pages = self.query_all({**base,
+            "prop": "extracts|info|pageprops|pageimages|langlinks|revisions", "explaintext": "1",
+            "exsectionformat": "wiki", "inprop": "url", "ppprop": "disambiguation|wikibase_item",
+            "piprop": "name|original", "lllang": "en", "lllimit": "max", "rvprop": "ids|timestamp|size"})
         if not pages:
             raise WikiError(f"sayfa alınamadı: {title}")
         p = next(iter(pages.values()))
         if p.get("missing") or not p.get("extract"):
             raise WikiError(f"sayfa yok ya da boş: {title}")
+        # 2) liste özellikleri ayrı istekler (her biri kendi devam belirteciyle; metin yeniden gelmez)
+        lists: dict = {}
+        for prop, extra in (("categories", {"clshow": "!hidden", "cllimit": "max"}),
+                            ("extlinks", {"ellimit": "max"}), ("images", {"imlimit": "max"})):
+            try:
+                got = self.query_all({**base, "prop": prop, **extra})
+                lists.update(next(iter(got.values()), {}))
+            except WikiError as e:
+                self.log(f"::warning::{prop} alınamadı ({title}): {e}")
         rev = (p.get("revisions") or [{}])[0]
         pp = p.get("pageprops") or {}
         ll = p.get("langlinks") or []
         links = []
-        for e in p.get("extlinks") or []:
+        for e in lists.get("extlinks") or []:
             u = e.get("url") if isinstance(e, dict) else e
             if u and u not in links:
                 links.append(u)
@@ -141,8 +162,8 @@ class WikipediaClient:
             "title": p["title"], "pageid": p["pageid"], "lang": self.lang, "url": p.get("fullurl") or "",
             "revid": rev.get("revid"), "updated": rev.get("timestamp") or p.get("touched"),
             "length": p.get("length") or rev.get("size") or 0, "text": p["extract"],
-            "categories": [c["title"] for c in p.get("categories") or [] if c.get("title")],
-            "images": [i["title"] for i in p.get("images") or [] if i.get("title")],
+            "categories": [c["title"] for c in lists.get("categories") or [] if c.get("title")],
+            "images": [i["title"] for i in lists.get("images") or [] if i.get("title")],
             "pageimage": p.get("pageimage"), "pageimage_original": p.get("original"),
             "wikibase_item": pp.get("wikibase_item"), "disambiguation": "disambiguation" in pp,
             "redirect": bool(p.get("redirect")),
