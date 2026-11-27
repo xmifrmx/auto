@@ -55,6 +55,28 @@
     "AI servisine ulaşılamadı: yanıt alınamadı (HTTP 429 — You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.): https://api.openai.com/v1/chat/completions [429: hesapta kredi/kota yok ya da istek sınırı aşıldı; sağlayıcı panelinden faturalandırma ve limitleri kontrol edin]"
    ],
    "score": null
+  },
+  {
+   "time": "2026-11-27T07:54:41Z",
+   "category": "antik-uygarliklar",
+   "title": "Mısır",
+   "pageid": 4308,
+   "stage": "kalite",
+   "reasons": [
+    "makale çok uzun (5389 > 3200 kelime)"
+   ],
+   "score": 94.2
+  },
+  {
+   "time": "2026-11-27T07:54:41Z",
+   "category": "antik-uygarliklar",
+   "title": "Maya uygarlığı",
+   "pageid": 48627,
+   "stage": "kalite",
+   "reasons": [
+    "makale çok uzun (10506 > 3200 kelime)"
+   ],
+   "score": 96.1
   }
  ]
 }

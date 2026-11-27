@@ -1,4 +1,139 @@
 {
  "version": 1,
- "records": {}
+ "records": {
+  "wpr-antik-uygarliklar-3478661-11f673bd": {
+   "wikipedia": {
+    "title": "Uruk dönemi",
+    "pageid": 3478661,
+    "url": "https://tr.wikipedia.org/wiki/Uruk_d%C3%B6nemi",
+    "lang": "tr",
+    "revid": 38010807,
+    "page_updated": "2026-09-19T22:04:34Z",
+    "accessed": "2026-11-27T07:54:41Z",
+    "created": "2022-12-04T16:52:43Z",
+    "created_by": "MRTFR55",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Asya'da Bakır Çağı'nda arkeolojik kültürler",
+     "Irak'ta arkeoloji",
+     "Irak'ta arkeolojik kültürler",
+     "Kuveyt'te arkeoloji",
+     "MÖ 4. binyıl",
+     "Sümer",
+     "Uruk",
+     "Uruk dönemi",
+     "Yakın Doğu'da arkeolojik kültürler"
+    ],
+    "reference_count": 42
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "The Uruk Period In Southern Mesopotamia",
+     "venue": "",
+     "year": 2001,
+     "url": "http://ehrafarchaeology.yale.edu/ehrafa/citation.do?method=citation&forward=browseAuthorsFullContext&id=mh60-023",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The End of Prehistory and The Uruk Period",
+     "venue": "Routledge eBooks",
+     "year": 2013,
+     "url": "https://doi.org/10.4324/9780203096604-13",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Problems of the Uruk-Period in Susiana, viewed from Uruk",
+     "venue": "Paléorient",
+     "year": 1985,
+     "url": "https://doi.org/10.3406/paleo.1985.4381",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The prehistory of imperialism: the case of Uruk period Mesopotamia",
+     "venue": "",
+     "year": 2001,
+     "url": "http://ehrafarchaeology.yale.edu/ehrafa/citation.do?method=citation&forward=browseAuthorsFullContext&id=mh60-019",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Uruk Period at Tell Leilan, Upper Habur.",
+     "venue": "Périodiques Scientifiques en Édition Électronique",
+     "year": 1989,
+     "url": "https://www.persee.fr/doc/paleo_0153-9345_1989_num_15_1_4955_t1_0282_0000_4",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A cylinder seal of the Uruk period",
+     "venue": "Institut français d'archéologie orientale eBooks",
+     "year": 1947,
+     "url": "https://katalog.ub.uni-heidelberg.de/titel/67885354",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The late Chalcolithic/Uruk Period in the Karababa Basin, Southeastern Turkey.",
+     "venue": "Périodiques Scientifiques en Édition Électronique",
+     "year": 1989,
+     "url": "https://www.persee.fr/doc/paleo_0153-9345_1989_num_15_1_4955_t1_0281_0000_4",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A Tablet of the Uruk Period in the Goucher College Collection",
+     "venue": "Journal of Near Eastern Studies",
+     "year": 1956,
+     "url": "https://doi.org/10.1086/371350",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Şanlıurfa İli Sınırları İçerisinde Uruk Dönemi Yerleşim Sistemi: Fırat Havzası ile Harran Ovasının Karşılaştırılması",
+     "venue": "Kocaeli Üniversitesi - AVESİS",
+     "year": 2019,
+     "url": "https://avesis.kocaeli.edu.tr/publication/details/39d51d8f-71c0-429b-8e3b-8a4269fc6e47/oai",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Uruk Period",
+     "venue": "Encyclopedic Dictionary of Archaeology",
+     "year": 2021,
+     "url": "https://doi.org/10.1007/978-3-030-58292-0_210118",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "başlangıç tarihi",
+     "year": 4000,
+     "in_wikipedia_text": true
+    },
+    {
+     "property": "bitiş tarihi",
+     "year": 3100,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Uruk expansion.svg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Uruk_expansion.svg/1280px-Uruk_expansion.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Uruk_expansion.svg",
+    "author": "Middle_East_topographic_map-blank.svg : Sémhur ( talk ) derivative work: Zunkir translator: Manlleus (ca)",
+    "credit": "Bu dosya şu kaynaktan türetilmiştir: Middle East topographic map-blank.svg :",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
+  }
+ }
 }
