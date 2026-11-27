@@ -7,9 +7,10 @@
     "contact_email": ""
   },
   "schedule": {
-    "daily_limit": 4,
+    "daily_limit": 40,
+    "per_category_daily": 2,
     "articles_per_run": 1,
-    "max_attempts_per_run": 8,
+    "max_attempts_per_run": 4,
     "max_failures_per_topic": 2,
     "max_infra_errors": 3,
     "feed_items": 50,
@@ -32,8 +33,8 @@
     "results_per_source": 8
   },
   "article": {
-    "min_words": 700,
-    "max_words": 3200,
+    "min_words": 550,
+    "max_words": 1200,
     "max_revisions": 2
   },
   "quality": {
@@ -60,16 +61,56 @@
   },
   "ai": {
     "provider": "openai",
-    "base_url": "https://api.openai.com/v1",
-    "model": "gpt-4o",
+    "base_url": "https://models.github.ai/inference",
+    "model": "meta/Llama-3.3-70B-Instruct",
     "review_model": "",
     "temperature": 0.6,
     "review_temperature": 0.1,
-    "max_tokens": 8192,
+    "max_tokens": 4000,
     "review_max_tokens": 3000,
-    "json_mode": true,
+    "json_mode": false,
     "timeout": 240,
-    "retries": 3
+    "retries": 3,
+    "fallback_extractive": true,
+    "fallbacks": [
+      {
+        "name": "github-llama-4-maverick",
+        "provider": "openai",
+        "base_url": "https://models.github.ai/inference",
+        "model": "meta/Llama-4-Maverick-17B-128E-Instruct-FP8",
+        "review_model": "",
+        "json_mode": false,
+        "key_env": "AI_API_KEY"
+      },
+      {
+        "name": "github-llama-4-scout",
+        "provider": "openai",
+        "base_url": "https://models.github.ai/inference",
+        "model": "meta/Llama-4-Scout-17B-16E-Instruct",
+        "review_model": "",
+        "json_mode": false,
+        "key_env": "AI_API_KEY"
+      },
+      {
+        "name": "groq-llama-3.3-70b (isteğe bağlı: GROQ_API_KEY)",
+        "provider": "openai",
+        "base_url": "https://api.groq.com/openai/v1",
+        "model": "llama-3.3-70b-versatile",
+        "review_model": "",
+        "json_mode": false,
+        "key_env": "GROQ_API_KEY"
+      },
+      {
+        "name": "openrouter-llama-free (isteğe bağlı: OPENROUTER_API_KEY)",
+        "provider": "openai",
+        "base_url": "https://openrouter.ai/api/v1",
+        "model": "meta-llama/llama-3.3-70b-instruct:free",
+        "review_model": "",
+        "json_mode": false,
+        "key_env": "OPENROUTER_API_KEY"
+      }
+    ],
+    "max_input_chars": 16000
   },
   "http": {
     "timeout": 25,
