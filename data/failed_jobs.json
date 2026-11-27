@@ -177,6 +177,17 @@
     "yinelenen içerik: başlık 'Platon: Ansiklopedik Bilgi ve Ayrıntılar' ile çok benzer (0.88)"
    ],
    "score": 92.1
+  },
+  {
+   "time": "2026-11-27T11:00:11Z",
+   "category": "-",
+   "title": "-",
+   "pageid": 0,
+   "stage": "altyapı",
+   "reasons": [
+    "AI servisine ulaşılamadı: HTTP 401: https://api.openai.com/v1/chat/completions — Incorrect API ***: ghs_1536************************************************************************************************************************************************************************************************* [yetki hatası: AI_API_KEY geçersiz ya da bu modele erişim yok]"
+   ],
+   "score": null
   }
  ]
 }
