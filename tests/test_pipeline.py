@@ -56,6 +56,11 @@ class FailingAi:
         raise AiInfraError("AI servisine ulaşılamadı")
 
 
+class PingFailAi(FailingAi):
+    def ping(self):
+        raise AiInfraError("429: kota yok")
+
+
 class PipelineTests(unittest.TestCase):
     def setUp(self):
         self.root = make_root()
@@ -218,6 +223,20 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(self.load("articles.json")["articles"], [])
         self.assertEqual(self.failed()[0]["stage"], "altyapı")
         self.assertEqual(self.load("history.json")["topics"], {})      # konu 'başarısız' sayılmadı
+
+    def test_ai_preflight_failure_skips_all_wikipedia_work(self):
+        class CountingWiki(F.FakeWiki):
+            calls = 0
+
+            def search(self, *a, **k):
+                CountingWiki.calls += 1
+                return super().search(*a, **k)
+        http = F.FakeHttp()
+        p = pipe(self.root, ai=PingFailAi(), http=http, wiki=CountingWiki())
+        self.assertEqual(p.run(only=CAT), 1)
+        self.assertEqual(CountingWiki.calls, 0)       # konu keşfine hiç geçilmedi
+        self.assertEqual(http.count, 0)               # doğrulama istekleri boşa gitmedi
+        self.assertEqual(self.failed()[0]["stage"], "altyapı")
 
     def test_topic_blocked_after_max_failures(self):
         short = F.article()

@@ -103,25 +103,78 @@ class WikipediaTests(unittest.TestCase):
     def wiki(self, *items):
         return WikipediaClient(client(Opener(*items)), lang="tr", sleep=lambda s: None, log=lambda *a: None)
 
-    def test_continuation_tokens_followed_and_merged(self):
-        p1 = {"query": {"pages": [{"pageid": 1, "title": "A", "extract": "Giriş\n== Bölüm ==\nbirinci ", "categories": [{"title": "Kategori:X"}],
-                                   "revisions": [{"revid": 5, "timestamp": "t"}], "fullurl": "u", "length": 99}]},
-              "continue": {"excontinue": 1, "clcontinue": "c1", "continue": "||"}}
-        p2 = {"query": {"pages": [{"pageid": 1, "title": "A", "extract": "ikinci bölüm metni", "categories": [{"title": "Kategori:Y"}]}]},
-              "continue": {"elcontinue": "e1", "continue": "||"}}
-        p3 = {"query": {"pages": [{"pageid": 1, "title": "A", "extlinks": [{"url": "https://k.org/1"}, {"url": "https://k.org/1"}]}]}}
-        w = self.wiki(Resp(p1), Resp(p2), Resp(p3))
+    def router(self, fn):
+        """URL'ye göre yanıt üreten sahte açıcı; istekleri kaydeder."""
+        class R:
+            requests = []
+
+            def __call__(self, req, timeout=None):
+                self.requests.append(req.full_url)
+                return Resp(fn(req.full_url))
+        r = R()
+        r.requests = []
+        return WikipediaClient(client(r), lang="tr", sleep=lambda s: None, log=lambda *a: None), r
+
+    def test_page_text_and_lists_fetched_separately_with_continuation(self):
+        def fn(url):
+            if "prop=extracts" in url:
+                return {"query": {"pages": [{"pageid": 1, "title": "A", "extract": "Giriş\n== Bölüm ==\nmetin", "fullurl": "u", "length": 99,
+                                             "revisions": [{"revid": 5, "timestamp": "t"}], "langlinks": [{"lang": "en", "title": "A en"}]}]}}
+            if "prop=categories" in url:
+                if "clcontinue" in url:
+                    return {"query": {"pages": [{"pageid": 1, "title": "A", "categories": [{"title": "Kategori:Y"}]}]}}
+                return {"query": {"pages": [{"pageid": 1, "title": "A", "categories": [{"title": "Kategori:X"}]}]},
+                        "continue": {"clcontinue": "c1", "continue": "||"}}
+            if "prop=extlinks" in url:
+                return {"query": {"pages": [{"pageid": 1, "title": "A", "extlinks": [{"url": "https://k.org/1"}, {"url": "https://k.org/1"}]}]}}
+            return {"query": {"pages": [{"pageid": 1, "title": "A", "images": [{"title": "Dosya:x.jpg"}]}]}}
+        w, r = self.router(fn)
         page = w.fetch_page("A")
-        self.assertEqual(page["text"], "Giriş\n== Bölüm ==\nbirinci ikinci bölüm metni")
+        self.assertEqual(page["text"], "Giriş\n== Bölüm ==\nmetin")
         self.assertEqual(page["categories"], ["Kategori:X", "Kategori:Y"])
         self.assertEqual(page["external_links"], ["https://k.org/1"])
-        self.assertEqual(page["revid"], 5)
+        self.assertEqual((page["revid"], page["en_title"], page["images"]), (5, "A en", ["Dosya:x.jpg"]))
+        self.assertEqual(len(r.requests), 5)          # metin + 3 liste (kategori 2 istek)
+        self.assertTrue(all("extract" not in u for u in r.requests[1:]))   # metin liste isteklerinde yeniden istenmez
+
+    def test_server_repeating_same_extract_does_not_duplicate_or_loop(self):
+        """Canlı çalışmada görülen hata: devam belirteci sınırı aşılıyordu."""
+        n = {"i": 0}
+
+        def fn(url):
+            if "prop=extracts" not in url:
+                return {"query": {"pages": [{"pageid": 1, "title": "A"}]}}
+            n["i"] += 1
+            return {"query": {"pages": [{"pageid": 1, "title": "A", "extract": "Aynı metin " * 50, "revisions": [{"revid": 1}]}]},
+                    "continue": {"excontinue": n["i"], "continue": "||"}}
+        w, r = self.router(fn)
+        page = w.fetch_page("A")
+        self.assertEqual(page["text"], "Aynı metin " * 50)
+        self.assertLessEqual(len(r.requests), 6)
+
+    def test_identical_continue_token_breaks_loop(self):
+        def fn(url):
+            return {"query": {"pages": [{"pageid": 1, "title": "A", "categories": [{"title": "K"}]}]},
+                    "continue": {"clcontinue": "ayni", "continue": "||"}}
+        w, r = self.router(fn)
+        w.query_all({"action": "query", "titles": "A", "prop": "categories"})
+        self.assertLessEqual(len(r.requests), 3)
+
+    def test_distinct_extract_chunks_are_still_joined(self):
+        def fn(url):
+            if "excontinue=1" in url:
+                return {"query": {"pages": [{"pageid": 1, "title": "A", "extract": "ikinci parça"}]}}
+            return {"query": {"pages": [{"pageid": 1, "title": "A", "extract": "birinci parça "}]},
+                    "continue": {"excontinue": 1, "continue": "||"}}
+        w, _ = self.router(fn)
+        got = w.query_all({"action": "query", "titles": "A", "prop": "extracts"})
+        self.assertEqual(got[1]["extract"], "birinci parça ikinci parça")
 
     def test_continuation_has_hard_limit(self):
         loop = {"query": {"pages": [{"pageid": 1, "title": "A", "extract": "x"}]}, "continue": {"excontinue": 1, "continue": "||"}}
         w = self.wiki(Resp(loop))
         w.fetch_page("A")
-        self.assertLessEqual(len(w.http.open.requests), 41)
+        self.assertLessEqual(len(w.http.open.requests), 45)
 
     def test_missing_page_raises(self):
         w = self.wiki(Resp({"query": {"pages": [{"title": "Yok", "missing": True}]}}))
@@ -213,6 +266,43 @@ class AiTests(unittest.TestCase):
             with self.subTest(text):
                 with self.assertRaises(AiError):
                     self.ai("openai", Resp(r)).complete_json("s", "u")
+
+    def test_429_gives_actionable_hint_and_body_reason_without_key(self):
+        err = urllib.error.HTTPError("http://x", 429, "e", {}, io.BytesIO(
+            b'{"error": {"message": "You exceeded your current quota. key sk-proj-ABCDEF123456", "type": "insufficient_quota"}}'))
+        with self.assertRaises(AiInfraError) as cm:
+            self.ai("openai", err).complete("s", "u")
+        msg = str(cm.exception)
+        self.assertIn("kredi/kota", msg)
+        self.assertIn("exceeded your current quota", msg)
+        self.assertNotIn("ABCDEF123456", msg)
+
+    def test_new_openai_models_param_fallback(self):
+        e1 = urllib.error.HTTPError("http://x", 400, "e", {}, io.BytesIO(
+            b'{"error": {"message": "Unsupported parameter: max_tokens is not supported with this model. Use max_completion_tokens instead."}}'))
+        e2 = urllib.error.HTTPError("http://x", 400, "e", {}, io.BytesIO(
+            b'{"error": {"message": "Unsupported value: temperature does not support 0.6 with this model."}}'))
+        ok = {"choices": [{"message": {"content": "{\"a\": 1}"}, "finish_reason": "stop"}]}
+        ai = self.ai("openai", e1, e2, Resp(ok))
+        self.assertEqual(ai.complete_json("s", "u"), {"a": 1})
+        last = json.loads(ai.http.open.requests[-1][2])
+        self.assertIn("max_completion_tokens", last)
+        self.assertNotIn("max_tokens", last)
+        self.assertNotIn("temperature", last)
+
+    def test_wrong_model_is_content_error_with_reason(self):
+        err = urllib.error.HTTPError("http://x", 404, "e", {}, io.BytesIO(b'{"error": {"message": "The model xyz does not exist"}}'))
+        with self.assertRaises(AiError) as cm:
+            self.ai("openai", err).complete("s", "u")
+        self.assertIn("does not exist", str(cm.exception))
+
+    def test_ping_makes_one_tiny_request(self):
+        ok = {"choices": [{"message": {"content": "tamam"}, "finish_reason": "stop"}]}
+        ai = self.ai("openai", Resp(ok))
+        ai.ping()
+        body = json.loads(ai.http.open.requests[0][2])
+        self.assertEqual(body["max_tokens"], 16)
+        self.assertNotIn("response_format", body)
 
     def test_auth_and_server_failures_are_infra_errors(self):
         with self.assertRaises(AiInfraError):
