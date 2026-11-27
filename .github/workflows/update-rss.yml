@@ -62,7 +62,7 @@ jobs:
           MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE }}
           MIN_INDEPENDENT_SOURCES: ${{ vars.MIN_INDEPENDENT_SOURCES }}
           WIKI_CONTACT: ${{ vars.WIKI_CONTACT }}
-          SITE_URL: ${{ vars.SITE_URL }}      # Cloudflare adresi (ör. https://auto.KULLANICI.workers.dev)
+          SITE_URL: ${{ vars.SITE_URL }}      # Cloudflare Workers adresi (ör. https://auto.mifrm.workers.dev)
           INPUT_COUNT: ${{ github.event.inputs.count }}
           INPUT_CATEGORY: ${{ github.event.inputs.category }}
           INPUT_REBUILD: ${{ github.event.inputs.rebuild_only }}
@@ -81,6 +81,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data public
+          # NOT: Yayın, Cloudflare Workers Builds tarafından bu işlemin push'u üzerine otomatik yapılır.
+          # Bu yüzden işlem mesajında [skip ci] / [skip cf] gibi atlama etiketleri KULLANILMAZ.
           if git diff --cached --quiet; then
             echo "Değişiklik yok."
           else
