@@ -80,6 +80,14 @@
    "guid": "wpr-bilimsel-kesifler-11904-88fac486",
    "last": "2026-11-27T11:45:27Z",
    "attempts": 0
+  },
+  "49558": {
+   "title": "Türkiye'de mimarlık",
+   "status": "published",
+   "category": "biyografiler",
+   "guid": "wpr-biyografiler-49558-2fe7d546",
+   "last": "2026-11-27T11:59:27Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -128,6 +136,18 @@
      "title": "Genel görelilik: Ansiklopedik Bilgi ve Ayrıntılar",
      "pageid": 11904,
      "pub": "2026-11-27T11:45:27Z"
+    }
+   ]
+  },
+  "biyografiler": {
+   "count": 1,
+   "last_pub": "2026-11-27T11:59:27Z",
+   "items": [
+    {
+     "guid": "wpr-biyografiler-49558-2fe7d546",
+     "title": "Türkiye'de mimarlık: Tarihçe, Özellikler ve Önemi",
+     "pageid": 49558,
+     "pub": "2026-11-27T11:59:27Z"
     }
    ]
   }

@@ -490,6 +490,122 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-biyografiler-49558-2fe7d546": {
+   "wikipedia": {
+    "title": "Türkiye'de mimarlık",
+    "pageid": 49558,
+    "url": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_mimarl%C4%B1k",
+    "lang": "tr",
+    "revid": 38644057,
+    "page_updated": "2026-11-21T01:50:30Z",
+    "accessed": "2026-11-27T11:59:27Z",
+    "created": "2006-02-02T16:09:39Z",
+    "created_by": "Onurcakiroglu",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Türk mimarisi",
+     "Türkiye'de mimarlık"
+    ],
+    "reference_count": 267
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "The Art and architecture of Turkey",
+     "venue": "Oxford University Press eBooks",
+     "year": 1980,
+     "url": "https://ci.nii.ac.jp/ncid/BA28729740",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A review of doctoral dissertations in architecture in Turkey",
+     "venue": "Journal of Human Sciences",
+     "year": 2018,
+     "url": "https://doi.org/10.14687/jhs.v15i3.5407",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "12 Women as Patrons of Architecture in Turkey",
+     "venue": "Harvard University Press eBooks",
+     "year": 1978,
+     "url": "https://doi.org/10.4159/harvard.9780674733091.c14",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Experience of Post-Modern Historicist Architecture in Turkey",
+     "venue": "Procedia Engineering",
+     "year": 2016,
+     "url": "https://doi.org/10.1016/j.proeng.2016.08.773",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The European Security Architecture and Turkey",
+     "venue": "The Turkish Yearbook of International Relations",
+     "year": 2010,
+     "url": "https://doi.org/10.1501/intrel_0000000264",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Contemporary Architecture in Turkey: An Evaluation",
+     "venue": "Architectural Design",
+     "year": 2004,
+     "url": "https://dialnet.unirioja.es/servlet/articulo?codigo=1059778",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Twentieth Century Architecture in Turkey",
+     "venue": "Newcastle University ePrints (Newcastle Univesity)",
+     "year": 2004,
+     "url": "https://doi.org/10.25405/ncl.34571079",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Utarit Izgi And Modern Architecture In Turkey",
+     "venue": "Istanbul Technical University Academic Open Archive (Istanbul Technical University)",
+     "year": 2009,
+     "url": "http://hdl.handle.net/11527/3268",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Solar Architecture in Turkey",
+     "venue": "Elsevier eBooks",
+     "year": 2000,
+     "url": "https://doi.org/10.1016/b978-008043895-5/50093-x",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Contemporary mosque architecture in Turkey",
+     "venue": "",
+     "year": 2013,
+     "url": "http://dar.aucegypt.edu/bitstream/10526/3554/1/Binder2.pdf",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Architecture of turkey.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Architecture_of_turkey.jpg/1280px-Architecture_of_turkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Architecture_of_turkey.jpg",
+    "author": "Kseher",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
