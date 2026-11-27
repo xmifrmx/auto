@@ -1,0 +1,117 @@
+name: Wikipedia Premium RSS
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"        # her 6 saatte bir (00:17, 06:17, 12:17, 18:17 UTC)
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Bu çalışmada en fazla yeni makale (boşsa ayardaki değer)"
+        required: false
+        default: ""
+      category:
+        description: "Yalnızca bu kategori (slug, ör. tarih). Boşsa dengeli seçim"
+        required: false
+        default: ""
+      rebuild_only:
+        description: "Yeni makale üretme; yalnızca RSS dosyalarını kayıtlardan yeniden kur"
+        type: boolean
+        default: false
+
+# Aynı anda tek çalışma: data/ kayıtlarının çakışmasını önler
+concurrency:
+  group: wikipedia-premium-rss
+  cancel-in-progress: false
+
+permissions:
+  contents: write      # data/ ve public/ kayıtlarını depoya işlemek için
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bağımlılıkları kur
+        run: python -m pip install -r requirements.txt
+
+      - name: Testleri çalıştır
+        run: python -m unittest discover -s tests -t .
+
+      - name: Makale üret ve RSS dosyalarını yayına hazırla
+        id: gen
+        env:
+          # Gizli anahtar YALNIZCA Secrets'tan gelir; kodda/loglarda yer almaz
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          # Değiştirilebilir ayarlar (Settings → Secrets and variables → Actions → Variables)
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_REVIEW_MODEL: ${{ vars.AI_REVIEW_MODEL }}
+          AI_TEMPERATURE: ${{ vars.AI_TEMPERATURE }}
+          AI_MAX_TOKENS: ${{ vars.AI_MAX_TOKENS }}
+          DAILY_LIMIT: ${{ vars.DAILY_LIMIT }}
+          ARTICLES_PER_RUN: ${{ vars.ARTICLES_PER_RUN }}
+          FEED_ITEMS: ${{ vars.FEED_ITEMS }}
+          MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE }}
+          MIN_INDEPENDENT_SOURCES: ${{ vars.MIN_INDEPENDENT_SOURCES }}
+          WIKI_CONTACT: ${{ vars.WIKI_CONTACT }}
+          INPUT_COUNT: ${{ github.event.inputs.count }}
+          INPUT_CATEGORY: ${{ github.event.inputs.category }}
+          INPUT_REBUILD: ${{ github.event.inputs.rebuild_only }}
+        run: |
+          mkdir -p logs
+          ARGS=()
+          [ -n "$INPUT_COUNT" ] && ARGS+=(--count "$INPUT_COUNT")
+          [ -n "$INPUT_CATEGORY" ] && ARGS+=(--category "$INPUT_CATEGORY")
+          [ "$INPUT_REBUILD" = "true" ] && ARGS+=(--rebuild-only)
+          set -o pipefail
+          python -m src.pipeline "${ARGS[@]}" 2>&1 | tee logs/run.log
+
+      - name: Kayıtları ve RSS dosyalarını depoya işle
+        if: always() && steps.gen.conclusion != 'skipped'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+          else
+            git commit -m "chore: RSS ve kayıt güncellemesi [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push
+          fi
+
+      - name: Hata kayıtlarını yükle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hata-kayitlari
+          path: |
+            logs/run.log
+            data/failed_jobs.json
+          if-no-files-found: ignore
+
+      # Yalnızca başarılı çalışmada yayınla: başarısız çalışma önceki geçerli RSS'leri bozmaz
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
