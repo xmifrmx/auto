@@ -1,4 +1,38 @@
 {
  "version": 1,
- "jobs": []
+ "jobs": [
+  {
+   "time": "2026-11-27T07:28:47Z",
+   "category": "antik-uygarliklar",
+   "title": "Mısır",
+   "pageid": 4308,
+   "stage": "altyapı",
+   "reasons": [
+    "AI servisine ulaşılamadı: yanıt alınamadı (HTTP 429): https://api.openai.com/v1/chat/completions"
+   ],
+   "score": null
+  },
+  {
+   "time": "2026-11-27T07:28:47Z",
+   "category": "antik-uygarliklar",
+   "title": "Maya uygarlığı",
+   "pageid": 48627,
+   "stage": "altyapı",
+   "reasons": [
+    "AI servisine ulaşılamadı: yanıt alınamadı (HTTP 429): https://api.openai.com/v1/chat/completions"
+   ],
+   "score": null
+  },
+  {
+   "time": "2026-11-27T07:28:47Z",
+   "category": "antik-uygarliklar",
+   "title": "Antik Mısır",
+   "pageid": 672,
+   "stage": "altyapı",
+   "reasons": [
+    "AI servisine ulaşılamadı: yanıt alınamadı (HTTP 429): https://api.openai.com/v1/chat/completions"
+   ],
+   "score": null
+  }
+ ]
 }
