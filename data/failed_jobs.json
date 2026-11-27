@@ -33,6 +33,17 @@
     "AI servisine ulaşılamadı: yanıt alınamadı (HTTP 429): https://api.openai.com/v1/chat/completions"
    ],
    "score": null
+  },
+  {
+   "time": "2026-11-27T07:39:30Z",
+   "category": "-",
+   "title": "-",
+   "pageid": 0,
+   "stage": "altyapı",
+   "reasons": [
+    "AI servisine ulaşılamadı: yanıt alınamadı (HTTP 429 — You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.): https://api.openai.com/v1/chat/completions [429: hesapta kredi/kota yok ya da istek sınırı aşıldı; sağlayıcı panelinden faturalandırma ve limitleri kontrol edin]"
+   ],
+   "score": null
   }
  ]
 }
