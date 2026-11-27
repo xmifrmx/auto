@@ -8,7 +8,7 @@ Vikipedi (Türkçe) maddelerini araştırıp, bağımsız akademik/kurumsal kayn
 
 ## İçindekiler
 1. [Nasıl çalışır](#nasıl-çalışır)
-   · [Ücretsiz sağlayıcılar](#ücretsiz--alternatif-yapay-zekâ-sağlayıcıları) · [Sorun giderme](#sorun-giderme)
+   · [Ücretsiz sağlayıcılar](#ücretsiz--alternatif-yapay-zekâ-sağlayıcıları) · [AI'sız mod](#aisiz-derleme-mod) · [Sorun giderme](#sorun-giderme)
 2. [Kurulum (adım adım)](#kurulum-adım-adım)
 3. [GitHub Secrets ve Variables](#github-secrets-ve-variables)
 4. [GitHub Pages'i etkinleştirme](#github-pagesi-etkinleştirme)
@@ -91,6 +91,22 @@ Sistem OpenAI'ye bağlı değildir; OpenAI uyumlu her servisle çalışır. Ücr
 | OpenRouter (`:free` modeller) | `openai` | `https://openrouter.ai/api/v1` | sitedeki bir `...:free` model |
 
 `AI_API_KEY` secret'ına o servisin anahtarını yazın. Ücretsiz katmanların dakikalık/günlük sınırları vardır (makale başına 2-6 çağrı yapılır; günde 4 makale genelde sığar). Ücretsiz katmanlarda gönderdiğiniz metnin sağlayıcı tarafından kullanılabileceğini koşullarından kontrol edin. Küçük/ücretsiz modellerde Türkçe kalite ve kaynaktan sapmama oranı düşebilir; kalite kapısı bu yüzden daha çok makaleyi reddedebilir. `AI_REVIEW_MODEL` ile denetçiyi farklı bir modele verebilirsiniz.
+
+## AI'sız (derleme) mod
+
+Yapay zekâ anahtarı yoksa ya da istenmiyorsa: **Settings → Secrets and variables → Actions → Variables** altında `AI_PROVIDER` = `none` tanımlayın. `AI_API_KEY` gerekmez, hiçbir yapay zekâ çağrısı yapılmaz.
+
+Bu modda sistem makaleyi **yazmaz, Vikipedi metninden derler**: giriş ve bölümler sırayla alınır; kaynakça, kısa satırlar, URL içeren satırlar çıkarılır; uzun paragraflar bölünür; SEO alanları (başlık, meta açıklama, anahtar kelimeler, ALT metni) metinden türetilir. Sonuç yine tam içerikli RSS 2.0'dır.
+
+**Bilmeniz gerekenler (dürüst sınırlar):**
+
+* Metin **özgün değildir**; Vikipedi'nin derlemesidir. Gövdedeki atıf bu yüzden "yeniden yazılmıştır" yerine **"derlenmiştir"** der ve RSS `dc:rights` alanı "özgün yazım değildir" notunu taşır. CC BY-SA 4.0 atıf ve aynı lisansla paylaşım zorunluluğu sürer.
+* Aynı metin Vikipedi'de de bulunduğu için arama motorları **yinelenen içerik** sayabilir; Blogger/reklam politikaları kopya içeriği kısıtlayabilir. Kendi sitenizde gelir veya sıralama beklentisi varsa bu modu kullanmadan önce bunu değerlendirin.
+* Bu modda **uygulanmayan** kapılar: bağımsız kaynak sayısı, kaynaktan kopya denetimi, yapay zekâ denetçisi, özgünlük ve doğal anlatım puanları (puan, uygulanan bileşenler üzerinden 100'e ölçeklenir). Bağımsız kaynaklar yine aranır ve kayda yazılır, ama yayını engellemez.
+* **Yine uygulanan** kapılar: en az 700 kelime ve 3 bölüm, geçerli HTML, meta açıklama ≤160 karakter, lisanslı ve erişilebilir görsel, atıf metni, RSS geçerliliği, tekrar (yinelenen konu) kontrolü, başlık/SEO kuralları.
+* Sonuç kalitesi kaynak maddenin kalitesine bağlıdır; bölümleri az veya parçalı maddeler reddedilir.
+
+Kayıtlarda (`data/articles.json`) bu makaleler `"mode": "extractive"` ile işaretlenir.
 
 ## Sorun giderme
 
@@ -269,6 +285,7 @@ wikipedia-premium-rss/
 │   ├── content_analyzer.py  # çözümleme, kaynak dosyası, temellendirme
 │   ├── source_verifier.py   # bağımsız kaynak doğrulama
 │   ├── article_engine.py    # istemler, şema, yazar + denetçi
+│   ├── extractive_engine.py # AI'sız derleme modu (AI_PROVIDER=none)
 │   ├── ai_client.py         # değiştirilebilir AI sağlayıcısı
 │   ├── seo_engine.py        # SEO alanları
 │   ├── html_builder.py      # Blogger uyumlu HTML + doğrulama
@@ -283,6 +300,6 @@ wikipedia-premium-rss/
 ├── config/  settings.json · categories.json
 ├── data/    history.json · articles.json · failed_jobs.json · licenses.json · update_queue.json · content/
 ├── public/  makale/<kategori>/rss.xml          # yalnızca RSS
-├── tests/   test_rss · test_html · test_duplicates · test_quality · test_licenses · test_clients · test_pipeline
+├── tests/   test_extractive · test_rss · test_html · test_duplicates · test_quality · test_licenses · test_clients · test_pipeline
 ├── requirements.txt · README.md · .gitignore
 ```
