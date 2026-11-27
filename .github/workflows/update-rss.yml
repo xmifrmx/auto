@@ -62,7 +62,7 @@ jobs:
           MIN_QUALITY_SCORE: ${{ vars.MIN_QUALITY_SCORE }}
           MIN_INDEPENDENT_SOURCES: ${{ vars.MIN_INDEPENDENT_SOURCES }}
           WIKI_CONTACT: ${{ vars.WIKI_CONTACT }}
-          SITE_URL: ${{ vars.SITE_URL }}      # Cloudflare Pages adresi (ör. https://proje.pages.dev)
+          SITE_URL: ${{ vars.SITE_URL }}      # Cloudflare adresi (ör. https://auto.KULLANICI.workers.dev)
           INPUT_COUNT: ${{ github.event.inputs.count }}
           INPUT_CATEGORY: ${{ github.event.inputs.category }}
           INPUT_REBUILD: ${{ github.event.inputs.rebuild_only }}
@@ -84,7 +84,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Değişiklik yok."
           else
-            git commit -m "chore: RSS ve kayıt güncellemesi [skip ci]"
+            git commit -m "chore: RSS ve kayıt güncellemesi"
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
             git push
           fi
@@ -98,11 +98,3 @@ jobs:
             logs/run.log
             data/failed_jobs.json
           if-no-files-found: ignore
-
-      # Yalnızca başarılı çalışmada yayınla: başarısız çalışma önceki geçerli RSS'leri bozmaz
-      - name: Cloudflare Pages'e yayınla
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=${{ vars.CLOUDFLARE_PROJECT }} --branch=main
