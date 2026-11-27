@@ -1292,6 +1292,124 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-ilginc-tarihsel-gercekler-3452862-313331a1": {
+   "wikipedia": {
+    "title": "Yerküre tarihi",
+    "pageid": 3452862,
+    "url": "https://tr.wikipedia.org/wiki/Yerk%C3%BCre_tarihi",
+    "lang": "tr",
+    "revid": 37696276,
+    "page_updated": "2026-08-05T20:09:06Z",
+    "accessed": "2026-11-27T18:41:29Z",
+    "created": "2022-10-02T16:39:48Z",
+    "created_by": "Harald the Bard",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Dünya tarihi",
+     "Jeokronoloji",
+     "Jeoloji teorileri",
+     "Tarihsel jeoloji"
+    ],
+    "reference_count": 860
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "The history of earth",
+     "venue": "",
+     "year": 1991,
+     "url": "http://ci.nii.ac.jp/ncid/BA24204610",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Geophagia: The History of Earth-Eating",
+     "venue": "Journal of the Royal Society of Medicine",
+     "year": 2002,
+     "url": "https://doi.org/10.1177/014107680209500313",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The history of Earth’s sulfur cycle",
+     "venue": "Nature Reviews Earth & Environment",
+     "year": 2024,
+     "url": "https://doi.org/10.1038/s43017-024-00615-0",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "History of Earth",
+     "venue": "",
+     "year": 2019,
+     "url": "https://pressbooks.uiowa.edu/methodsii/chapter/history-of-the-earth/",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Natural History of Earth",
+     "venue": "Routledge eBooks",
+     "year": 2006,
+     "url": "https://doi.org/10.4324/9780203004074",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "History of Earth Rotation",
+     "venue": "Elsevier eBooks",
+     "year": 2007,
+     "url": "https://doi.org/10.1016/b978-044452748-6.00148-6",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A Photobiological History of Earth",
+     "venue": "Springer eBooks",
+     "year": 2001,
+     "url": "https://doi.org/10.1007/978-1-4757-3486-7_1",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The deep history of Earth's biomass",
+     "venue": "Journal of the Geological Society",
+     "year": 2018,
+     "url": "https://doi.org/10.1144/jgs2018-061",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A 485-million-year history of Earth’s surface temperature",
+     "venue": "Science",
+     "year": 2024,
+     "url": "https://doi.org/10.1126/science.adk3705",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "History of Earth Sciences",
+     "venue": "Wiley eBooks",
+     "year": 2026,
+     "url": "https://doi.org/10.1002/9781394464395",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Geologic Clock with events and periods tr.svg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Geologic_Clock_with_events_and_periods_tr.svg/1280px-Geologic_Clock_with_events_and_periods_tr.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Geologic_Clock_with_events_and_periods_tr.svg",
+    "author": "Woudloper Derivative work: Harald the Bard",
+    "credit": "Bu dosya başka bir dosyadan çıkarıldı",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

@@ -160,6 +160,22 @@
    "guid": "wpr-hayvanlar-13309-fde50613",
    "last": "2026-11-27T18:06:15Z",
    "attempts": 0
+  },
+  "47261": {
+   "title": "İslam tarihi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T18:41:29Z",
+   "category": "ilginc-tarihsel-gercekler",
+   "stage": "görsel"
+  },
+  "3452862": {
+   "title": "Yerküre tarihi",
+   "status": "published",
+   "category": "ilginc-tarihsel-gercekler",
+   "guid": "wpr-ilginc-tarihsel-gercekler-3452862-313331a1",
+   "last": "2026-11-27T18:41:29Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -292,6 +308,18 @@
      "title": "Kuş Hakkında Kapsamlı Bilgi",
      "pageid": 13309,
      "pub": "2026-11-27T18:06:15Z"
+    }
+   ]
+  },
+  "ilginc-tarihsel-gercekler": {
+   "count": 1,
+   "last_pub": "2026-11-27T18:41:29Z",
+   "items": [
+    {
+     "guid": "wpr-ilginc-tarihsel-gercekler-3452862-313331a1",
+     "title": "Yerküre tarihi: Tarihçe, Özellikler ve Önemi",
+     "pageid": 3452862,
+     "pub": "2026-11-27T18:41:29Z"
     }
    ]
   }

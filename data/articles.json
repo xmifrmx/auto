@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T18:06:15Z",
+   "update_checked": "2026-11-27T18:41:29Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2622,6 +2622,245 @@
     "cautious_points": []
    },
    "content_file": "wpr-hayvanlar-13309-fde50613.html"
+  },
+  {
+   "guid": "wpr-ilginc-tarihsel-gercekler-3452862-313331a1",
+   "category": "ilginc-tarihsel-gercekler",
+   "category_label": "İlginç Tarihsel Gerçekler",
+   "pageid": 3452862,
+   "title": "Yerküre tarihi: Tarihçe, Özellikler ve Önemi",
+   "summary": "Yerküre tarihi, yerkürenin oluşumundan günümüze kadar olan süreci ele alır ve tarihin coğrafi, biyolojik ve jeolojik unsurlarını kapsar. Yerküre tarihinin incelenmesi, birçok disiplinin bir araya gelmesini gerektirir.",
+   "source_title": "Yerküre tarihi",
+   "source_url": "https://tr.wikipedia.org/wiki/Yerk%C3%BCre_tarihi",
+   "source_length": 254361,
+   "revid": 37696276,
+   "pub": "2026-11-27T18:41:29Z",
+   "date": "2026-11-27",
+   "seo": {
+    "title": "Yerküre tarihi: Tarihçe, Özellikler ve Önemi",
+    "seo_title": "Yerküre tarihi: Özet Bilgi",
+    "meta_description": "Yerküre tarihi, yerkürenin oluşumundan günümüze kadar olan süreci ele alır ve tarihin coğrafi, biyolojik ve jeolojik unsurlarını kapsar.",
+    "tagline": "Yerküre tarihi, yerkürenin oluşumundan günümüze kadar olan süreci ele alır ve tarihin coğrafi, biyolojik ve jeolojik unsurlarını kapsar.",
+    "focus_keyword": "Yerküre tarihi",
+    "related_keywords": [
+     "Dünya tarihi",
+     "Jeokronoloji",
+     "Jeoloji teorileri",
+     "Tarihsel jeoloji"
+    ],
+    "slug": "yerkure-tarihi",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/ilginc-tarihsel-gercekler/yerkure-tarihi/",
+    "image_alt": "Yerküre tarihi ile ilgili görsel: Jeolojik saat: Dünya'nın 4.5 milyar yıllık tarihinin bir saat üzerine yansıtılması (MYÖ",
+    "image_title": "Yerküre tarihi görseli",
+    "image_description": "Jeolojik saat: Dünya'nın 4.5 milyar yıllık tarihinin bir saat üzerine yansıtılması (MYÖ: Milyon yıl önce)"
+   },
+   "image": {
+    "file_title": "File:Geologic Clock with events and periods tr.svg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Geologic_Clock_with_events_and_periods_tr.svg/1280px-Geologic_Clock_with_events_and_periods_tr.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 1151,
+    "mime": "image/svg+xml",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Geologic_Clock_with_events_and_periods_tr.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Geologic_Clock_with_events_and_periods_tr.svg",
+    "author": "Woudloper Derivative work: Harald the Bard",
+    "credit": "Bu dosya başka bir dosyadan çıkarıldı",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution_required": false,
+    "description_source": "Jeolojik saat: Dünya'nın 4.5 milyar yıllık tarihinin bir saat üzerine yansıtılması (MYÖ: Milyon yıl önce)",
+    "date": "2022-05-30",
+    "url_checked": true
+   },
+   "rights": "“Yerküre tarihi” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 37696276). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "Yerküre tarihi, yerkürenin oluşumundan günümüze kadar olan süreci ele alır ve tarihin coğrafi, biyolojik ve jeolojik unsurlarını kapsar.",
+   "closing": "2003 yılında, hidrotermal bacaların yakınında, okyanus tabanı ve basıncında, yaklaşık 100 °C'de, gözenekli metal sülfür çökeltilerinin RNA sentezine yardımcı olacağı fikri ortaya atıldı.",
+   "word_count": 2581,
+   "score": 98.8,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 5.0,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 7.2,
+    "dogal_anlatim": 6.0,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 4.0,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     52016070926894,
+     1317721823942405,
+     255650170860478,
+     159372949531116,
+     988111637587593,
+     73939769941814,
+     462619616109105,
+     232419994984899,
+     8574556970322,
+     95136773444807,
+     1462405643396864,
+     60813219065744,
+     363222290062344,
+     175438412817133,
+     227863641912002,
+     146848308667732,
+     389649406614142,
+     4557528967599031,
+     1041794797425038,
+     2682880721206596,
+     2821329924175477,
+     1039599871449114,
+     471189761246278,
+     198343770715630,
+     681318332424945,
+     1564927861776321,
+     760661458980944,
+     702637049161173,
+     1124503515586413,
+     662755823359428,
+     868604850297290,
+     55035493368811,
+     903650580488251,
+     979144229327941,
+     352156631550131,
+     71687240273605,
+     221836941268820,
+     1243097340230044,
+     747111592985850,
+     382671881467909,
+     709099874607713,
+     2761042715080810,
+     2552527283580636,
+     925028737807240,
+     1142691030550914,
+     554604240940741,
+     2912866318646224,
+     1176535696450272,
+     146228745617612,
+     1121124830211901,
+     813505732855952,
+     49491215245143,
+     46174072510088,
+     20655337318632,
+     1007700271538048,
+     977094018707074,
+     426752528482516,
+     208198337829707,
+     2135125342828251,
+     621285061636877,
+     392644814268748,
+     1625600757334614,
+     425326954156940,
+     2248169004498138
+    ],
+    "terms": {
+     "yerku": 63,
+     "olusu": 28,
+     "yil": 28,
+     "milya": 25,
+     "olan": 24,
+     "basla": 22,
+     "zaman": 21,
+     "4": 21,
+     "ilk": 20,
+     "atmos": 19,
+     "donem": 19,
+     "gunes": 19,
+     "tarih": 18,
+     "gunum": 16,
+     "bulun": 16,
+     "dunya": 16,
+     "bulut": 16,
+     "once": 15,
+     "meyda": 15,
+     "carpi": 15,
+     "yakla": 15,
+     "okyan": 14,
+     "neden": 14,
+     "olust": 14,
+     "getir": 13,
+     "kendi": 13,
+     "arkee": 12,
+     "onces": 12,
+     "canli": 12,
+     "ortay": 12,
+     "goste": 11,
+     "hadee": 11,
+     "gerce": 11,
+     "buyuk": 11,
+     "olmas": 11,
+     "yasam": 10,
+     "biles": 10,
+     "oldug": 10,
+     "kayac": 10,
+     "rna": 10,
+     "oksij": 9,
+     "erken": 9,
+     "yildi": 9,
+     "olabi": 9,
+     "olusa": 9,
+     "yogun": 9,
+     "sahip": 9,
+     "jeolo": 8,
+     "ust": 8,
+     "gok": 8,
+     "kabug": 8,
+     "olusm": 8,
+     "5": 8,
+     "milyo": 8,
+     "cizel": 8,
+     "siste": 8,
+     "madde": 8,
+     "manto": 8,
+     "surec": 7,
+     "kimya": 7,
+     "gelen": 7,
+     "yuzey": 7,
+     "diger": 7,
+     "cogun": 7,
+     "gezeg": 7,
+     "prote": 7,
+     "uzeri": 7,
+     "2": 7,
+     "3": 7,
+     "hipot": 7,
+     "acikl": 7,
+     "kismi": 7,
+     "metal": 7,
+     "geldi": 7,
+     "yer": 6,
+     "yani": 6,
+     "veril": 6,
+     "yukse": 6,
+     "dusun": 6,
+     "sagla": 6
+    },
+    "norm_topic": "yerkure tarihi",
+    "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
+   },
+   "update_checked": "2026-11-27T18:41:29Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2022-10-02T16:39:48Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-ilginc-tarihsel-gercekler-3452862-313331a1.html"
   }
  ]
 }
