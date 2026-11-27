@@ -88,6 +88,22 @@
    "guid": "wpr-biyografiler-49558-2fe7d546",
    "last": "2026-11-27T11:59:27Z",
    "attempts": 0
+  },
+  "1958": {
+   "title": "Amerika Birleşik Devletleri",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T13:29:29Z",
+   "category": "buluslar",
+   "stage": "kalite"
+  },
+  "320389": {
+   "title": "Bilgisayar donanımı tarihi",
+   "status": "published",
+   "category": "buluslar",
+   "guid": "wpr-buluslar-320389-85d9df6e",
+   "last": "2026-11-27T13:29:29Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -148,6 +164,18 @@
      "title": "Türkiye'de mimarlık: Tarihçe, Özellikler ve Önemi",
      "pageid": 49558,
      "pub": "2026-11-27T11:59:27Z"
+    }
+   ]
+  },
+  "buluslar": {
+   "count": 1,
+   "last_pub": "2026-11-27T13:29:29Z",
+   "items": [
+    {
+     "guid": "wpr-buluslar-320389-85d9df6e",
+     "title": "Bilgisayar donanımı tarihi",
+     "pageid": 320389,
+     "pub": "2026-11-27T13:29:29Z"
     }
    ]
   }

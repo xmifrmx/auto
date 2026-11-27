@@ -606,6 +606,123 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-buluslar-320389-85d9df6e": {
+   "wikipedia": {
+    "title": "Bilgisayar donanımı tarihi",
+    "pageid": 320389,
+    "url": "https://tr.wikipedia.org/wiki/Bilgisayar_donan%C4%B1m%C4%B1_tarihi",
+    "lang": "tr",
+    "revid": 38653558,
+    "page_updated": "2026-11-21T22:45:31Z",
+    "accessed": "2026-11-27T13:29:29Z",
+    "created": "2007-05-18T19:33:51Z",
+    "created_by": "Levent",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Bilgisayar donanımları",
+     "Bilgisayar tarihi",
+     "Teknoloji tarihi"
+    ],
+    "reference_count": 517
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Physical reservoir computing in neural-network hardware history: Dynamics features of spin-wave and optical reservoirs",
+     "venue": "",
+     "year": 2020,
+     "url": "https://confit.atlas.jp/guide/event/jnns2020/subject/GS-05/detail",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Computing: A Concise History",
+     "venue": "The MIT Press eBooks",
+     "year": 2012,
+     "url": "https://doi.org/10.7551/mitpress/9426.001.0001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A Survey of Neuromorphic Computing and Neural Networks in Hardware",
+     "venue": "arXiv",
+     "year": 2017,
+     "url": "https://doi.org/10.48550/arxiv.1705.06963",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A History of Modern Computing (review)",
+     "venue": "Technology and Culture",
+     "year": 2001,
+     "url": "https://doi.org/10.1353/tech.2001.0108",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Current trends in computing: hardware, software and nuclear magnetic resonance research",
+     "venue": "Journal of Molecular Graphics",
+     "year": 1986,
+     "url": "https://doi.org/10.1016/0263-7855(86)80020-0",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "History of Computing",
+     "venue": "Texts in computer science",
+     "year": 2013,
+     "url": "https://doi.org/10.1007/978-1-4471-4990-3_1",
+     "relevance": 0.67
+    },
+    {
+     "verifier": "crossref",
+     "title": "History of Computer Hardware",
+     "venue": "Internet and Personal Computing Fads",
+     "year": 2004,
+     "url": "https://doi.org/10.1201/9781482269390-56",
+     "relevance": 0.67
+    },
+    {
+     "verifier": "crossref",
+     "title": "Computing Hardware",
+     "venue": "Artificial Intelligence before Computers",
+     "year": 2026,
+     "url": "https://doi.org/10.4324/9781003770725-9",
+     "relevance": 0.67
+    },
+    {
+     "verifier": "crossref",
+     "title": "Approximate computing across the hardware and software stacks",
+     "venue": "Many-Core Computing: Hardware and Software",
+     "year": 2019,
+     "url": "https://doi.org/10.1049/pbpc022e_ch20",
+     "relevance": 0.67
+    },
+    {
+     "verifier": "crossref",
+     "title": "Quantum Computing. Hardware Abstraction Layer",
+     "venue": "BSI British Standards",
+     "year": null,
+     "url": "https://doi.org/10.3403/pdeas18435",
+     "relevance": 0.67
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Glen Beck and Betty Snyder program the ENIAC in building 328 at the Ballistic Research Laboratory.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg/1280px-Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg",
+    "author": "Bilinmiyor Unknown author",
+    "credit": "U.S. Army Photo",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
