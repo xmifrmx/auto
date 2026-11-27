@@ -20,9 +20,10 @@ DEFAULTS: dict = {
         "contact_email": "",
     },
     "schedule": {
-        "daily_limit": 4,              # günlük en fazla yeni makale
-        "articles_per_run": 1,         # bir çalışmada en fazla yeni makale (6 saatte bir x 1 = günde 4)
-        "max_attempts_per_run": 8,     # bir çalışmada denenecek en fazla aday konu (sonsuz döngü / maliyet sınırı)
+        "daily_limit": 40,             # günlük en fazla yeni makale (en az kategori sayısı x per_category_daily'e yükseltilir; 0 = üretimi kapat)
+        "per_category_daily": 2,       # her kategoriden günde üretilecek makale (0 = kota yok)
+        "articles_per_run": 10,        # bir çalışmada en fazla yeni makale
+        "max_attempts_per_run": 80,    # bir çalışmada denenecek en fazla aday konu (sonsuz döngü / maliyet sınırı)
         "max_failures_per_topic": 2,   # bir konu bu kadar başarısız olursa bir daha denenmez
         "max_infra_errors": 3,         # ardışık altyapı (ağ/AI) hatasında çalışma durdurulur
         "feed_items": 50,              # her kategori RSS'inde en yeni kaç makale
@@ -69,7 +70,7 @@ DEFAULTS: dict = {
         "timeout": 240,
         "retries": 3,
     },
-    "http": {"timeout": 25, "retries": 4, "pause": 0.15, "max_requests_per_run": 600},
+    "http": {"timeout": 25, "retries": 4, "pause": 0.15, "max_requests_per_run": 4000},
 }
 
 # ortam değişkeni -> (bölüm, anahtar, tür)
@@ -81,6 +82,7 @@ ENV_MAP = {
     "AI_TEMPERATURE": ("ai", "temperature", float),
     "AI_MAX_TOKENS": ("ai", "max_tokens", int),
     "DAILY_LIMIT": ("schedule", "daily_limit", int),
+    "PER_CATEGORY_DAILY": ("schedule", "per_category_daily", int),
     "ARTICLES_PER_RUN": ("schedule", "articles_per_run", int),
     "FEED_ITEMS": ("schedule", "feed_items", int),
     "MIN_QUALITY_SCORE": ("quality", "min_score", int),

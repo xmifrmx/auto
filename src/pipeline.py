@@ -259,17 +259,24 @@ class Pipeline:
     # ------------------------------------------------------------------ ana akış
     def category_order(self, only: str | None) -> list[dict]:
         cnt = Counter(a["category"] for a in self.arts)
+        today = self.now.strftime("%Y-%m-%d")
+        tcnt = Counter(a["category"] for a in self.arts if a.get("date") == today)
         last = {c["slug"]: (self.history["categories"].get(c["slug"]) or {}).get("last_pub", "") for c in self.cats}
         cats = [c for c in self.cats if not only or c["slug"] == only]
-        return sorted(cats, key=lambda c: (cnt[c["slug"]], last[c["slug"]], c["slug"]))
+        # önce bugün en az üretilen kategori (günlük kategori kotası), sonra toplam sayı ve son yayın zamanı
+        return sorted(cats, key=lambda c: (tcnt[c["slug"]], cnt[c["slug"]], last[c["slug"]], c["slug"]))
 
     def generate(self, limit: int | None, only: str | None) -> None:
         sch = self.s["schedule"]
         today = self.now.strftime("%Y-%m-%d")
         done_today = sum(1 for a in self.arts if a["date"] == today)
-        cap = min(limit or int(sch["articles_per_run"]), int(sch["daily_limit"]) - done_today)
+        per_cat = int(sch.get("per_category_daily", 0) or 0)     # her kategoriden günde en az bu kadar makale
+        daily = int(sch["daily_limit"])
+        if daily > 0 and per_cat > 0:
+            daily = max(daily, per_cat * len(self.cats))         # kategori kotası toplam sınırdan küçük kalamaz
+        cap = min(limit or int(sch["articles_per_run"]), daily - done_today)
         if cap <= 0:
-            self.log(f"Günlük sınıra ulaşıldı ({done_today}/{sch['daily_limit']}); yeni makale üretilmeyecek.")
+            self.log(f"Günlük sınıra ulaşıldı ({done_today}/{daily}); yeni makale üretilmeyecek.")
             return
         ping = getattr(self.ai, "ping", None)
         if ping:                       # anahtar/model/kota sorunuysa Wikipedia ve doğrulama istekleri boşa harcanmasın
@@ -282,39 +289,51 @@ class Pipeline:
                                             "stage": "altyapı", "reasons": [str(e)[:400]], "score": None})
                 return
         rng = random.Random(f"{today}-{len(self.arts)}-{self.now.hour}")
+        today_cnt = Counter(a["category"] for a in self.arts if a["date"] == today)
         attempts = streak = 0
-        for cat in self.category_order(only):
-            if self.stats["published"] >= cap or attempts >= int(sch["max_attempts_per_run"]):
-                break
-            self.log(f"== {cat['label']} ({cat['slug']})")
-            try:
-                cands = topic_discovery.discover(self.wiki, cat, self.s, self.known(), rng, self.log)
-            except (WikiError, HttpError) as e:
-                self.log(f"::warning::konu keşfi başarısız: {e}")
-                streak += 1
-                if streak >= int(sch["max_infra_errors"]):
+        max_attempts = int(sch["max_attempts_per_run"])
+        progress = True
+        while progress and self.stats["published"] < cap and attempts < max_attempts:
+            # Kota açıksa tur tekrarlanır (her turda kategori başına en fazla 1 makale); kota kapalıysa tek tur.
+            progress = False
+            for cat in self.category_order(only):
+                if self.stats["published"] >= cap or attempts >= max_attempts:
                     break
-                continue
-            for cand in cands:
-                if self.stats["published"] >= cap or attempts >= int(sch["max_attempts_per_run"]):
-                    break
-                attempts += 1
+                if per_cat > 0 and today_cnt[cat["slug"]] >= per_cat:
+                    continue
+                self.log(f"== {cat['label']} ({cat['slug']}) bugün {today_cnt[cat['slug']]}/{per_cat or '-'}")
                 try:
-                    out = self.process(cat, cand)
-                    streak = 0
-                except (InfraError, BudgetExceeded) as e:
+                    cands = topic_discovery.discover(self.wiki, cat, self.s, self.known(), rng, self.log)
+                except (WikiError, HttpError) as e:
+                    self.log(f"::warning::konu keşfi başarısız: {e}")
                     streak += 1
-                    self.stats["infra"] += 1
-                    self.log(f"::warning::altyapı hatası: {e}")
-                    self.failed["jobs"].append({"time": iso(self.now), "category": cat["slug"], "title": cand["title"],
-                                                "pageid": cand["pageid"], "stage": "altyapı", "reasons": [str(e)[:300]],
-                                                "score": None})
-                    if streak >= int(sch["max_infra_errors"]) or isinstance(e, BudgetExceeded):
-                        self.log("::error::art arda altyapı hatası/bütçe aşımı; çalışma durduruluyor")
+                    if streak >= int(sch["max_infra_errors"]):
                         return
                     continue
-                if out == "published":
-                    break
+                for cand in cands:
+                    if self.stats["published"] >= cap or attempts >= max_attempts:
+                        break
+                    attempts += 1
+                    try:
+                        out = self.process(cat, cand)
+                        streak = 0
+                    except (InfraError, BudgetExceeded) as e:
+                        streak += 1
+                        self.stats["infra"] += 1
+                        self.log(f"::warning::altyapı hatası: {e}")
+                        self.failed["jobs"].append({"time": iso(self.now), "category": cat["slug"], "title": cand["title"],
+                                                    "pageid": cand["pageid"], "stage": "altyapı", "reasons": [str(e)[:300]],
+                                                    "score": None})
+                        if streak >= int(sch["max_infra_errors"]) or isinstance(e, BudgetExceeded):
+                            self.log("::error::art arda altyapı hatası/bütçe aşımı; çalışma durduruluyor")
+                            return
+                        continue
+                    if out == "published":
+                        today_cnt[cat["slug"]] += 1
+                        progress = True
+                        break
+            if per_cat <= 0:
+                break
 
     def run(self, limit=None, only=None) -> int:
         log = self.log
