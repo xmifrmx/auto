@@ -13,8 +13,8 @@
     "max_attempts_per_run": 4,
     "max_failures_per_topic": 2,
     "max_infra_errors": 3,
-    "feed_items": 50,
-    "content_keep_days": 120,
+    "feed_items": 1,
+    "content_keep_days": 0,
     "update_scan_batch": 50
   },
   "wikipedia": {
