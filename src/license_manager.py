@@ -71,15 +71,23 @@ def image_caption(img: dict) -> str:
     return f"Görsel: {who}, Wikimedia Commons, {img.get('license') or 'lisans belirtilmemiş'}."
 
 
-def wiki_attribution_text(title: str, revid) -> str:
+def wiki_attribution_text(title: str, revid, extractive: bool = False) -> str:
     """Makale gövdesinin sonuna konan düz metin atıf (URL içermez)."""
     rev = f" ({revid} numaralı sürüm)" if revid else ""
+    if extractive:
+        return (f"Bu yazı, Vikipedi’deki “{title}” maddesinden{rev} derlenmiştir; metin yapay zekâ kullanılmadan "
+                f"kısaltılmış ve yeniden düzenlenmiştir. Vikipedi metinleri {WIKI_LICENSE_NAME} lisansı altındadır; bu derleme "
+                "de aynı lisansla, Vikipedi katkıda bulunanlarına atıf yapılarak paylaşılır.")
     return (f"Bu yazı, Vikipedi’deki “{title}” maddesinden{rev} ve bağımsız kaynaklardan yararlanılarak yeniden "
             f"yazılmıştır. Vikipedi metinleri {WIKI_LICENSE_NAME} lisansı altındadır; bu yazı da aynı lisansla, "
             "Vikipedi katkıda bulunanlarına atıf yapılarak paylaşılır.")
 
 
-def rights_text(title: str, revid) -> str:
+def rights_text(title: str, revid, extractive: bool = False) -> str:
+    if extractive:
+        return (f"“{title}” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon {revid}). "
+                f"Lisans: {WIKI_LICENSE_NAME} ({WIKI_LICENSE_URL}). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden "
+                "düzenlenmiştir (derleme; özgün yazım değildir).")
     return (f"“{title}” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon {revid}). "
             f"Lisans: {WIKI_LICENSE_NAME} ({WIKI_LICENSE_URL}). Değişiklik yapılmıştır: metin yeniden yazılmış, "
             "özetlenmiş ve bağımsız kaynaklarla karşılaştırılmıştır.")

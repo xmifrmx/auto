@@ -18,6 +18,7 @@ from . import (content_analyzer, duplicate_checker, license_manager, publisher, 
                seo_engine, source_verifier, topic_discovery, update_queue)
 from .ai_client import AiClient, AiConfigError, AiError, AiInfraError
 from .article_engine import ArticleEngine, ArticleFormatError
+from .extractive_engine import ExtractiveEngine
 from .config import ConfigError, ROOT, get_contact, get_site_url, load_categories, load_settings
 from .html_builder import blocks_to_text, build_body, paragraphs
 from .http_client import BudgetExceeded, HttpClient, HttpError
@@ -51,12 +52,17 @@ class Pipeline:
                                     commons_api=self.s["wikipedia"]["commons_api"], log=log)
         self.images = ImageEngine(self.wiki, self.http, self.s, log)
         self.rebuild_only = rebuild_only
+        self.extractive = self.s["ai"]["provider"] == "none"     # AI'sız derleme modu
         self.engine = None
+        self.ai = None
         if not rebuild_only:
-            if ai is None:
-                ai = AiClient(self.s, HttpClient(ua, timeout=self.s["ai"]["timeout"], retries=0, pause=0.0), env)
-            self.ai = ai
-            self.engine = ArticleEngine(ai, self.s, log)
+            if self.extractive:
+                self.engine = ExtractiveEngine(self.s, log)
+            else:
+                if ai is None:
+                    ai = AiClient(self.s, HttpClient(ua, timeout=self.s["ai"]["timeout"], retries=0, pause=0.0), env)
+                self.ai = ai
+                self.engine = ArticleEngine(ai, self.s, log)
         self.history = self.store.load("history.json")
         self.articles_doc = self.store.load("articles.json")
         self.failed = self.store.load("failed_jobs.json")
@@ -128,8 +134,11 @@ class Pipeline:
         try:
             ver = source_verifier.verify(dossier, cat, self.http, s, log, self.now)
         except source_verifier.VerifierInfraError as e:
-            raise InfraError(str(e))
-        if not ver["sufficient"]:
+            if not self.extractive:
+                raise InfraError(str(e))
+            ver = {"independent": [], "crosschecks": [], "conflicts": [], "queries": [], "errors": [str(e)],
+                   "sufficient": False, "required": 0, "reason": "doğrulama servisleri yanıt vermedi", "checked_at": iso(self.now)}
+        if not ver["sufficient"] and not self.extractive:
             self.fail(cat, cand, "doğrulama", [ver["reason"]] + ver["errors"][:2])
             return "failed"
 
@@ -143,9 +152,9 @@ class Pipeline:
             self._rights = self.wiki.rights()
         hints = self.hints(cat)
         guid = f"wpr-{cat['slug']}-{page['pageid']}-{sha(page['title'] + str(page['revid']), 8)}"
-        attribution = license_manager.wiki_attribution_text(page["title"], page["revid"])
+        attribution = license_manager.wiki_attribution_text(page["title"], page["revid"], self.extractive)
         caption = license_manager.image_caption(image)
-        rights = license_manager.rights_text(page["title"], page["revid"])
+        rights = license_manager.rights_text(page["title"], page["revid"], self.extractive)
 
         feedback, prev, report, article, seo, html, dup, review = None, None, None, None, None, "", {}, None
         last_err = ""
@@ -159,6 +168,8 @@ class Pipeline:
             except AiError as e:
                 feedback, prev, last_err = [f"Önceki çıktı kullanılamadı: {e}"], None, str(e)
                 log(f"  ! deneme {attempt + 1}: {e}")
+                if self.extractive:
+                    break          # derleme belirlenimcidir; yeniden denemek aynı sonucu verir
                 continue
             seo = seo_engine.normalize(article, cat["slug"], self.site_url)
             art_html = {**article, "image": {"alt": seo["image_alt"], "title": seo["image_title"],
@@ -174,8 +185,13 @@ class Pipeline:
                 rss_problems.append("guid zaten kullanılmış")
             ctx = {"settings": s, "article": article, "seo": seo, "dossier": dossier, "verification": ver,
                    "image": image, "dup": dup, "html": html, "hints": hints, "rss_problems": rss_problems,
-                   "has_source_record": True, "review": None}
+                   "has_source_record": True, "review": None, "mode": "extractive" if self.extractive else "ai"}
             report = quality_control.evaluate(ctx)
+            if self.extractive:
+                review = {}        # denetçi çağrısı yok; kapı kural tabanlı denetimdir
+                if not report["passed"]:
+                    log(f"  ! derleme reddedildi: {(report['criticals'] or ['puan düşük'])[0]}")
+                break
             if not report["pre_ok"]:
                 feedback, prev = report["feedback"], article
                 log(f"  ! deneme {attempt + 1}: ön denetim kritik: {report['criticals'][0]}")
@@ -235,7 +251,8 @@ class Pipeline:
             "word_count": (report or {}).get("word_count"), "score": (report or {}).get("score"),
             "quality": {k: round(v["fraction"] * v["weight"], 2) for k, v in (report or {}).get("components", {}).items()},
             "fingerprint": dup.get("fingerprint"), "update_checked": iso(self.now),
-            "ai": {"provider": self.s["ai"]["provider"], "model": self.s["ai"]["model"]},
+            "ai": {"provider": self.s["ai"]["provider"], "model": "" if self.extractive else self.s["ai"]["model"]},
+            "mode": "extractive" if self.extractive else "ai",
             "created": creation.get("created", ""),
         }
 

@@ -71,6 +71,8 @@ def evaluate(ctx: dict) -> dict:
         notes[name] = msgs or []
 
     rv = review["scores"] if review else None
+    ext = ctx.get("mode") == "extractive"     # AI'sız derleme: özgünlük/denetçi/bağımsız-kaynak kapıları uygulanmaz
+    EXCLUDED = {"kaynak_yeterliligi", "bilgi_dogrulugu", "bilimsel_tutarlilik", "dogal_anlatim", "ozgunluk"} if ext else set()
 
     def rev(key, det):  # denetçi puanı varsa belirlenimci ile 50/50 birleştir
         return det if rv is None else 0.5 * det + 0.5 * rv[key] / 100.0
@@ -86,7 +88,7 @@ def evaluate(ctx: dict) -> dict:
     # 1 kaynak yeterliliği
     n_ind, need = len(ver.get("independent", [])), int(ver.get("required", S["verification"]["min_independent_sources"]))
     msgs = []
-    if not ver.get("sufficient"):
+    if not ver.get("sufficient") and not ext:
         crit.append(f"bağımsız kaynak yetersiz ({n_ind}/{need})")
         msgs.append("bağımsız kaynak yetersiz")
     if dossier["char_count"] < int(S["wikipedia"]["min_source_chars"]):
@@ -179,10 +181,10 @@ def evaluate(ctx: dict) -> dict:
     share = shared_shingle_share(atoks, stoks, 6)
     run = longest_common_run(atoks, stoks, 6)
     issues = []
-    if run > Q["max_verbatim_run"]:
+    if run > Q["max_verbatim_run"] and not ext:
         crit.append(f"kaynaktan {run} kelimelik birebir kopya var")
         issues.append(("critical", f"kaynaktan {run} kelimelik birebir kopya var; kendi cümlelerinle yeniden yaz"))
-    if share > Q["max_copy_share"]:
+    if share > Q["max_copy_share"] and not ext:
         crit.append(f"kaynakla ortak ifade oranı yüksek (%{share * 100:.0f})")
     det = _lerp(share, 0.03, Q["max_copy_share"])
     op = " ".join(atoks[:5])
@@ -310,10 +312,13 @@ def evaluate(ctx: dict) -> dict:
         if avg_rv < Q["min_review_avg"]:
             review_crit.append(f"denetçi puan ortalaması düşük ({avg_rv:.0f} < {Q['min_review_avg']})")
     criticals = pre_crit + review_crit
-    if not review:
+    if not review and not ext:
         criticals.append("bağımsız denetçi raporu yok")
 
-    score = round(sum(c["weight"] * c["fraction"] for c in comp.values()), 1)
+    inc = {k: c for k, c in comp.items() if k not in EXCLUDED}
+    for k in EXCLUDED:
+        comp[k]["excluded"] = True
+    score = round(sum(c["weight"] * c["fraction"] for c in inc.values()) / sum(c["weight"] for c in inc.values()) * 100, 1)
     feedback = list(crit) + review_crit
     feedback += [f"[{k}] {x}" for k, v in notes.items() for x in v if x not in feedback]
     if review:
@@ -323,7 +328,7 @@ def evaluate(ctx: dict) -> dict:
     return {
         "score": score, "min_score": Q["min_score"], "word_count": wc,
         "passed": (not criticals) and score >= Q["min_score"],
-        "pre_ok": not pre_crit, "review_missing": review is None,
+        "pre_ok": not pre_crit, "review_missing": review is None and not ext, "mode": "extractive" if ext else "ai",
         "criticals": criticals, "components": comp, "notes": {k: v for k, v in notes.items() if v},
         "feedback": feedback, "unsupported": {"years": bad_years, "numbers": bad_nums, "names": bad_names},
         "copy": {"share": round(share, 3), "longest_run": run},
