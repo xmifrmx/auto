@@ -136,6 +136,22 @@
    "guid": "wpr-doga-13912-5c7cf203",
    "last": "2026-11-27T17:39:42Z",
    "attempts": 0
+  },
+  "1784896": {
+   "title": "Somut olmayan kültürel miras",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T17:51:14Z",
+   "category": "dunya-mirasi",
+   "stage": "kaynak"
+  },
+  "6799": {
+   "title": "Troya",
+   "status": "published",
+   "category": "dunya-mirasi",
+   "guid": "wpr-dunya-mirasi-6799-54318eaf",
+   "last": "2026-11-27T17:51:14Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -244,6 +260,18 @@
      "title": "Doğa: Ansiklopedik Bilgi ve Ayrıntılar",
      "pageid": 13912,
      "pub": "2026-11-27T17:39:42Z"
+    }
+   ]
+  },
+  "dunya-mirasi": {
+   "count": 1,
+   "last_pub": "2026-11-27T17:51:14Z",
+   "items": [
+    {
+     "guid": "wpr-dunya-mirasi-6799-54318eaf",
+     "title": "Troya: Bilinmesi Gerekenler",
+     "pageid": 6799,
+     "pub": "2026-11-27T17:51:14Z"
     }
    ]
   }

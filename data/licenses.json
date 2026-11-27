@@ -1049,6 +1049,132 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-dunya-mirasi-6799-54318eaf": {
+   "wikipedia": {
+    "title": "Troya",
+    "pageid": 6799,
+    "url": "https://tr.wikipedia.org/wiki/Troya",
+    "lang": "tr",
+    "revid": 38710337,
+    "page_updated": "2026-11-27T05:35:28Z",
+    "accessed": "2026-11-27T17:51:14Z",
+    "created": "2005-04-02T20:37:59Z",
+    "created_by": "85.100.33.229",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Troya",
+     "Türkiye'deki Dünya Mirasları",
+     "Türkiye'deki antik bölgeler",
+     "Yıkılmış şehirler"
+    ],
+    "reference_count": 70
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Troy in recent perspective",
+     "venue": "Anatolian Studies",
+     "year": 2002,
+     "url": "https://doi.org/10.2307/3643078",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Troy and the Trojans",
+     "venue": "",
+     "year": 1963,
+     "url": "https://ci.nii.ac.jp/ncid/BB18176223",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Archaeology of Greek and Roman Troy",
+     "venue": "Cambridge University Press eBooks",
+     "year": 2013,
+     "url": "https://doi.org/10.1017/cbo9781139028080",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Troy between Greece and Rome: Local Tradition and Imperial Power",
+     "venue": "",
+     "year": 2001,
+     "url": "https://doi.org/10.1093/oso/9780199240333.001.0001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Homeric Epithets for Troy",
+     "venue": "The Journal of Hellenic Studies",
+     "year": 1960,
+     "url": "https://doi.org/10.2307/628372",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Geomorphic Reconstructions in the Environs of Ancient Troy",
+     "venue": "Science",
+     "year": 1980,
+     "url": "https://doi.org/10.1126/science.209.4458.776",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Homer, Troy and the Turks",
+     "venue": "Routledge eBooks",
+     "year": 2017,
+     "url": "https://doi.org/10.5117/9789462982697",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Troy",
+     "venue": "Routledge eBooks",
+     "year": 2019,
+     "url": "https://doi.org/10.4324/9780429341458-4",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Troya sin Homero: Troya (2004)",
+     "venue": "Studia Historica Historia Antigua",
+     "year": 2013,
+     "url": "https://revistas.usal.es/uno/index.php/0213-2052/article/view/10025",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Troya ve Troya Savaşı. Efsane ve Tarih",
+     "venue": "",
+     "year": 2017,
+     "url": "https://avesis.ege.edu.tr/yayin/936e4fa7-971e-4cc4-a382-969039381468/troya-ve-troya-savasi-efsane-ve-tarih",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "kuruluş/yapım tarihi",
+     "year": 3000,
+     "in_wikipedia_text": false
+    }
+   ],
+   "conflicts": [
+    "Wikidata kuruluş/yapım tarihi olarak 3000 yılını gösteriyor; Vikipedi metninde bu yıl geçmiyor."
+   ],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Hadrianic Odeon in Troy IX (Ilion), Turkey.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Hadrianic_Odeon_in_Troy_IX_%28Ilion%29%2C_Turkey.jpg/1280px-Hadrianic_Odeon_in_Troy_IX_%28Ilion%29%2C_Turkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Hadrianic_Odeon_in_Troy_IX_(Ilion),_Turkey.jpg",
+    "author": "Carole Raddato",
+    "credit": "Flickr : Hadrianic Odeon (small Theatre renovated by Hadrian in 124 AD), Troy (Ilion), Turkey",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
