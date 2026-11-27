@@ -73,6 +73,13 @@ def image_caption(img: dict) -> str:
 
 def wiki_attribution_text(title: str, revid, extractive: bool = False) -> str:
     """Makale gövdesinin sonuna konan tek ve sabit atıf metni (URL içermez)."""
+    if extractive:
+        # AI'sız derleme: metin yazılmamış, yalnızca kısaltılıp düzenlenmiştir; "özgün" denmez.
+        return (
+            f"Bu içerik, Vikipedi’deki “{title}” maddesinden derlenmiştir; metin kısaltılmış ve "
+            "yeniden düzenlenmiştir. Vikipedi kaynaklı içerikler "
+            f"{WIKI_LICENSE_NAME} lisansı kapsamında paylaşılmaktadır."
+        )
     return (
         f"Bu içerik, Vikipedi’deki “{title}” maddesi başta olmak üzere "
         "güvenilir kaynaklardan yararlanılarak hazırlanmış; ek araştırmalar, "
