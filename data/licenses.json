@@ -134,6 +134,137 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-arkeoloji-3302415-f9e4880b": {
+   "wikipedia": {
+    "title": "Gravettiyen",
+    "pageid": 3302415,
+    "url": "https://tr.wikipedia.org/wiki/Gravettiyen",
+    "lang": "tr",
+    "revid": 38043713,
+    "page_updated": "2026-09-22T13:38:30Z",
+    "accessed": "2026-11-27T11:23:40Z",
+    "created": "2022-04-11T15:05:11Z",
+    "created_by": "Thecatcherintherye",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Arkeoloji",
+     "Arkeolojik buluntular",
+     "Heykeller"
+    ],
+    "reference_count": 55
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "The Gravettian on the Middle Danube",
+     "venue": "Paléo",
+     "year": 2007,
+     "url": "https://doi.org/10.4000/paleo.607",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The origin of the Gravettian",
+     "venue": "Quaternary International",
+     "year": 2015,
+     "url": "https://doi.org/10.1016/j.quaint.2014.03.025",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Kostenki 4: Gravettian of the east – not Eastern Gravettian",
+     "venue": "Quaternary International",
+     "year": 2014,
+     "url": "https://doi.org/10.1016/j.quaint.2014.10.047",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Bayesian modeling and the chronology of the Portuguese Gravettian",
+     "venue": "Quaternary International",
+     "year": 2014,
+     "url": "https://doi.org/10.1016/j.quaint.2014.04.040",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Early Gravettian occupations at Dolní Věstonice-Pavlov.Comments on the Gravettian origin.",
+     "venue": "ASEP",
+     "year": 2014,
+     "url": "http://hdl.handle.net/11104/0241541",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Current Research on the Gravettian of the Swabian Jura",
+     "venue": "",
+     "year": 2006,
+     "url": "http://www.geo.uni-tuebingen.de/fileadmin/website/arbeitsbereich/ufg/urgeschichte_quartaeroekologie/Mitarbeiter/conard/conard_moreau.pdf",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Moravia between Gravettian and Magdalenian",
+     "venue": "Masaryk university eBooks",
+     "year": 2015,
+     "url": "https://doi.org/10.5817/cz.muni.m210-7781-2015-28",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Maisierian, at the Edge of the Gravettian",
+     "venue": "Proceedings of the Prehistoric Society",
+     "year": 2012,
+     "url": "https://doi.org/10.1017/s0079497x00027122",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Back to the Gravettian",
+     "venue": "Back to the Gravettian",
+     "year": 2020,
+     "url": "https://doi.org/10.26720/anthro.hog.2020.1",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Gravettian, adj. &amp; n.",
+     "venue": "Oxford English Dictionary",
+     "year": 2023,
+     "url": "https://doi.org/10.1093/oed/8350125259",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "başlangıç tarihi",
+     "year": 33000,
+     "in_wikipedia_text": false
+    },
+    {
+     "property": "bitiş tarihi",
+     "year": 22000,
+     "in_wikipedia_text": false
+    }
+   ],
+   "conflicts": [
+    "Wikidata başlangıç tarihi olarak 33000 yılını gösteriyor; Vikipedi metninde bu yıl geçmiyor.",
+    "Wikidata bitiş tarihi olarak 22000 yılını gösteriyor; Vikipedi metninde bu yıl geçmiyor."
+   ],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Pointe de la Gravette MHNT PRE.2009.0.231.2.fond (2).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Pointe_de_la_Gravette_MHNT_PRE.2009.0.231.2.fond_%282%29.jpg/1280px-Pointe_de_la_Gravette_MHNT_PRE.2009.0.231.2.fond_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Pointe_de_la_Gravette_MHNT_PRE.2009.0.231.2.fond_(2).jpg",
+    "author": "",
+    "credit": "Didier Descouens , 8 Ocak 2011",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

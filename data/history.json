@@ -24,6 +24,38 @@
    "guid": "wpr-antik-uygarliklar-3478661-11f673bd",
    "last": "2026-11-27T07:54:41Z",
    "attempts": 0
+  },
+  "572287": {
+   "title": "İnsanlık tarihi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T11:23:40Z",
+   "category": "arkeoloji",
+   "stage": "kalite"
+  },
+  "38812": {
+   "title": "Sagalassos",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T11:23:40Z",
+   "category": "arkeoloji",
+   "stage": "kalite"
+  },
+  "1563548": {
+   "title": "Arkeolojik kazı",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-27T11:23:40Z",
+   "category": "arkeoloji",
+   "stage": "kalite"
+  },
+  "3302415": {
+   "title": "Gravettiyen",
+   "status": "published",
+   "category": "arkeoloji",
+   "guid": "wpr-arkeoloji-3302415-f9e4880b",
+   "last": "2026-11-27T11:23:40Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -36,6 +68,18 @@
      "title": "Uruk dönemi Hakkında Kapsamlı Bilgi",
      "pageid": 3478661,
      "pub": "2026-11-27T07:54:41Z"
+    }
+   ]
+  },
+  "arkeoloji": {
+   "count": 1,
+   "last_pub": "2026-11-27T11:23:40Z",
+   "items": [
+    {
+     "guid": "wpr-arkeoloji-3302415-f9e4880b",
+     "title": "Gravettiyen: Bilinmesi Gerekenler",
+     "pageid": 3302415,
+     "pub": "2026-11-27T11:23:40Z"
     }
    ]
   }

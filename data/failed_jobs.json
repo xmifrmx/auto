@@ -77,6 +77,39 @@
     "makale çok uzun (10506 > 3200 kelime)"
    ],
    "score": 96.1
+  },
+  {
+   "time": "2026-11-27T11:23:40Z",
+   "category": "arkeoloji",
+   "title": "İnsanlık tarihi",
+   "pageid": 572287,
+   "stage": "kalite",
+   "reasons": [
+    "makale çok uzun (6477 > 1200 kelime)"
+   ],
+   "score": 96.4
+  },
+  {
+   "time": "2026-11-27T11:23:40Z",
+   "category": "arkeoloji",
+   "title": "Sagalassos",
+   "pageid": 38812,
+   "stage": "kalite",
+   "reasons": [
+    "makale çok uzun (1615 > 1200 kelime)"
+   ],
+   "score": 100.0
+  },
+  {
+   "time": "2026-11-27T11:23:40Z",
+   "category": "arkeoloji",
+   "title": "Arkeolojik kazı",
+   "pageid": 1563548,
+   "stage": "kalite",
+   "reasons": [
+    "makale çok uzun (1354 > 1200 kelime)"
+   ],
+   "score": 98.3
   }
  ]
 }
