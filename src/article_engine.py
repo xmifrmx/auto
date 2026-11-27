@@ -82,7 +82,8 @@ SYSTEM_REVIEWER = """Sen, makaleyi yazan kişiden BAĞIMSIZ çalışan, titiz bi
 }"""
 
 
-def target_range(source_words: int, min_words: int, max_words: int) -> tuple[int, int]:
+def target_range(source_words: int, min_words: int, max_words: int, cap: int | None = None) -> tuple[int, int]:
+    """Hedef kelime aralığı. cap: modelin tek yanıtta yazabileceği en fazla kelime (token sınırından türetilir)."""
     if source_words < 2500:
         lo, hi = min_words, max(min_words + 300, 1000)
     elif source_words < 6000:
@@ -91,24 +92,19 @@ def target_range(source_words: int, min_words: int, max_words: int) -> tuple[int
         lo, hi = 1500, 2000
     else:
         lo, hi = 1800, 2600
-    return max(lo, min_words), min(max(hi, min_words + 200), max_words)
+    top = max_words if not cap else min(max_words, max(cap, min_words + 200))
+    hi = min(max(hi, min_words + 200), top)
+    lo = max(min(lo, hi - 200), min_words)          # alt sınır üst sınırı aşamaz
+    return lo, max(hi, lo)
 
 
-def validate_article_json(a: dict) -> dict:
-    """Şema ve temel biçim denetimi. Sorun varsa ArticleFormatError; yoksa temizlenmiş makale."""
-    p: list[str] = []
-    for k in ("title", "seo_title", "meta_description", "tagline", "focus_keyword", "slug", "summary"):
-        if not isinstance(a.get(k), str) or not a[k].strip():
-            p.append(f"'{k}' eksik ya da boş")
-    if not isinstance(a.get("related_keywords"), list) or not all(isinstance(x, str) for x in a.get("related_keywords") or []):
-        p.append("'related_keywords' metin listesi olmalı")
-    img = a.get("image")
-    if not isinstance(img, dict) or not all(isinstance(img.get(k), str) and img[k].strip() for k in ("title", "alt", "description")):
-        p.append("'image' içinde title/alt/description eksik")
-    body = a.get("body")
-    if not isinstance(body, list) or not body:
-        p.append("'body' boş")
-        body = []
+def model_word_cap(max_tokens: int) -> int:
+    """Çıktı token sınırına sığacak makale uzunluğu (Türkçe ≈ 2,3 token/kelime; JSON yapısı için %10 pay)."""
+    return int(int(max_tokens) / 2.3 * 0.9)
+
+
+def _check_blocks(body: list, p: list[str]) -> None:
+    """Gövde bloklarının türünü, doluluğunu ve HTML içermediğini denetler (sorunları p listesine ekler)."""
     for i, b in enumerate(body):
         if not isinstance(b, dict) or b.get("type") not in BLOCK_TYPES:
             p.append(f"body[{i}] geçersiz blok türü")
@@ -126,6 +122,42 @@ def validate_article_json(a: dict) -> dict:
             if isinstance(s, str) and ("<" in s and ">" in s):
                 p.append(f"body[{i}] içinde HTML var")
                 break
+
+
+def split_text(text: str, n: int) -> list[str]:
+    """Metni paragraf sınırlarında yaklaşık eşit uzunlukta n parçaya böler."""
+    paras = [x for x in text.split("\n\n") if x.strip()]
+    if n <= 1 or len(paras) < n:
+        return [text]
+    target = len(text) / n
+    out, cur, size = [], [], 0
+    for para in paras:
+        cur.append(para)
+        size += len(para) + 2
+        if size >= target and len(out) < n - 1:
+            out.append("\n\n".join(cur))
+            cur, size = [], 0
+    if cur:
+        out.append("\n\n".join(cur))
+    return out
+
+
+def validate_article_json(a: dict) -> dict:
+    """Şema ve temel biçim denetimi. Sorun varsa ArticleFormatError; yoksa temizlenmiş makale."""
+    p: list[str] = []
+    for k in ("title", "seo_title", "meta_description", "tagline", "focus_keyword", "slug", "summary"):
+        if not isinstance(a.get(k), str) or not a[k].strip():
+            p.append(f"'{k}' eksik ya da boş")
+    if not isinstance(a.get("related_keywords"), list) or not all(isinstance(x, str) for x in a.get("related_keywords") or []):
+        p.append("'related_keywords' metin listesi olmalı")
+    img = a.get("image")
+    if not isinstance(img, dict) or not all(isinstance(img.get(k), str) and img[k].strip() for k in ("title", "alt", "description")):
+        p.append("'image' içinde title/alt/description eksik")
+    body = a.get("body")
+    if not isinstance(body, list) or not body:
+        p.append("'body' boş")
+        body = []
+    _check_blocks(body, p)
     if body and body[0].get("type") != "p":
         p.append("ilk blok giriş paragrafı (p) olmalı")
     if sum(1 for b in body if isinstance(b, dict) and b.get("type") == "h2") < 3:
@@ -182,11 +214,13 @@ def _cut(text: str, n: int) -> str:
 class ArticleEngine:
     def __init__(self, ai: AiClient, settings: dict, log=print):
         self.ai, self.s, self.log = ai, settings, log
+        self._part_cap = None          # çok parçalı yazımda parça başına kelime üst sınırı
 
     # ------------------------------------------------------------ yazım
     def build_user_prompt(self, *, dossier: dict, verification: dict, category: dict, image: dict,
                           hints: dict, feedback: list[str] | None, previous: dict | None) -> str:
-        lo, hi = target_range(dossier["word_count"], self.s["article"]["min_words"], self.s["article"]["max_words"])
+        lo, hi = target_range(dossier["word_count"], self.s["article"]["min_words"], self.s["article"]["max_words"],
+                             self._part_cap or model_word_cap(self.s["ai"]["max_tokens"]))
         opening = OPENINGS[int(dossier["pageid"]) % len(OPENINGS)]
         cross = "\n".join("- " + c for c in verification.get("conflicts", [])) or "(çelişki bulunmadı)"
         checks = "\n".join(f"- {c['property']}: {c['year']} ({'Vikipedi metniyle uyumlu' if c['in_wikipedia_text'] else 'Vikipedi metninde geçmiyor'})"
@@ -250,7 +284,106 @@ Kaynak açıklaması: {image.get('description_source') or '-'}
                 out = compose(_cut(src, max(3000, len(src) - over - 200)), prev_chars, hn)
         return out
 
+    # ------------------------------------------------------------ çok parçalı (uzun) yazım
+    def plan_parts(self, dossier: dict) -> tuple[int, int]:
+        """-> (parça sayısı, parça başına kelime). Model tek yanıtta hedef uzunluğa sığmıyorsa makale parça parça yazılır."""
+        A = self.s["article"]
+        cap = model_word_cap(self.s["ai"]["max_tokens"])
+        max_parts = max(1, int(A.get("max_parts", 1) or 1))
+        _, hi = target_range(dossier["word_count"], A["min_words"], A["max_words"])
+        need = hi
+        if dossier["word_count"] >= 10000:       # çok zengin kaynak: izin verilen üst sınıra yaklaş
+            need = max(hi, min(int(A["max_words"]) - 200, int(dossier["word_count"] * 0.4)))
+        n = min(max_parts, max(1, -(-need // cap)))
+        if n <= 1:
+            return 1, cap
+        return n, min(cap, -(-need // n))
+
+    def _continue_prompt(self, *, first: dict, written: list, kw: dict, src: str, k: int, n: int, per: int,
+                         words_so_far: int) -> str:
+        category, verification, feedback = kw["category"], kw["verification"], kw.get("feedback")
+        heads = [b["text"] for b in written if b.get("type") == "h2"]
+        last_p = next((b["text"] for b in reversed(written) if b.get("type") == "p"), "")
+        remaining = int(self.s["article"]["max_words"]) - words_so_far - 100
+        hi = max(200, min(per, remaining))
+        lo = max(150, min(int(per * 0.7), hi - 100))
+        last = k == n - 1
+        end = ("Bu SON parça: son bölümden sonra konuya özgü, klişesiz kısa bir kapanış paragrafı ekle."
+               if last else "Bu son parça DEĞİL: kapanış paragrafı yazma; bölümü açık uçlu bırak.")
+        fb = ""
+        if feedback:
+            fb = "\nÖNCEKİ DENEMENİN SORUNLARI (bu parçada tekrarlama):\n" + "\n".join(f"- {f}" for f in feedback[:10])
+        return f"""KATEGORİ: {category['label']} — {category['description']}
+ANLATIM STRATEJİSİ: {category['style']}
+MAKALE BAŞLIĞI: {first['title']}
+Bu makale parça parça yazılıyor; şimdi {k + 1}/{n}. parçayı yazıyorsun.
+
+Şimdiye kadar yazılan bölüm başlıkları (TEKRARLAMA):
+{chr(10).join('- ' + h for h in heads) or '(yok)'}
+
+Son yazılan paragraf (akışı bozmadan devam et, aynı bilgiyi yeniden anlatma):
+{last_p}
+
+HEDEF UZUNLUK: bu parça için {lo}-{hi} kelime. Giriş paragrafı YAZMA; doğrudan yeni bir h2 bölümüyle başla; en az 2 yeni h2 bölümü olsun; yalnızca aşağıdaki kaynak metindeki YENİ bilgileri işle. {end}
+
+=== KAYNAK METİN (bu parçaya ayrılan bölüm) ===
+{src}
+
+=== BAĞIMSIZ KANITLAR ===
+{_evidence_text(verification)}
+{fb}
+ÇIKTI (yalnızca bu JSON; blok türleri: p, h2, h3, ul, ol, table, quote):
+{{"body": [{{"type": "h2", "text": "yeni bölüm başlığı"}}, {{"type": "p", "text": "paragraf"}}]}}"""
+
+    def _write_multi(self, n: int, per: int, kw: dict) -> dict:
+        dossier = kw["dossier"]
+        slices = split_text(dossier["prompt_text"], n)
+        n = len(slices)
+        budget = int(self.s["ai"].get("max_input_chars") or 0)
+        self._part_cap = per
+        try:
+            user = self.build_user_prompt(**{**kw, "dossier": {**dossier, "prompt_text": slices[0]}})
+        finally:
+            self._part_cap = None
+        if n > 1:
+            user += ("\n\nNOT: Bu makale birkaç parçada yazılıyor ve bu İLK parça. Giriş paragrafını, tüm SEO alanlarını "
+                     "ve ilk bölümleri yaz; kapanış paragrafı YAZMA, makale sonraki parçalarla devam edecek.")
+        first = validate_article_json(self.ai.complete_json(SYSTEM_WRITER, user))
+        body = list(first["body"])
+        seen = {b["text"].strip().lower() for b in body if b.get("type") == "h2"}
+        for k in range(1, n):
+            words = word_count(blocks_to_text(body))
+            if int(self.s["article"]["max_words"]) - words < 350:
+                break                                   # üst sınıra yaklaşıldı; yeni parça eklenmez
+            src = slices[k]
+            prompt = self._continue_prompt(first=first, written=body, kw=kw, src="", k=k, n=n, per=per, words_so_far=words)
+            if budget:
+                src = _cut(src, max(2500, budget - len(SYSTEM_WRITER) - len(prompt) - 200))
+            prompt = prompt.replace("=== KAYNAK METİN (bu parçaya ayrılan bölüm) ===\n",
+                                    "=== KAYNAK METİN (bu parçaya ayrılan bölüm) ===\n" + src + "\n", 1)
+            raw = self.ai.complete_json(SYSTEM_WRITER, prompt)
+            blocks = raw.get("body") if isinstance(raw, dict) else None
+            probs: list[str] = []
+            if not isinstance(blocks, list) or not blocks:
+                raise ArticleFormatError(f"{k + 1}. parça: 'body' boş ya da eksik")
+            _check_blocks(blocks, probs)
+            if blocks[0].get("type") not in ("h2", "h3"):
+                probs.append("parça bir bölüm başlığıyla başlamalı")
+            dup = [b["text"] for b in blocks if b.get("type") == "h2" and b.get("text", "").strip().lower() in seen]
+            if dup:
+                probs.append(f"yinelenen bölüm başlığı: {dup[0]}")
+            if probs:
+                raise ArticleFormatError(f"{k + 1}. parça: " + "; ".join(probs[:5]))
+            seen |= {b["text"].strip().lower() for b in blocks if b.get("type") == "h2"}
+            body.extend(blocks)
+        first["body"] = body
+        return validate_article_json(first)
+
     def write(self, **kw) -> dict:
+        n, per = self.plan_parts(kw["dossier"])
+        if n > 1:
+            self.log(f"  uzun makale: {n} parçada yazılıyor (parça başına ≈{per} kelime)")
+            return self._write_multi(n, per, kw)
         user = self.build_user_prompt(**kw)
         raw = self.ai.complete_json(SYSTEM_WRITER, user)
         return validate_article_json(raw)
@@ -258,24 +391,73 @@ Kaynak açıklaması: {image.get('description_source') or '-'}
     # ------------------------------------------------------------ denetim
     def review(self, *, article: dict, dossier: dict, verification: dict) -> dict:
         text = blocks_to_text(article["body"])
-        src_limit = 30000
         budget = int(self.s["ai"].get("max_input_chars") or 0)
+        fixed = len(SYSTEM_REVIEWER) + len(_evidence_text(verification)) + 600
+        chunk_chars = 6500                       # denetçiye tek seferde verilecek en fazla makale metni
+        if budget and len(text) + fixed + 2500 > budget:
+            chunks = self._review_chunks(article["body"], chunk_chars)
+            if len(chunks) > 1:
+                return self._review_chunked(article, dossier, verification, chunks, budget, fixed)
+        src_limit = 30000
         if budget:      # makale metni ve diğer bölümler çıkarıldıktan sonra kalan yer kaynağa ayrılır
-            fixed = len(SYSTEM_REVIEWER) + len(text) + len(_evidence_text(verification)) + 600
-            src_limit = min(src_limit, max(2500, budget - fixed))
+            src_limit = min(src_limit, max(2500, budget - fixed - len(text)))
+        return self._review_call(article["title"], text, _cut(dossier["prompt_text"], src_limit), verification, "")
+
+    @staticmethod
+    def _review_chunks(body: list, limit: int) -> list[list]:
+        chunks, cur, size = [], [], 0
+        for b in body:
+            t = len(blocks_to_text([b]))
+            if cur and size + t > limit and b.get("type") in ("h2", "h3", "p"):
+                chunks.append(cur)
+                cur, size = [], 0
+            cur.append(b)
+            size += t
+        if cur:
+            chunks.append(cur)
+        return chunks
+
+    def _review_call(self, title: str, text: str, source: str, verification: dict, note: str) -> dict:
         user = f"""KAYNAK DOSYASI (Vikipedi):
-{_cut(dossier['prompt_text'], src_limit)}
+{source}
 
 BAĞIMSIZ KANITLAR:
 {_evidence_text(verification)}
 
 ÇELİŞKİLER (kaynaklar arası): {'; '.join(verification.get('conflicts', [])) or 'yok'}
 
-DENETLENECEK MAKALE (başlık: {article['title']}):
+DENETLENECEK MAKALE (başlık: {title}):
 {text}
-
+{note}
 Makalenin kelime sayısı: {word_count(text)}. Şemaya uygun JSON denetim raporunu ver."""
         raw = self.ai.complete_json(SYSTEM_REVIEWER, user, model=self.s["ai"]["review_model"] or None,
                                     temperature=self.s["ai"]["review_temperature"],
                                     max_tokens=self.s["ai"]["review_max_tokens"])
         return validate_review(raw)
+
+    def _review_chunked(self, article: dict, dossier: dict, verification: dict, chunks: list, budget: int, fixed: int) -> dict:
+        """Uzun makale bölümlere ayrılarak denetlenir; her bölüme kaynağın ilgili bölgesi verilir. Sonuçlar birleştirilir."""
+        src = dossier["prompt_text"]
+        texts = [blocks_to_text(c) for c in chunks]
+        total = sum(len(t) for t in texts) or 1
+        pos, results, weights = 0, [], []
+        for i, t in enumerate(texts):
+            room = max(2500, budget - fixed - len(t) - 300)
+            start = int(len(src) * pos / total)
+            start = max(0, min(start - room // 4, max(0, len(src) - room)))      # akış sırası kaynakla uyumlu varsayılır
+            note = (f"\nNOT: Yukarıdaki metin makalenin {i + 1}/{len(texts)}. bölümüdür ve kaynak da ilgili bölgesinden "
+                    "alınmıştır. Yalnızca bu bölümdeki iddiaları denetle; kaynağın görünmeyen kısmındaki bilgiler için "
+                    "'kaynaksız' hükmü verme, ancak bu bölümde kaynakla çelişen bir şey varsa bildir.")
+            results.append(self._review_call(article["title"], t, src[start:start + room], verification, note))
+            weights.append(len(t))
+            pos += len(t)
+        w = sum(weights)
+        keys = results[0]["scores"].keys()
+        merged = {
+            "scores": {k: round(sum(r["scores"][k] * wt for r, wt in zip(results, weights)) / w, 1) for k in keys},
+            "unsupported_claims": [c for r in results for c in r["unsupported_claims"]],
+            "issues": [x for r in results for x in r["issues"]],
+            "verdict": ("reject" if any(r["verdict"] == "reject" for r in results)
+                        else "revise" if any(r["verdict"] == "revise" for r in results) else "approve"),
+        }
+        return validate_review(merged)

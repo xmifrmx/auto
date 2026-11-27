@@ -45,7 +45,8 @@ DEFAULTS: dict = {
         "min_relevance": 0.6,
         "results_per_source": 8,
     },
-    "article": {"min_words": 700, "max_words": 3200, "max_revisions": 2},
+    "article": {"min_words": 700, "max_words": 3200, "max_revisions": 2,
+                "max_parts": 1},     # >1: model tek yanıta sığmayan uzun makaleyi bu kadar parçada yazar,
     "quality": {
         "min_score": 90,
         "min_review_avg": 80,          # bağımsız denetçi puanlarının ortalaması bu değerin altındaysa yayınlanmaz

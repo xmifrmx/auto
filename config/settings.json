@@ -33,9 +33,10 @@
     "results_per_source": 8
   },
   "article": {
-    "min_words": 550,
-    "max_words": 1200,
-    "max_revisions": 2
+    "min_words": 700,
+    "max_words": 4000,
+    "max_revisions": 2,
+    "max_parts": 3
   },
   "quality": {
     "min_score": 90,
