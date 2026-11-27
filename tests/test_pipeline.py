@@ -35,6 +35,7 @@ def make_root():
         s = json.load(f)
     s["wikipedia"].update(min_source_chars=1500, min_page_bytes=1000)
     s["http"]["pause"] = 0
+    s["ai"].update(F.NEUTRAL_AI)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(s, f)
     return d
