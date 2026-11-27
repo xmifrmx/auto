@@ -1525,6 +1525,142 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-kultur-sanat-23817-3fe4b57d": {
+   "wikipedia": {
+    "title": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+    "pageid": 23817,
+    "url": "https://tr.wikipedia.org/wiki/Mimar_Sinan_G%C3%BCzel_Sanatlar_%C3%9Cniversitesi",
+    "lang": "tr",
+    "revid": 38616693,
+    "page_updated": "2026-11-17T16:57:33Z",
+    "accessed": "2026-11-27T21:23:50Z",
+    "created": "2005-10-31T06:22:03Z",
+    "created_by": "Eşref",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "1882'de Osmanlı İmparatorluğu'nda kurulan oluşumlar",
+     "1882'de kurulan yükseköğretim kurumları",
+     "Beyoğlu'ndaki yükseköğretim kurumları",
+     "Beşiktaş'taki yükseköğretim kurumları",
+     "Cumhuriyet, Şişli",
+     "II. Abdülhamid döneminde kurulan okullar",
+     "Mimar Sinan Güzel Sanatlar Üniversitesi",
+     "Mimarlık okulları",
+     "Pürtelaş Hasan Efendi",
+     "Türkiye'de müzik okulları",
+     "Türkiye'deki devlet üniversiteleri",
+     "Türkiye'deki güzel sanatlar fakülteleri",
+     "Türkiye'deki sanat okulları",
+     "Vişnezade",
+     "İstanbul ilinde sanat",
+     "İstanbul ilindeki devlet üniversiteleri"
+    ],
+    "reference_count": 83
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "ARCHITECTURAL EDUCATION IN MIMAR SINAN FINE ARTS UNIVERSITY IN GLOBALIZING TURKEY",
+     "venue": "Journal of Research in Architecture & Planning",
+     "year": 2008,
+     "url": "https://doi.org/10.53700/jrap0712008_4",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Photogrammetry-Driven HBIM approach for Mimar Sinan Fine Arts University Campus",
+     "venue": "International Conference on Developments in eSystems Engineering (DeSE)",
+     "year": 2023,
+     "url": "https://doi.org/10.1109/dese60595.2023.10469283",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Starting and Today of the Interior Architecture Education; A Comparative Research on the Models of Mimar Sinan Fine Arts University, Sanayi-i Nefise Mekteb-i Alisi (Former Mimar Sinan Fine Arts University) and Ecole Des Beaux Arts",
+     "venue": "Procedia - Social and Behavioral Sciences",
+     "year": 2015,
+     "url": "https://doi.org/10.1016/j.sbspro.2015.01.1162",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "RETHINKING OF PHYSICAL PATTERNS AND SHAPING CONCEPTS IN IRANIAN HOUSES. IN: MIMAR SINAN FINE ARTS UNIVERSITY (MSFAU), ARCHTHEO",
+     "venue": "",
+     "year": 2012,
+     "url": "https://www.sid.ir/En/Journal/ViewPaper.aspx?ID=403041",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Usability Comparison of Large Touch Screen Systems versus Desktop Size Screen and Mobile Size Screen Systems November 19 20 2015 Mimar Sinan Fine Arts University Istanbul Turkey",
+     "venue": "Hasan Kalyoncu University Institutional Repository (Hasan Kalyoncu University)",
+     "year": 2015,
+     "url": "https://hdl.handle.net/20.500.11782/12932",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "MİMAR SİNAN GÜZEL SANATLAR ÜNİVERSİTESİ AKADEMİ KÜTÜPHANESİNİN EVRENSEL TASARIM İLKELERİ BAĞLAMINDA İNCELENMESİ",
+     "venue": "Tasarım Mimarlık ve Mühendislik Dergisi",
+     "year": 2024,
+     "url": "https://doi.org/10.59732/dae.1422892",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Mimar Sinan Güzel Sanatlar Üniversitesi Akademik Personelinin Rekreasyon Faaliyetlerinin İncelenmesi",
+     "venue": "Ataturk University - AVESIS",
+     "year": 2012,
+     "url": "https://avesis.atauni.edu.tr/publication/details/b5335ad0-4462-4d97-a399-9f33ab83864c/oai",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Mimari Proje Hocasının Eğitimde Rolü: Prof. Ataman Demir’in Mimar Sinan Güzel Sanatlar Üniversitesi Deneyimi",
+     "venue": "Tasarım + kuram :",
+     "year": 2023,
+     "url": "https://doi.org/10.59215/tasarimkuram.417",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Çok Katmanlı Kültür Mirasının Tanımı ve Korunmasında Bellek-Değer-Mekân İlişkisi: Mimar Sinan Güzel Sanatlar Üniversitesi Fındıklı Yerleşkesi Örneği",
+     "venue": "Tasarım + kuram :",
+     "year": 2023,
+     "url": "https://doi.org/10.59215/tasarimkuram.412",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "İç Mekânda Kullanıcı ve Doğal Çevre Etkileşiminin Mental İyi Oluş Durumu Üzerindeki Etkisinin Mimar Sinan Güzel Sanatlar Üniversitesi Örneğinde Ölçülmesi",
+     "venue": "Sanat ve Tasarım Dergisi",
+     "year": 2021,
+     "url": "https://doi.org/10.18603/sanatvetasarim.1048519",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "kuruluş/yapım tarihi",
+     "year": 1882,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Istanbul Bosphorus Mimar Sinan Fine Arts University IMG 7561 1800.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Istanbul_Bosphorus_Mimar_Sinan_Fine_Arts_University_IMG_7561_1800.jpg/1280px-Istanbul_Bosphorus_Mimar_Sinan_Fine_Arts_University_IMG_7561_1800.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Istanbul_Bosphorus_Mimar_Sinan_Fine_Arts_University_IMG_7561_1800.jpg",
+    "author": "Alexxx1979",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

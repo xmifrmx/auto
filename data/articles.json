@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T19:19:22Z",
+   "update_checked": "2026-11-27T21:23:50Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3098,6 +3098,246 @@
     "cautious_points": []
    },
    "content_file": "wpr-insanlik-tarihi-228151-45f14432.html"
+  },
+  {
+   "guid": "wpr-kultur-sanat-23817-3fe4b57d",
+   "category": "kultur-sanat",
+   "category_label": "Kültür ve Sanat",
+   "pageid": 23817,
+   "title": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+   "summary": "Mimar Sinan Güzel Sanatlar Üniversitesi (MSGSÜ), merkez kampüsü İstanbul'un Fındıklı semtinde bulunan bir devlet üniversitesidir. Ağırlıklı olarak görsel sanatlar, mimarlık, sahne sanatları ve müzik alanında eğitim vermektedir.",
+   "source_title": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+   "source_url": "https://tr.wikipedia.org/wiki/Mimar_Sinan_G%C3%BCzel_Sanatlar_%C3%9Cniversitesi",
+   "source_length": 71645,
+   "revid": 38616693,
+   "pub": "2026-11-27T21:23:50Z",
+   "date": "2026-11-27",
+   "seo": {
+    "title": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+    "seo_title": "Mimar Sinan Güzel Sanatlar Üniversitesi: Özet Bilgi",
+    "meta_description": "Mimar Sinan Güzel Sanatlar Üniversitesi (MSGSÜ), merkez kampüsü İstanbul'un Fındıklı semtinde bulunan bir devlet üniversitesidir.",
+    "tagline": "Mimar Sinan Güzel Sanatlar Üniversitesi (MSGSÜ), merkez kampüsü İstanbul'un Fındıklı semtinde bulunan bir devlet üniversitesidir.",
+    "focus_keyword": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+    "related_keywords": [
+     "1882'de Osmanlı İmparatorluğu'nda kurulan oluşumlar",
+     "1882'de kurulan yükseköğretim kurumları",
+     "Beyoğlu'ndaki yükseköğretim kurumları",
+     "Beşiktaş'taki yükseköğretim kurumları",
+     "Cumhuriyet, Şişli"
+    ],
+    "slug": "mimar-sinan-guzel-sanatlar-universitesi",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/kultur-sanat/mimar-sinan-guzel-sanatlar-universitesi/",
+    "image_alt": "Mimar Sinan Güzel Sanatlar Üniversitesi ile ilgili görsel: Istanbul. Bosphorus. Mimar Sinan Fine Arts University",
+    "image_title": "Mimar Sinan Güzel Sanatlar Üniversitesi görseli",
+    "image_description": "Istanbul. Bosphorus. Mimar Sinan Fine Arts University"
+   },
+   "image": {
+    "file_title": "File:Istanbul Bosphorus Mimar Sinan Fine Arts University IMG 7561 1800.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Istanbul_Bosphorus_Mimar_Sinan_Fine_Arts_University_IMG_7561_1800.jpg/1280px-Istanbul_Bosphorus_Mimar_Sinan_Fine_Arts_University_IMG_7561_1800.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 800,
+    "mime": "image/jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Istanbul_Bosphorus_Mimar_Sinan_Fine_Arts_University_IMG_7561_1800.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Istanbul_Bosphorus_Mimar_Sinan_Fine_Arts_University_IMG_7561_1800.jpg",
+    "author": "Alexxx1979",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true,
+    "description_source": "Istanbul. Bosphorus. Mimar Sinan Fine Arts University",
+    "date": "2013-11-22 13:28:25",
+    "url_checked": true
+   },
+   "rights": "“Mimar Sinan Güzel Sanatlar Üniversitesi” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 38616693). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "Mimar Sinan Güzel Sanatlar Üniversitesi (MSGSÜ), merkez kampüsü İstanbul'un Fındıklı semtinde bulunan bir devlet üniversitesidir.",
+   "closing": "Güzel Sanatlar Fakültesi'nin bölümleri sırasıyla şunlardır: Fotoğraf Bölümü; Geleneksel Türk Sanatları Bölümü; Grafik Tasarım Bölümü; Heykel Bölümü; Resim Bölümü; Sahne Dekorları ve Kostümü Bölümü; Sanat Eserleri Konservasyonu ve Restorasyonu Bölümü; Seramik ve Cam Bölümü; Sinema ve Televizyon Bölümü; Tekstil ve Moda Tasarımı Bölümü; Temel Eğitim Bölümü.",
+   "word_count": 1720,
+   "score": 97.6,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 4.81,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 8.0,
+    "dogal_anlatim": 6.0,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 2.6,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     3395192151134349,
+     118552066841315,
+     8817441187871586,
+     2180506936799983,
+     2260136136707609,
+     1025108975364335,
+     452836461928420,
+     248914495811987,
+     380285422210905,
+     158740653667026,
+     1090316092016503,
+     4116622068519784,
+     1014115234471327,
+     1490782472815282,
+     202912752890116,
+     567201933349987,
+     946485173986756,
+     2883712215689142,
+     5284124069941862,
+     2239896739556636,
+     2307521018424760,
+     317016096847844,
+     1305672714312559,
+     1640557439458553,
+     1270314755627843,
+     1003928169037217,
+     619826925030956,
+     1887993305066969,
+     92186208705902,
+     948708128183305,
+     3271649506037512,
+     683639920599366,
+     123987326840980,
+     882356607910882,
+     559072359151399,
+     919159428724480,
+     335254679615354,
+     1079770936790253,
+     720114231422247,
+     121195927378800,
+     7400759281273,
+     171507697981484,
+     70206055869198,
+     2270421351025061,
+     3104687045017501,
+     197421522281706,
+     134128923984590,
+     1905433336355140,
+     953710541893800,
+     1051417931037481,
+     1729049151198749,
+     39168738144661,
+     295397075830680,
+     1429361628951778,
+     1644165126677881,
+     35085847043040,
+     1838906006458088,
+     397918092087069,
+     624547109250787,
+     648246562171289,
+     3990977028828200,
+     5016551106959187,
+     1015488166228783,
+     149765840834229
+    ],
+    "terms": {
+     "sanat": 58,
+     "bolum": 42,
+     "saray": 32,
+     "mimar": 31,
+     "guzel": 22,
+     "unive": 22,
+     "yilin": 22,
+     "fakul": 20,
+     "ogren": 20,
+     "sinav": 20,
+     "sulta": 19,
+     "egiti": 17,
+     "ana": 16,
+     "mekte": 15,
+     "istan": 13,
+     "sanay": 12,
+     "nefis": 12,
+     "kurul": 12,
+     "akade": 12,
+     "yeten": 12,
+     "sinan": 11,
+     "resim": 11,
+     "ogret": 11,
+     "yapil": 11,
+     "cemil": 11,
+     "heyke": 10,
+     "taraf": 10,
+     "ilk": 10,
+     "dali": 10,
+     "kutup": 10,
+     "devle": 9,
+     "tasar": 9,
+     "yerle": 9,
+     "binas": 9,
+     "konse": 8,
+     "cifte": 8,
+     "salon": 8,
+     "findi": 7,
+     "muzik": 7,
+     "verme": 7,
+     "yukse": 7,
+     "turki": 7,
+     "kurum": 7,
+     "osman": 7,
+     "kulla": 7,
+     "uzere": 7,
+     "birli": 7,
+     "gunum": 7,
+     "4": 6,
+     "tarih": 6,
+     "bey": 6,
+     "basla": 6,
+     "okulu": 6,
+     "proje": 6,
+     "munir": 6,
+     "bulun": 5,
+     "sahne": 5,
+     "bunye": 5,
+     "fen": 5,
+     "hamdi": 5,
+     "tasin": 5,
+     "kabul": 5,
+     "yangi": 5,
+     "merke": 4,
+     "alani": 4,
+     "edebi": 4,
+     "muzes": 4,
+     "mudur": 4,
+     "valla": 4,
+     "insa": 4,
+     "atoly": 4,
+     "yapti": 4,
+     "inas": 4,
+     "faali": 4,
+     "erkek": 4,
+     "oldu": 4,
+     "edild": 4,
+     "karar": 4,
+     "fotog": 4,
+     "1982": 4
+    },
+    "norm_topic": "mimar sinan guzel sanatlar universitesi",
+    "norm_title": "mimar sinan guzel sanatlar universitesi"
+   },
+   "update_checked": "2026-11-27T21:23:50Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2005-10-31T06:22:03Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-kultur-sanat-23817-3fe4b57d.html"
   }
  ]
 }

@@ -192,6 +192,14 @@
    "guid": "wpr-insanlik-tarihi-228151-45f14432",
    "last": "2026-11-27T19:19:22Z",
    "attempts": 0
+  },
+  "23817": {
+   "title": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+   "status": "published",
+   "category": "kultur-sanat",
+   "guid": "wpr-kultur-sanat-23817-3fe4b57d",
+   "last": "2026-11-27T21:23:50Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -348,6 +356,18 @@
      "title": "Türk edebiyatı: Bilinmesi Gerekenler",
      "pageid": 228151,
      "pub": "2026-11-27T19:19:22Z"
+    }
+   ]
+  },
+  "kultur-sanat": {
+   "count": 1,
+   "last_pub": "2026-11-27T21:23:50Z",
+   "items": [
+    {
+     "guid": "wpr-kultur-sanat-23817-3fe4b57d",
+     "title": "Mimar Sinan Güzel Sanatlar Üniversitesi",
+     "pageid": 23817,
+     "pub": "2026-11-27T21:23:50Z"
     }
    ]
   }
