@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 
 from . import (content_analyzer, duplicate_checker, license_manager, publisher, quality_control, rss_generator,
                seo_engine, source_verifier, topic_discovery, update_queue)
-from .ai_client import AiClient, AiConfigError, AiError, AiInfraError
+from .ai_client import AiConfigError, AiError, AiInfraError, build_ai_client
 from .article_engine import ArticleEngine, ArticleFormatError
 from .extractive_engine import ExtractiveEngine
 from .config import ConfigError, ROOT, get_contact, get_site_url, load_categories, load_settings
@@ -60,7 +60,7 @@ class Pipeline:
                 self.engine = ExtractiveEngine(self.s, log)
             else:
                 if ai is None:
-                    ai = AiClient(self.s, HttpClient(ua, timeout=self.s["ai"]["timeout"], retries=0, pause=0.0), env)
+                    ai = build_ai_client(self.s, HttpClient(ua, timeout=self.s["ai"]["timeout"], retries=0, pause=0.0), env, log)
                 self.ai = ai
                 self.engine = ArticleEngine(ai, self.s, log)
         self.history = self.store.load("history.json")
@@ -106,6 +106,15 @@ class Pipeline:
         return {"openings": [a.get("opening", "") for a in same if a.get("opening")],
                 "closings": [a.get("closing", "") for a in same if a.get("closing")],
                 "titles": [a["title"] for a in recent]}
+
+    def _switch_extractive(self, err) -> bool:
+        """Tüm AI sağlayıcıları tükendiyse (ayar açıksa) bu çalışmanın geri kalanını AI'sız derlemeyle sürdürür."""
+        if self.extractive or self.rebuild_only or not self.s["ai"].get("fallback_extractive"):
+            return False
+        self.extractive = True
+        self.engine = ExtractiveEngine(self.s, self.log)
+        self.log(f"::warning::AI sağlayıcıları tükendi; bu çalışmanın kalanı AI'sız derlemeyle sürdürülüyor: {str(err)[:200]}")
+        return True
 
     # ------------------------------------------------------------------ tek konu
     def process(self, cat: dict, cand: dict) -> str:
@@ -164,6 +173,8 @@ class Pipeline:
                 article = self.engine.write(dossier=dossier, verification=ver, category=cat, image=image,
                                             hints=hints, feedback=feedback, previous=prev)
             except AiInfraError as e:
+                if self._switch_extractive(e):
+                    return self.process(cat, cand)
                 raise InfraError(str(e))
             except AiError as e:
                 feedback, prev, last_err = [f"Önceki çıktı kullanılamadı: {e}"], None, str(e)
@@ -201,6 +212,8 @@ class Pipeline:
                     review = self.engine.review(article=article, dossier=dossier, verification=ver)
                     break
                 except AiInfraError as e:
+                    if self._switch_extractive(e):
+                        return self.process(cat, cand)
                     raise InfraError(str(e))
                 except AiError as e:
                     log(f"  ! denetçi yanıtı geçersiz: {e}")
@@ -251,7 +264,8 @@ class Pipeline:
             "word_count": (report or {}).get("word_count"), "score": (report or {}).get("score"),
             "quality": {k: round(v["fraction"] * v["weight"], 2) for k, v in (report or {}).get("components", {}).items()},
             "fingerprint": dup.get("fingerprint"), "update_checked": iso(self.now),
-            "ai": {"provider": self.s["ai"]["provider"], "model": "" if self.extractive else self.s["ai"]["model"]},
+            "ai": {"provider": "none" if self.extractive else self.s["ai"]["provider"],
+                   "model": "" if self.extractive else (getattr(self.ai, "last_model", "") or self.s["ai"]["model"])},
             "mode": "extractive" if self.extractive else "ai",
             "created": creation.get("created", ""),
         }
@@ -259,62 +273,84 @@ class Pipeline:
     # ------------------------------------------------------------------ ana akış
     def category_order(self, only: str | None) -> list[dict]:
         cnt = Counter(a["category"] for a in self.arts)
+        today = self.now.strftime("%Y-%m-%d")
+        tcnt = Counter(a["category"] for a in self.arts if a.get("date") == today)
         last = {c["slug"]: (self.history["categories"].get(c["slug"]) or {}).get("last_pub", "") for c in self.cats}
         cats = [c for c in self.cats if not only or c["slug"] == only]
-        return sorted(cats, key=lambda c: (cnt[c["slug"]], last[c["slug"]], c["slug"]))
+        # önce bugün en az üretilen kategori (günlük kategori kotası), sonra toplam sayı ve son yayın zamanı
+        return sorted(cats, key=lambda c: (tcnt[c["slug"]], cnt[c["slug"]], last[c["slug"]], c["slug"]))
 
     def generate(self, limit: int | None, only: str | None) -> None:
         sch = self.s["schedule"]
         today = self.now.strftime("%Y-%m-%d")
         done_today = sum(1 for a in self.arts if a["date"] == today)
-        cap = min(limit or int(sch["articles_per_run"]), int(sch["daily_limit"]) - done_today)
+        per_cat = int(sch.get("per_category_daily", 0) or 0)     # her kategoriden günde en az bu kadar makale
+        daily = int(sch["daily_limit"])
+        if daily > 0 and per_cat > 0:
+            daily = max(daily, per_cat * len(self.cats))         # kategori kotası toplam sınırdan küçük kalamaz
+        cap = min(limit or int(sch["articles_per_run"]), daily - done_today)
         if cap <= 0:
-            self.log(f"Günlük sınıra ulaşıldı ({done_today}/{sch['daily_limit']}); yeni makale üretilmeyecek.")
+            self.log(f"Günlük sınıra ulaşıldı ({done_today}/{daily}); yeni makale üretilmeyecek.")
             return
         ping = getattr(self.ai, "ping", None)
         if ping:                       # anahtar/model/kota sorunuysa Wikipedia ve doğrulama istekleri boşa harcanmasın
             try:
                 ping()
             except AiError as e:
-                self.stats["infra"] += 1
-                self.log(f"::error::AI ön kontrolü başarısız, üretim atlandı: {e}")
-                self.failed["jobs"].append({"time": iso(self.now), "category": "-", "title": "-", "pageid": 0,
-                                            "stage": "altyapı", "reasons": [str(e)[:400]], "score": None})
-                return
-        rng = random.Random(f"{today}-{len(self.arts)}-{self.now.hour}")
-        attempts = streak = 0
-        for cat in self.category_order(only):
-            if self.stats["published"] >= cap or attempts >= int(sch["max_attempts_per_run"]):
-                break
-            self.log(f"== {cat['label']} ({cat['slug']})")
-            try:
-                cands = topic_discovery.discover(self.wiki, cat, self.s, self.known(), rng, self.log)
-            except (WikiError, HttpError) as e:
-                self.log(f"::warning::konu keşfi başarısız: {e}")
-                streak += 1
-                if streak >= int(sch["max_infra_errors"]):
-                    break
-                continue
-            for cand in cands:
-                if self.stats["published"] >= cap or attempts >= int(sch["max_attempts_per_run"]):
-                    break
-                attempts += 1
-                try:
-                    out = self.process(cat, cand)
-                    streak = 0
-                except (InfraError, BudgetExceeded) as e:
-                    streak += 1
+                if not self._switch_extractive(e):      # ayar açıksa AI'sız derlemeyle devam eder, hata sayılmaz
                     self.stats["infra"] += 1
-                    self.log(f"::warning::altyapı hatası: {e}")
-                    self.failed["jobs"].append({"time": iso(self.now), "category": cat["slug"], "title": cand["title"],
-                                                "pageid": cand["pageid"], "stage": "altyapı", "reasons": [str(e)[:300]],
-                                                "score": None})
-                    if streak >= int(sch["max_infra_errors"]) or isinstance(e, BudgetExceeded):
-                        self.log("::error::art arda altyapı hatası/bütçe aşımı; çalışma durduruluyor")
+                    self.log(f"::error::AI ön kontrolü başarısız, üretim atlandı: {e}")
+                    self.failed["jobs"].append({"time": iso(self.now), "category": "-", "title": "-", "pageid": 0,
+                                                "stage": "altyapı", "reasons": [str(e)[:400]], "score": None})
+                    return
+        rng = random.Random(f"{today}-{len(self.arts)}-{self.now.hour}")
+        today_cnt = Counter(a["category"] for a in self.arts if a["date"] == today)
+        attempts = streak = 0
+        # Deneme sınırı, istenen makale sayısından küçük kalamaz (çalışma başı hedef büyüdüğünde 4 denemede kesilmesin);
+        # varsayılan 1 makale/çalışma için sınır ayardaki değerde (4) kalır.
+        max_attempts = max(int(sch["max_attempts_per_run"]), cap * 4)
+        progress = True
+        while progress and self.stats["published"] < cap and attempts < max_attempts:
+            # Kota açıksa tur tekrarlanır (her turda kategori başına en fazla 1 makale); kota kapalıysa tek tur.
+            progress = False
+            for cat in self.category_order(only):
+                if self.stats["published"] >= cap or attempts >= max_attempts:
+                    break
+                if per_cat > 0 and today_cnt[cat["slug"]] >= per_cat:
+                    continue
+                self.log(f"== {cat['label']} ({cat['slug']}) bugün {today_cnt[cat['slug']]}/{per_cat or '-'}")
+                try:
+                    cands = topic_discovery.discover(self.wiki, cat, self.s, self.known(), rng, self.log)
+                except (WikiError, HttpError) as e:
+                    self.log(f"::warning::konu keşfi başarısız: {e}")
+                    streak += 1
+                    if streak >= int(sch["max_infra_errors"]):
                         return
                     continue
-                if out == "published":
-                    break
+                for cand in cands:
+                    if self.stats["published"] >= cap or attempts >= max_attempts:
+                        break
+                    attempts += 1
+                    try:
+                        out = self.process(cat, cand)
+                        streak = 0
+                    except (InfraError, BudgetExceeded) as e:
+                        streak += 1
+                        self.stats["infra"] += 1
+                        self.log(f"::warning::altyapı hatası: {e}")
+                        self.failed["jobs"].append({"time": iso(self.now), "category": cat["slug"], "title": cand["title"],
+                                                    "pageid": cand["pageid"], "stage": "altyapı", "reasons": [str(e)[:300]],
+                                                    "score": None})
+                        if streak >= int(sch["max_infra_errors"]) or isinstance(e, BudgetExceeded):
+                            self.log("::error::art arda altyapı hatası/bütçe aşımı; çalışma durduruluyor")
+                            return
+                        continue
+                    if out == "published":
+                        today_cnt[cat["slug"]] += 1
+                        progress = True
+                        break
+            if per_cat <= 0:
+                break
 
     def run(self, limit=None, only=None) -> int:
         log = self.log

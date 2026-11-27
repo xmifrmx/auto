@@ -20,7 +20,8 @@ DEFAULTS: dict = {
         "contact_email": "",
     },
     "schedule": {
-        "daily_limit": 4,              # günlük en fazla yeni makale
+        "daily_limit": 4,              # günlük en fazla yeni makale (kategori kotası açıkken en az kategori sayısı x per_category_daily'e yükseltilir; 0 = üretimi kapat)
+        "per_category_daily": 2,       # her kategoriden günde üretilecek makale (0 = kota yok)
         "articles_per_run": 1,         # bir çalışmada en fazla yeni makale (6 saatte bir x 1 = günde 4)
         "max_attempts_per_run": 8,     # bir çalışmada denenecek en fazla aday konu (sonsuz döngü / maliyet sınırı)
         "max_failures_per_topic": 2,   # bir konu bu kadar başarısız olursa bir daha denenmez
@@ -68,9 +69,21 @@ DEFAULTS: dict = {
         "json_mode": True,
         "timeout": 240,
         "retries": 3,
+        "max_input_chars": 0,          # >0: istem (sistem+kullanıcı) bu karakteri aşmasın (ör. ücretsiz katman 8k token sınırı)
+        "fallbacks": [],               # yedek sağlayıcı zinciri (bkz. ai_client.build_ai_client)
+        "fallback_extractive": False,  # tüm AI sağlayıcıları tükenirse AI'sız derlemeyle devam et
     },
     "http": {"timeout": 25, "retries": 4, "pause": 0.15, "max_requests_per_run": 600},
 }
+
+def _bool(v: str) -> bool:
+    t = str(v).strip().lower()
+    if t in ("1", "true", "yes", "evet", "on"):
+        return True
+    if t in ("0", "false", "no", "hayir", "hayır", "off"):
+        return False
+    raise ValueError(v)
+
 
 # ortam değişkeni -> (bölüm, anahtar, tür)
 ENV_MAP = {
@@ -80,7 +93,9 @@ ENV_MAP = {
     "AI_REVIEW_MODEL": ("ai", "review_model", str),
     "AI_TEMPERATURE": ("ai", "temperature", float),
     "AI_MAX_TOKENS": ("ai", "max_tokens", int),
+    "AI_FALLBACK_NONE": ("ai", "fallback_extractive", _bool),
     "DAILY_LIMIT": ("schedule", "daily_limit", int),
+    "PER_CATEGORY_DAILY": ("schedule", "per_category_daily", int),
     "ARTICLES_PER_RUN": ("schedule", "articles_per_run", int),
     "FEED_ITEMS": ("schedule", "feed_items", int),
     "MIN_QUALITY_SCORE": ("quality", "min_score", int),

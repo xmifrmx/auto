@@ -151,3 +151,95 @@ class AiClient:
         self.usage["calls"] += 1
         self.usage["input_tokens"] += int(i or 0)
         self.usage["output_tokens"] += int(o or 0)
+
+
+class FallbackAiClient:
+    """Sağlayıcı zinciri: birincil + yedekler (ör. Groq -> Groq başka model -> OpenRouter).
+
+    Bir sağlayıcı altyapı hatası verirse (429 kota, 401/403, 5xx, ağ) o çalışma boyunca devre dışı bırakılır ve sıradaki
+    denenir. Hepsi tükenirse AiInfraError atılır (pipeline AI'sız derlemeye geçebilir). İçerik hataları (AiError)
+    zincire girmez: aynı makale için yeniden denenir. Her çalışmada zincir yeniden kurulur; kota sıfırlanınca birincil
+    sağlayıcı otomatik olarak yeniden kullanılır.
+    """
+
+    def __init__(self, entries: list, log=print):
+        # entries: [{"name": str, "client": AiClient, "review_model": str}]
+        if not entries:
+            raise AiConfigError("sağlayıcı zinciri boş")
+        self.entries, self.log = entries, log
+        self.dead: set[int] = set()
+        self.last_model = ""
+
+    @property
+    def usage(self) -> dict:
+        tot = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
+        for e in self.entries:
+            for k in tot:
+                tot[k] += int(e["client"].usage.get(k, 0))
+        return tot
+
+    def _alive(self):
+        return [(i, e) for i, e in enumerate(self.entries) if i not in self.dead]
+
+    def _kill(self, i: int, err: Exception) -> None:
+        self.dead.add(i)
+        self.log(f"::warning::AI sağlayıcısı devre dışı ({self.entries[i]['name']}): {str(err)[:160]}")
+
+    def complete(self, system: str, user: str, *, model: str | None = None, **kw) -> str:
+        last = None
+        for i, e in self._alive():
+            # model verilmişse (denetçi çağrısı): birincilde o model, yedeklerde kendi denetçi/varsayılan modelleri
+            m = model if i == 0 else ((e.get("review_model") or None) if model else None)
+            try:
+                text = e["client"].complete(system, user, model=m, **kw)
+                self.last_model = m or e["client"].cfg["model"]
+                return text
+            except AiInfraError as err:
+                last = err
+                self._kill(i, err)
+        raise AiInfraError(f"tüm AI sağlayıcıları tükendi/erişilemiyor: {last}" if last else "kullanılabilir AI sağlayıcısı yok")
+
+    def complete_json(self, system: str, user: str, **kw) -> dict:
+        return extract_json(self.complete(system, user, **kw))
+
+    def ping(self) -> None:
+        """İlk çalışan sağlayıcıyı bulur; bozuk/kotası bitmiş olanları devre dışı bırakır."""
+        last = None
+        for i, e in self._alive():
+            try:
+                e["client"].ping()
+                return
+            except AiError as err:      # AiInfraError de AiError alt sınıfı
+                last = err
+                self._kill(i, err)
+        raise AiInfraError(f"tüm AI sağlayıcıları tükendi/erişilemiyor: {last}" if last else "kullanılabilir AI sağlayıcısı yok")
+
+
+def build_ai_client(settings: dict, http: HttpClient, env: dict, log=print):
+    """Ayarda `ai.fallbacks` yoksa tek AiClient (eski davranış); varsa FallbackAiClient döndürür.
+
+    Her yedek: {"name", "provider", "base_url", "model", "review_model", "json_mode", "key_env"}. key_env boşsa
+    AI_API_KEY kullanılır. Anahtarı tanımlı olmayan yedek atlanır (hata değildir).
+    """
+    primary = AiClient(settings, http, env)
+    fallbacks = list(settings["ai"].get("fallbacks") or [])
+    if not fallbacks:
+        return primary
+    entries = [{"name": f"{primary.provider}:{primary.cfg['model']}", "client": primary,
+                "review_model": settings["ai"].get("review_model") or ""}]
+    for fb in fallbacks:
+        key_env = (fb.get("key_env") or "AI_API_KEY").strip()
+        if not (env.get(key_env) or "").strip():
+            log(f"::notice::yedek AI atlandı ({fb.get('name') or fb.get('model')}): {key_env} tanımlı değil")
+            continue
+        cfg = {**settings["ai"], **{k: v for k, v in fb.items() if k not in ("name", "key_env", "review_model") and v not in (None, "")}}
+        cfg["fallbacks"] = []
+        sub_env = {**env, "AI_API_KEY": env[key_env]}
+        try:
+            client = AiClient({**settings, "ai": cfg}, http, sub_env)
+        except AiConfigError as e:
+            log(f"::warning::yedek AI atlandı ({fb.get('name') or fb.get('model')}): {e}")
+            continue
+        entries.append({"name": fb.get("name") or f"{client.provider}:{cfg['model']}", "client": client,
+                        "review_model": fb.get("review_model") or ""})
+    return FallbackAiClient(entries, log) if len(entries) > 1 else primary
