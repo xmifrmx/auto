@@ -73,7 +73,7 @@ Her aday konu şu sırayla işlenir; **herhangi bir aşamada başarısız olan k
 | `AI_MAX_TOKENS` | `8192` | Çıktı token sınırı (kesilen yanıt hata sayılır; 2.000+ kelimelik makaleler için artırın) |
 | `DAILY_LIMIT` | `40` | Günlük en fazla yeni makale (kategori kotası açıkken en az `kategori sayısı × PER_CATEGORY_DAILY` olur; `0` = üretimi kapatır) |
 | `PER_CATEGORY_DAILY` | `2` | Her kategoriden günde üretilecek makale; bugün en az üretilen kategori önce işlenir (`0` = kota yok) |
-| `ARTICLES_PER_RUN` | `1` | Çalışma başına yeni makale (3 saatte bir × 1 = günde 8) |
+| `ARTICLES_PER_RUN` | `1` | Çalışma başına yeni makale (6 saatte bir × 1 = günde 4) |
 | `FEED_ITEMS` | `50` | Her RSS'te tutulan en yeni makale sayısı |
 | `MIN_QUALITY_SCORE` | `90` | Minimum yayın puanı |
 | `MIN_INDEPENDENT_SOURCES` | `2` | Gerekli bağımsız kaynak sayısı |
@@ -120,6 +120,17 @@ Kayıtlarda (`data/articles.json`) bu makaleler `"mode": "extractive"` ile işar
 
 Çalışma başında küçük bir **ön kontrol** isteği yapılır; anahtar, model veya kota sorunluysa Vikipedi/doğrulama istekleri harcanmadan çalışma hemen durur.
 
+## Özel depo + Cloudflare Pages ile yayınlama
+
+Depo **private** kalabilir; RSS dosyaları (`public/`) Cloudflare Pages'ten yayınlanır, GitHub Pages gerekmez.
+
+1. Cloudflare'de bir Pages projesi oluşturun (Direct Upload): `npx wrangler pages project create PROJE_ADI --production-branch=main`
+2. Cloudflare'de **Account → API Tokens**'tan *Cloudflare Pages — Edit* yetkili bir token üretin.
+3. GitHub deposunda **Settings → Secrets and variables → Actions**:
+   * Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
+   * Variables: `CLOUDFLARE_PROJECT` (proje adı), `SITE_URL` (ör. `https://PROJE_ADI.pages.dev` ya da özel alan adınız)
+4. **Actions → Wikipedia Premium RSS → Run workflow** ile `rebuild_only` seçeneğini işaretleyip bir kez çalıştırın; RSS adresleri yeni adresle yeniden kurulur.
+
 ## GitHub Pages'i etkinleştirme
 
 1. **Settings → Pages**
@@ -133,7 +144,7 @@ Ayrıca **Settings → Actions → General → Workflow permissions** altında *
 
 ## Otomatik çalışma ve manuel çalıştırma
 
-* **Zamanlama:** her 3 saatte bir (`17 */3 * * *`, UTC). Çalışma başına 1 makale üretilir; günlük sınıra ulaşıldığında çalışma yapay zekâya hiç gitmez. Kategori kotası (`PER_CATEGORY_DAILY`) açıkken sıra, bugün en az makale üretilmiş kategoriden başlar.
+* **Zamanlama:** her 6 saatte bir (`17 */6 * * *`, UTC; ayda en fazla 124 çalışma × 15 dk zaman aşımı = 1.860 dk, özel depo ücretsiz Actions kotası olan 2.000 dk'nın altında). Çalışma başına 1 makale üretilir; günlük sınıra ulaşıldığında çalışma yapay zekâya hiç gitmez. Kategori kotası (`PER_CATEGORY_DAILY`) açıkken sıra, bugün en az makale üretilmiş kategoriden başlar.
 * **Kategori dengesi:** en az makalesi olan kategori önce işlenir.
 * **Manuel:** *Actions → Wikipedia Premium RSS → Run workflow*. Girdiler: makale sayısı, tek kategori (slug), yalnızca RSS'i yeniden kur.
 * **Eşzamanlılık:** aynı anda tek çalışma (`concurrency`), kayıtlar çakışmaz.
