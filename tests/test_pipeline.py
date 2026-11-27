@@ -1,5 +1,7 @@
 """Uçtan uca akış testleri. Sahte Wikipedia/HTTP/AI kullanır: bunlar MANTIK testleridir, gerçek servis testi DEĞİLDİR."""
+import contextlib
 import copy
+import io
 import json
 import os
 import random
@@ -35,6 +37,7 @@ def make_root():
         s = json.load(f)
     s["wikipedia"].update(min_source_chars=1500, min_page_bytes=1000)
     s["http"]["pause"] = 0
+    s["ai"].update(F.NEUTRAL_AI)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(s, f)
     return d
@@ -250,13 +253,17 @@ class PipelineTests(unittest.TestCase):
     def test_missing_api_key_errors_instead_of_fake_content(self):
         with self.assertRaises(AiConfigError):
             P.Pipeline(self.root, {}, http=F.FakeHttp(), log=QUIET)
-        with mock.patch.dict(os.environ, {}, clear=True):
+        out = io.StringIO()      # beklenen ::error:: satırları Actions günlüğünde sahte hata etiketi oluşturmasın
+        with mock.patch.dict(os.environ, {}, clear=True), contextlib.redirect_stdout(out):
             self.assertEqual(P.main(["--root", self.root]), 2)
+        self.assertIn("AI_API_KEY", out.getvalue())
         self.assertFalse(os.path.exists(os.path.join(self.root, "data", "articles.json")))
 
     def test_unknown_category_is_config_error(self):
-        with mock.patch.dict(os.environ, {"AI_API_KEY": "k"}, clear=True):
+        out = io.StringIO()
+        with mock.patch.dict(os.environ, {"AI_API_KEY": "k"}, clear=True), contextlib.redirect_stdout(out):
             self.assertEqual(P.main(["--root", self.root, "--category", "yok"]), 2)
+        self.assertIn("bilinmeyen kategori", out.getvalue())
 
     def test_rebuild_only_needs_no_ai_key_and_restores_feed(self):
         pipe(self.root).run(only=CAT)
