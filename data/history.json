@@ -200,6 +200,30 @@
    "guid": "wpr-kultur-sanat-23817-3fe4b57d",
    "last": "2026-11-27T21:23:50Z",
    "attempts": 0
+  },
+  "1413": {
+   "title": "Ayasofya",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-28T07:56:30Z",
+   "category": "mimari",
+   "stage": "kalite"
+  },
+  "1396734": {
+   "title": "Chartres Katedrali",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-28T07:56:30Z",
+   "category": "mimari",
+   "stage": "kalite"
+  },
+  "112043": {
+   "title": "Süleymaniye Camii",
+   "status": "published",
+   "category": "mimari",
+   "guid": "wpr-mimari-112043-78fe59ca",
+   "last": "2026-11-28T07:56:30Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -368,6 +392,18 @@
      "title": "Mimar Sinan Güzel Sanatlar Üniversitesi",
      "pageid": 23817,
      "pub": "2026-11-27T21:23:50Z"
+    }
+   ]
+  },
+  "mimari": {
+   "count": 1,
+   "last_pub": "2026-11-28T07:56:30Z",
+   "items": [
+    {
+     "guid": "wpr-mimari-112043-78fe59ca",
+     "title": "Süleymaniye Camii: Bilinmesi Gerekenler",
+     "pageid": 112043,
+     "pub": "2026-11-28T07:56:30Z"
     }
    ]
   }

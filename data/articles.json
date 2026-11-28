@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3325,7 +3325,7 @@
     "norm_topic": "mimar sinan guzel sanatlar universitesi",
     "norm_title": "mimar sinan guzel sanatlar universitesi"
    },
-   "update_checked": "2026-11-27T21:23:50Z",
+   "update_checked": "2026-11-28T07:56:30Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3338,6 +3338,246 @@
     "cautious_points": []
    },
    "content_file": "wpr-kultur-sanat-23817-3fe4b57d.html"
+  },
+  {
+   "guid": "wpr-mimari-112043-78fe59ca",
+   "category": "mimari",
+   "category_label": "Mimari",
+   "pageid": 112043,
+   "title": "Süleymaniye Camii: Bilinmesi Gerekenler",
+   "summary": "Süleymaniye Camii, İstanbul'un üçüncü tepesi üzerinde yer alan ve Osmanlı döneminden kalan bir camidir. Kanûnî Sultan Süleyman'ın (h. 1520-1566) emriyle inşa edilen cami, imparatorluğun baş mimarı Mimar Sinan tarafından tasarlanmıştır.",
+   "source_title": "Süleymaniye Camii",
+   "source_url": "https://tr.wikipedia.org/wiki/S%C3%BCleymaniye_Camii",
+   "source_length": 21910,
+   "revid": 38234524,
+   "pub": "2026-11-28T07:56:30Z",
+   "date": "2026-11-28",
+   "seo": {
+    "title": "Süleymaniye Camii: Bilinmesi Gerekenler",
+    "seo_title": "Süleymaniye Camii: Özet Bilgi",
+    "meta_description": "Süleymaniye Camii, İstanbul'un üçüncü tepesi üzerinde yer alan ve Osmanlı döneminden kalan bir camidir. Kanûnî Sultan Süleyman'ın (h.",
+    "tagline": "Süleymaniye Camii, İstanbul'un üçüncü tepesi üzerinde yer alan ve Osmanlı döneminden kalan bir camidir.",
+    "focus_keyword": "Süleymaniye Camii",
+    "related_keywords": [
+     "1550'lerde tamamlanan camiler",
+     "1558'de Osmanlı İmparatorluğu'nda kurulan oluşumlar",
+     "1558'de tamamlanan yapılar",
+     "Fatih'teki camiler",
+     "I. Süleyman"
+    ],
+    "slug": "suleymaniye-camii",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/mimari/suleymaniye-camii/",
+    "image_alt": "Süleymaniye Camii ile ilgili görsel: Süleymaniye Mosque in Istanbul",
+    "image_title": "Süleymaniye Camii görseli",
+    "image_description": "Süleymaniye Mosque in Istanbul"
+   },
+   "image": {
+    "file_title": "File:SüleymaniyeMosqueIstanbul (cropped).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/S%C3%BCleymaniyeMosqueIstanbul_%28cropped%29.jpg/1280px-S%C3%BCleymaniyeMosqueIstanbul_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 898,
+    "mime": "image/jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/38/S%C3%BCleymaniyeMosqueIstanbul_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniyeMosqueIstanbul_(cropped).jpg",
+    "author": "Hunanuk",
+    "credit": "Bu dosya şu kaynaktan türetilmiştir: SüleymaniyeMosqueIstanbul.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution_required": false,
+    "description_source": "Süleymaniye Mosque in Istanbul",
+    "date": "2022-07-16 11:42:00",
+    "url_checked": true
+   },
+   "rights": "“Süleymaniye Camii” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 38234524). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "Süleymaniye Camii, İstanbul'un üçüncü tepesi üzerinde yer alan ve Osmanlı döneminden kalan bir camidir.",
+   "closing": "Modern Tıbbiyeyi kuranlar arasında Süleymaniye Tıp Medresesi'nde eğitim görmüş Osman Saib Efendi, Abdülhak Molla ve Mustafa Behçet Efendi gibi isimler yer alacaktır.",
+   "word_count": 1617,
+   "score": 98.8,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 5.0,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 7.2,
+    "dogal_anlatim": 6.0,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 4.0,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     3561486241418553,
+     1231495215890289,
+     2199486882245838,
+     2718253020012112,
+     3585316152383048,
+     102910486109088,
+     4601764076811269,
+     770550361428566,
+     384499622242513,
+     4154580156933573,
+     733313432204912,
+     281214957544590,
+     503085911500819,
+     19586203426345,
+     2434043853183282,
+     850686894857968,
+     421522505630602,
+     2114667568678559,
+     2163320938282599,
+     211688156530595,
+     351439280280117,
+     937236279729912,
+     1098034197767003,
+     1719464654354915,
+     2368286629083725,
+     1169461070352292,
+     2186695890433235,
+     1154165290781027,
+     403187847664324,
+     4450189433153511,
+     1195779392197852,
+     1163560634902674,
+     516425546466542,
+     1229829182683896,
+     580978876891318,
+     515654696588310,
+     1615027687986355,
+     416630328468901,
+     426809253177202,
+     503716536009133,
+     1210464857958778,
+     681801238774098,
+     256727968572376,
+     1579770220489105,
+     290661090424763,
+     422502186369837,
+     887811179574657,
+     484887758753216,
+     2772337768295873,
+     730987087843797,
+     439949400248056,
+     53625331542221,
+     45029547112914,
+     1490163572272784,
+     487972445553069,
+     289542216164698,
+     227803047374088,
+     264970995924038,
+     2102681143184781,
+     1721509412579233,
+     2037756338922730,
+     4633182834539396,
+     845459529097465,
+     2650892878037615
+    ],
+    "terms": {
+     "suley": 22,
+     "camii": 20,
+     "dort": 18,
+     "kubbe": 18,
+     "taraf": 17,
+     "medre": 16,
+     "uzeri": 14,
+     "yukse": 13,
+     "kulli": 12,
+     "icind": 12,
+     "iki": 12,
+     "osman": 11,
+     "mimar": 11,
+     "pence": 11,
+     "vardi": 11,
+     "cami": 10,
+     "camin": 10,
+     "duvar": 10,
+     "bulun": 10,
+     "minar": 9,
+     "mihra": 9,
+     "yazil": 9,
+     "istan": 8,
+     "sulta": 8,
+     "sutun": 8,
+     "kapus": 8,
+     "yer": 7,
+     "alan": 7,
+     "koses": 7,
+     "kanun": 6,
+     "sinan": 6,
+     "gorul": 6,
+     "insa": 5,
+     "tarih": 5,
+     "buyuk": 5,
+     "kible": 5,
+     "butun": 5,
+     "bin": 5,
+     "merme": 5,
+     "hepsi": 5,
+     "tane": 5,
+     "allah": 5,
+     "sol": 5,
+     "tip": 5,
+     "donem": 4,
+     "temel": 4,
+     "yil": 4,
+     "cevre": 4,
+     "arasi": 4,
+     "zaman": 4,
+     "imare": 4,
+     "darus": 4,
+     "parca": 4,
+     "yarim": 4,
+     "avlus": 4,
+     "seref": 4,
+     "isler": 4,
+     "ortas": 4,
+     "susle": 4,
+     "ayeti": 4,
+     "padis": 4,
+     "darul": 4,
+     "hamam": 4,
+     "altin": 4,
+     "ust": 4,
+     "sagin": 4,
+     "guzel": 4,
+     "olan": 4,
+     "renk": 4,
+     "camla": 4,
+     "mahfi": 4,
+     "var": 4,
+     "adet": 4,
+     "tepes": 3,
+     "edile": 3,
+     "yapil": 3,
+     "biri": 3,
+     "halic": 3,
+     "oneml": 3,
+     "birid": 3
+    },
+    "norm_topic": "suleymaniye camii",
+    "norm_title": "suleymaniye camii bilinmesi gerekenler"
+   },
+   "update_checked": "2026-11-28T07:56:30Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2006-07-28T08:25:32Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-mimari-112043-78fe59ca.html"
   }
  ]
 }

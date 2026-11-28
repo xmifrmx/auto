@@ -1661,6 +1661,138 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-mimari-112043-78fe59ca": {
+   "wikipedia": {
+    "title": "Süleymaniye Camii",
+    "pageid": 112043,
+    "url": "https://tr.wikipedia.org/wiki/S%C3%BCleymaniye_Camii",
+    "lang": "tr",
+    "revid": 38234524,
+    "page_updated": "2026-10-13T12:15:10Z",
+    "accessed": "2026-11-28T07:56:30Z",
+    "created": "2006-07-28T08:25:32Z",
+    "created_by": "Tarih",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "1550'lerde tamamlanan camiler",
+     "1558'de Osmanlı İmparatorluğu'nda kurulan oluşumlar",
+     "1558'de tamamlanan yapılar",
+     "Fatih'teki camiler",
+     "I. Süleyman",
+     "Mimar Sinan'ın eserleri",
+     "Selatin camileri",
+     "Süleymaniye, Fatih",
+     "Türkiye'deki kubbeli camiler",
+     "İstanbul'un Tarihî Alanları",
+     "İstanbul ilindeki Osmanlı camileri",
+     "İstanbul ilindeki taş camiler"
+    ],
+    "reference_count": 24
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "On The Acoustics of Süleymaniye Mosque: From Past to Present",
+     "venue": "MEGARON / Yıldız Technical University Faculty of Architecture E-Journal",
+     "year": 2014,
+     "url": "https://doi.org/10.5505/megaron.2014.96168",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Süleymaniye Mosque: a computational fractal analysis of visual complexity and layering in Sinan's masterwork",
+     "venue": "Architectural Research Quarterly",
+     "year": 2012,
+     "url": "https://doi.org/10.1017/s1359135512000474",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Süleymaniye Camii - Süleymaniye Mosque",
+     "venue": "",
+     "year": 2018,
+     "url": "https://archives.saltresearch.org/handle/123456789/5398",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Cultural Heritage and Semiotic Interpretation: The Case of Süleymaniye Mosque",
+     "venue": "SÖYLEM Filoloji Dergisi",
+     "year": 2025,
+     "url": "https://doi.org/10.29110/soylemdergi.1691896",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Süleymaniye Camii / Suleymaniye Mosque",
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "year": 2020,
+     "url": "https://doi.org/10.5281/zenodo.10321318",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Semantic and Syntactic Dimensional Analysis: The Case of Süleymaniye Mosque",
+     "venue": "Journal of Islamic Architecture",
+     "year": 2025,
+     "url": "https://doi.org/10.18860/jia.v8i4.28055",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "AU.081 Süleymaniye Mosque",
+     "venue": "Digital Kenyon (Kenyon College)",
+     "year": 1966,
+     "url": "https://digital.kenyon.edu/baly/1349",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Süleymaniye Camii Haziresi",
+     "venue": "Erciyes University - AVESIS",
+     "year": 2013,
+     "url": "https://avesis.erciyes.edu.tr/advisingTheses/details/1e850862-93de-4cef-8295-9f9c094c7602/oai",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Süleymaniye Camii Hatları 2010 Restorasyonu",
+     "venue": "DSpace@FSM (FSM Vakif University)",
+     "year": 2011,
+     "url": "https://hdl.handle.net/11352/321",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Süleymaniye Camii Kalemişi Boyalarının Analizleri",
+     "venue": "DSpace@FSM (FSM Vakif University)",
+     "year": 2011,
+     "url": "https://hdl.handle.net/11352/319",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "kuruluş/yapım tarihi",
+     "year": 1550,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:SüleymaniyeMosqueIstanbul (cropped).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/S%C3%BCleymaniyeMosqueIstanbul_%28cropped%29.jpg/1280px-S%C3%BCleymaniyeMosqueIstanbul_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:S%C3%BCleymaniyeMosqueIstanbul_(cropped).jpg",
+    "author": "Hunanuk",
+    "credit": "Bu dosya şu kaynaktan türetilmiştir: SüleymaniyeMosqueIstanbul.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
