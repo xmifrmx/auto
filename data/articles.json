@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3325,7 +3325,7 @@
     "norm_topic": "mimar sinan guzel sanatlar universitesi",
     "norm_title": "mimar sinan guzel sanatlar universitesi"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3565,7 +3565,7 @@
     "norm_topic": "suleymaniye camii",
     "norm_title": "suleymaniye camii bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-28T20:12:33Z",
+   "update_checked": "2026-11-28T21:45:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3578,6 +3578,245 @@
     "cautious_points": []
    },
    "content_file": "wpr-mimari-112043-78fe59ca.html"
+  },
+  {
+   "guid": "wpr-mitoloji-12457-8689daeb",
+   "category": "mitoloji",
+   "category_label": "Mitoloji",
+   "pageid": 12457,
+   "title": "İlyada Hakkında Kapsamlı Bilgi",
+   "summary": "İlyada (Yunanca: Ἰλιάς, Iliás), Homeros'un Truva Savaşı'nı anlatan destanıdır. Yunancada Odysseia ile birlikte en eski destan olduğu düşünülen, epik bir şiirdir.",
+   "source_title": "İlyada",
+   "source_url": "https://tr.wikipedia.org/wiki/%C4%B0lyada",
+   "source_length": 20658,
+   "revid": 35626347,
+   "pub": "2026-11-28T21:45:13Z",
+   "date": "2026-11-28",
+   "seo": {
+    "title": "İlyada Hakkında Kapsamlı Bilgi",
+    "seo_title": "İlyada: Özet Bilgi",
+    "meta_description": "İlyada (Yunanca: Ἰλιάς, Iliás), Homeros'un Truva Savaşı'nı anlatan destanıdır. Yunancada Odysseia ile birlikte en eski destan olduğu düşünülen, epik bir",
+    "tagline": "İlyada (Yunanca: Ἰλιάς, Iliás), Homeros'un Truva Savaşı'nı anlatan destanıdır.",
+    "focus_keyword": "İlyada",
+    "related_keywords": [
+     "Truva Savaşı",
+     "Akhilleus"
+    ],
+    "slug": "ilyada",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/mitoloji/ilyada/",
+    "image_alt": "İlyada ile ilgili görsel: Picture 47 of the Ambrosian Iliad , Achilles sacrificing to Zeus for Patroclus' safe return, as",
+    "image_title": "İlyada görseli",
+    "image_description": "Picture 47 of the Ambrosian Iliad , Achilles sacrificing to Zeus for Patroclus' safe return, as seen in Iliad Book 16. 220-252."
+   },
+   "image": {
+    "file_title": "File:AmbrosianIliadPict47Achilles.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/AmbrosianIliadPict47Achilles.jpg/1280px-AmbrosianIliadPict47Achilles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 755,
+    "mime": "image/jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/AmbrosianIliadPict47Achilles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:AmbrosianIliadPict47Achilles.jpg",
+    "author": "Bilinmiyor Unknown author",
+    "credit": "Bilinmiyor Unknown source",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false,
+    "description_source": "Picture 47 of the Ambrosian Iliad , Achilles sacrificing to Zeus for Patroclus' safe return, as seen in Iliad Book 16. 220-252.",
+    "date": "5 century ve 6 century",
+    "url_checked": true
+   },
+   "rights": "“İlyada” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 35626347). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "İlyada (Yunanca: Ἰλιάς, Iliás), Homeros'un Truva Savaşı'nı anlatan destanıdır.",
+   "closing": "Helen: Sparta kraliçesi ve Menelaos'un karısı.",
+   "word_count": 1454,
+   "score": 98.8,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 5.0,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 7.2,
+    "dogal_anlatim": 6.0,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 4.0,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     1868964181648817,
+     4118007086889517,
+     1003785061376622,
+     291289147156141,
+     81216768324543,
+     669053356560997,
+     699570772889445,
+     4084224990890968,
+     1426558507057085,
+     165939168450897,
+     879959106838488,
+     3639622169213120,
+     36765015303666,
+     511187257540976,
+     1060694033332904,
+     843012184861742,
+     178400653413510,
+     890128875202287,
+     319378713440423,
+     893597495864606,
+     679618246352644,
+     1789901625119578,
+     87786034105049,
+     235095032634039,
+     1104059988499890,
+     3101137219180348,
+     1443596569594734,
+     1951209069801492,
+     1248138744173924,
+     20580552917062,
+     4077407396070197,
+     4111901570487,
+     2279583418768040,
+     3157409655787940,
+     1716311651938766,
+     405112403923935,
+     2550397709554766,
+     474999841895489,
+     3409433524789308,
+     804185877115327,
+     2618522939564081,
+     1246389668244914,
+     187284770183836,
+     3296994368220933,
+     1001784794534549,
+     6651178825959029,
+     977368459149649,
+     806430748445495,
+     1314244989188095,
+     691025710150270,
+     982165319055456,
+     2543799346980815,
+     4804084175569336,
+     891237131683710,
+     3263646408717199,
+     4710656511058545,
+     614795133079583,
+     892577650728978,
+     490566363768755,
+     5607259814368754,
+     1309377528487015,
+     3485403086557294,
+     695710394618419,
+     5042855688395068
+    ],
+    "terms": {
+     "truva": 33,
+     "savas": 27,
+     "akhil": 27,
+     "hekto": 26,
+     "tanri": 24,
+     "akhal": 20,
+     "zeus": 13,
+     "taraf": 10,
+     "agame": 10,
+     "silah": 10,
+     "karsi": 9,
+     "patro": 9,
+     "dovus": 8,
+     "yayin": 8,
+     "desta": 7,
+     "arasi": 7,
+     "gelir": 7,
+     "akha": 7,
+     "helen": 7,
+     "priam": 7,
+     "surla": 7,
+     "yigit": 7,
+     "aphro": 7,
+     "diome": 7,
+     "apoll": 6,
+     "hera": 6,
+     "topla": 6,
+     "paris": 6,
+     "korku": 6,
+     "olusu": 6,
+     "ilyad": 5,
+     "dokuz": 5,
+     "yapil": 5,
+     "geri": 5,
+     "theti": 5,
+     "olymp": 5,
+     "verir": 5,
+     "onlar": 5,
+     "ordul": 5,
+     "menel": 5,
+     "kacir": 5,
+     "athen": 5,
+     "aias": 5,
+     "cevir": 5,
+     "basil": 5,
+     "basim": 5,
+     "yunan": 4,
+     "homer": 4,
+     "anlat": 4,
+     "odyss": 4,
+     "birco": 4,
+     "kizi": 4,
+     "ister": 4,
+     "olur": 4,
+     "hepha": 4,
+     "gonde": 4,
+     "gemil": 4,
+     "iki": 4,
+     "teke": 4,
+     "tek": 4,
+     "sahne": 4,
+     "basla": 4,
+     "girip": 4,
+     "lykia": 4,
+     "yaral": 4,
+     "oglu": 4,
+     "posei": 4,
+     "irmak": 4,
+     "veril": 3,
+     "7": 3,
+     "olan": 3,
+     "yilin": 3,
+     "donem": 3,
+     "konus": 3,
+     "degis": 3,
+     "belir": 3,
+     "verme": 3,
+     "gece": 3,
+     "ordu": 3,
+     "alir": 3
+    },
+    "norm_topic": "ilyada",
+    "norm_title": "ilyada hakkinda kapsamli bilgi"
+   },
+   "update_checked": "2026-11-28T21:45:13Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2005-07-22T12:40:23Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [
+     "Wikidata kuruluş/yapım tarihi olarak 800 yılını gösteriyor; Vikipedi metninde bu yıl geçmiyor."
+    ],
+    "cautious_points": []
+   },
+   "content_file": "wpr-mitoloji-12457-8689daeb.html"
   }
  ]
 }

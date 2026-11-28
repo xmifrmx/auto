@@ -227,17 +227,17 @@
   },
   "3605626": {
    "title": "Affetme",
-   "attempts": 1,
+   "attempts": 2,
    "status": "failed",
-   "last": "2026-11-28T20:12:33Z",
+   "last": "2026-11-28T21:45:13Z",
    "category": "mitoloji",
    "stage": "kalite"
   },
   "85644": {
    "title": "Antik Roma",
-   "attempts": 1,
+   "attempts": 2,
    "status": "failed",
-   "last": "2026-11-28T20:12:33Z",
+   "last": "2026-11-28T21:45:13Z",
    "category": "mitoloji",
    "stage": "kalite"
   },
@@ -251,11 +251,19 @@
   },
   "9202": {
    "title": "Roma",
-   "attempts": 1,
+   "attempts": 2,
    "status": "failed",
-   "last": "2026-11-28T20:12:33Z",
+   "last": "2026-11-28T21:45:13Z",
    "category": "mitoloji",
    "stage": "kalite"
+  },
+  "12457": {
+   "title": "İlyada",
+   "status": "published",
+   "category": "mitoloji",
+   "guid": "wpr-mitoloji-12457-8689daeb",
+   "last": "2026-11-28T21:45:13Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -436,6 +444,18 @@
      "title": "Süleymaniye Camii: Bilinmesi Gerekenler",
      "pageid": 112043,
      "pub": "2026-11-28T07:56:30Z"
+    }
+   ]
+  },
+  "mitoloji": {
+   "count": 1,
+   "last_pub": "2026-11-28T21:45:13Z",
+   "items": [
+    {
+     "guid": "wpr-mitoloji-12457-8689daeb",
+     "title": "İlyada Hakkında Kapsamlı Bilgi",
+     "pageid": 12457,
+     "pub": "2026-11-28T21:45:13Z"
     }
    ]
   }
