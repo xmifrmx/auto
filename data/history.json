@@ -224,6 +224,38 @@
    "guid": "wpr-mimari-112043-78fe59ca",
    "last": "2026-11-28T07:56:30Z",
    "attempts": 0
+  },
+  "3605626": {
+   "title": "Affetme",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-28T20:12:33Z",
+   "category": "mitoloji",
+   "stage": "kalite"
+  },
+  "85644": {
+   "title": "Antik Roma",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-28T20:12:33Z",
+   "category": "mitoloji",
+   "stage": "kalite"
+  },
+  "6472": {
+   "title": "Yunan mitolojisi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-28T20:12:33Z",
+   "category": "mitoloji",
+   "stage": "kalite"
+  },
+  "9202": {
+   "title": "Roma",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-28T20:12:33Z",
+   "category": "mitoloji",
+   "stage": "kalite"
   }
  },
  "categories": {
