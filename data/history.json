@@ -264,6 +264,14 @@
    "guid": "wpr-mitoloji-12457-8689daeb",
    "last": "2026-11-28T21:45:13Z",
    "attempts": 0
+  },
+  "981083": {
+   "title": "Mühendislik etiği",
+   "status": "published",
+   "category": "muhendislik",
+   "guid": "wpr-muhendislik-981083-c76b0b9f",
+   "last": "2026-11-29T07:36:34Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -456,6 +464,18 @@
      "title": "İlyada Hakkında Kapsamlı Bilgi",
      "pageid": 12457,
      "pub": "2026-11-28T21:45:13Z"
+    }
+   ]
+  },
+  "muhendislik": {
+   "count": 1,
+   "last_pub": "2026-11-29T07:36:34Z",
+   "items": [
+    {
+     "guid": "wpr-muhendislik-981083-c76b0b9f",
+     "title": "Mühendislik etiği: Bilinmesi Gerekenler",
+     "pageid": 981083,
+     "pub": "2026-11-29T07:36:34Z"
     }
    ]
   }

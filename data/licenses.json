@@ -1917,6 +1917,122 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-muhendislik-981083-c76b0b9f": {
+   "wikipedia": {
+    "title": "Mühendislik etiği",
+    "pageid": 981083,
+    "url": "https://tr.wikipedia.org/wiki/M%C3%BChendislik_eti%C4%9Fi",
+    "lang": "tr",
+    "revid": 38722652,
+    "page_updated": "2026-11-29T03:18:57Z",
+    "accessed": "2026-11-29T07:36:34Z",
+    "created": "2009-10-16T21:22:43Z",
+    "created_by": "160.75.203.103",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Mesleki alanlara göre etik",
+     "Mühendislik"
+    ],
+    "reference_count": 50
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Engineering Ethics",
+     "venue": "Cambridge University Press eBooks",
+     "year": 2014,
+     "url": "https://doi.org/10.1017/cbo9781139013451.041",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Engineering Practice and Engineering Ethics",
+     "venue": "Science Technology & Human Values",
+     "year": 2000,
+     "url": "https://doi.org/10.1177/016224390002500203",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Engineering Ethics: Concepts and Cases",
+     "venue": "",
+     "year": 1994,
+     "url": "http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=008883686&sequence=000001&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Engineering Ethics: What? Why? How? And When?",
+     "venue": "Journal of Engineering Education",
+     "year": 1996,
+     "url": "https://doi.org/10.1002/j.2168-9830.1996.tb00216.x",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Engineering Ethics Beyond Engineers’ Ethics",
+     "venue": "Science and Engineering Ethics",
+     "year": 2011,
+     "url": "https://doi.org/10.1007/s11948-011-9293-z",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The rise of engineering ethics",
+     "venue": "Technology in Society",
+     "year": 1984,
+     "url": "https://doi.org/10.1016/0160-791x(84)90028-9",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Introduction to Engineering Ethics",
+     "venue": "",
+     "year": 1999,
+     "url": "http://bvbr.bib-bvb.de:8991/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=009126402&sequence=000001&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Is engineering ethics optional?",
+     "venue": "IEEE Technology and Society Magazine",
+     "year": 2001,
+     "url": "https://doi.org/10.1109/44.974502",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Is Engineering Ethics Just Business Ethics?",
+     "venue": "Engineering Ethics",
+     "year": 2017,
+     "url": "https://doi.org/10.4324/9781315256474-3",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Engineering and ethics",
+     "venue": "Ethics Within Engineering",
+     "year": 2015,
+     "url": "https://doi.org/10.5040/9781474286077.ch-009",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Muhendislik etigi.svg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Muhendislik_etigi.svg/1280px-Muhendislik_etigi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Muhendislik_etigi.svg",
+    "author": "Manco Capac",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

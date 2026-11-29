@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3325,7 +3325,7 @@
     "norm_topic": "mimar sinan guzel sanatlar universitesi",
     "norm_title": "mimar sinan guzel sanatlar universitesi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3565,7 +3565,7 @@
     "norm_topic": "suleymaniye camii",
     "norm_title": "suleymaniye camii bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3802,7 +3802,7 @@
     "norm_topic": "ilyada",
     "norm_title": "ilyada hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-28T21:45:13Z",
+   "update_checked": "2026-11-29T07:36:34Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3817,6 +3817,244 @@
     "cautious_points": []
    },
    "content_file": "wpr-mitoloji-12457-8689daeb.html"
+  },
+  {
+   "guid": "wpr-muhendislik-981083-c76b0b9f",
+   "category": "muhendislik",
+   "category_label": "Mühendislik",
+   "pageid": 981083,
+   "title": "Mühendislik etiği: Bilinmesi Gerekenler",
+   "summary": "Mühendislik etiği, mühendislerin mühendislik uygulamaları için geçerli olan ve mesleğe, topluma, işe, işverene, meslektaşlarına karşı uymaları gereken etik davranışlar bütünüdür. Bilimsel bir disiplin olarak bilim felsefesi, mühendislik felsefesi ve teknoloji etiği gibi konularla yakından ilgilidir.",
+   "source_title": "Mühendislik etiği",
+   "source_url": "https://tr.wikipedia.org/wiki/M%C3%BChendislik_eti%C4%9Fi",
+   "source_length": 42324,
+   "revid": 38722652,
+   "pub": "2026-11-29T07:36:34Z",
+   "date": "2026-11-29",
+   "seo": {
+    "title": "Mühendislik etiği: Bilinmesi Gerekenler",
+    "seo_title": "Mühendislik etiği: Özet Bilgi",
+    "meta_description": "Mühendislik etiği, mühendislerin mühendislik uygulamaları için geçerli olan ve mesleğe, topluma, işe, işverene, meslektaşlarına karşı uymaları gereken",
+    "tagline": "Mühendislik etiği, mühendislerin mühendislik uygulamaları için geçerli olan ve mesleğe, topluma, işe, işverene, meslektaşlarına karşı",
+    "focus_keyword": "Mühendislik etiği",
+    "related_keywords": [
+     "Mesleki alanlara göre etik",
+     "Mühendislik",
+     "Mühendisleri"
+    ],
+    "slug": "muhendislik-etigi",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/muhendislik/muhendislik-etigi/",
+    "image_alt": "Mühendislik etiği ile ilgili görsel: This is the image work for Engineering ethics in Turkish Wiki.",
+    "image_title": "Mühendislik etiği görseli",
+    "image_description": "This is the image work for Engineering ethics in Turkish Wiki."
+   },
+   "image": {
+    "file_title": "File:Muhendislik etigi.svg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Muhendislik_etigi.svg/1280px-Muhendislik_etigi.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 809,
+    "mime": "image/svg+xml",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Muhendislik_etigi.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Muhendislik_etigi.svg",
+    "author": "Manco Capac",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution_required": true,
+    "description_source": "This is the image work for Engineering ethics in Turkish Wiki.",
+    "date": "2020-01-24",
+    "url_checked": true
+   },
+   "rights": "“Mühendislik etiği” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 38722652). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "Mühendislik etiği, mühendislerin mühendislik uygulamaları için geçerli olan ve mesleğe, topluma, işe, işverene, meslektaşlarına karşı uymaları gereken etik davranışlar bütünüdür.",
+   "closing": "Mühendislik etiği ilkeleri, mühendisin topluma, müşterilere, işverenlere, meslektaşlarına, iş arkadaşlarına, çevreye, doğaya ve meslek konusundaki düşüncelerine ilişkin belirli önceliklerini ve sorumluluklarını tanımlar.",
+   "word_count": 1766,
+   "score": 99.6,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 4.73,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 8.0,
+    "dogal_anlatim": 3.3,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 4.0,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     3125718893015144,
+     2360334694815152,
+     1363868703731573,
+     1502034259843830,
+     1814625873144789,
+     2873940187784958,
+     1942651898173882,
+     1469099974071300,
+     875625184452236,
+     672609073962374,
+     23237603399940,
+     3029205137323849,
+     183347740223959,
+     3020712335733315,
+     3109574346308119,
+     2567183278413279,
+     770412482736812,
+     520637590915054,
+     908642437584297,
+     2485101622254341,
+     2327107533757076,
+     243504644223320,
+     1218564247007748,
+     2088147659546958,
+     638980155824305,
+     592554067378332,
+     1754701656888562,
+     535895691048613,
+     420247775883970,
+     394677001026731,
+     1999909203770689,
+     278448362024122,
+     741105062778443,
+     463572773535978,
+     152257504836476,
+     825667560588681,
+     913127831055901,
+     725440075951971,
+     1104975163690124,
+     2062762375462963,
+     3898228864220807,
+     400839755308430,
+     675951283405763,
+     812521618676847,
+     3636089828725702,
+     435105852465301,
+     3715742360273008,
+     163262123708221,
+     4752460978795027,
+     893434016477787,
+     1141888744957232,
+     1060043756284392,
+     1079989829153868,
+     655693412458525,
+     213487160446606,
+     236991448938979,
+     852465990124760,
+     497375043872991,
+     1496618502576358,
+     363358521656144,
+     3969538666474642,
+     146800735827589,
+     181424216600728,
+     1156093167209168
+    ],
+    "terms": {
+     "muhen": 59,
+     "mesle": 32,
+     "etik": 23,
+     "davra": 23,
+     "uygul": 22,
+     "kural": 20,
+     "toplu": 14,
+     "gerek": 14,
+     "uygun": 13,
+     "sorum": 13,
+     "bilim": 12,
+     "ilgil": 12,
+     "calis": 12,
+     "kendi": 12,
+     "anlam": 11,
+     "arast": 11,
+     "veril": 10,
+     "basla": 10,
+     "kurul": 10,
+     "odasi": 10,
+     "yapma": 9,
+     "sekil": 9,
+     "gelis": 9,
+     "guven": 8,
+     "tekni": 7,
+     "olmas": 7,
+     "ilkel": 7,
+     "belir": 7,
+     "birli": 7,
+     "orgut": 7,
+     "yilin": 7,
+     "olmay": 7,
+     "olan": 6,
+     "karsi": 6,
+     "butun": 6,
+     "stand": 6,
+     "durum": 6,
+     "tanim": 6,
+     "bicim": 6,
+     "deger": 6,
+     "asce": 6,
+     "mimar": 6,
+     "duzen": 6,
+     "etigi": 5,
+     "gore": 5,
+     "degis": 5,
+     "kisin": 5,
+     "sonuc": 5,
+     "yasal": 5,
+     "ustle": 5,
+     "turk": 5,
+     "yerin": 5,
+     "sahip": 5,
+     "gorev": 5,
+     "ameri": 5,
+     "ilk": 5,
+     "yayin": 5,
+     "yapil": 5,
+     "etmek": 5,
+     "yazar": 5,
+     "katki": 5,
+     "isver": 4,
+     "olmak": 4,
+     "ahlak": 4,
+     "oneml": 4,
+     "onlar": 4,
+     "kazal": 4,
+     "muste": 4,
+     "kopru": 4,
+     "elekt": 4,
+     "arasi": 4,
+     "kelim": 4,
+     "hayat": 4,
+     "gelen": 4,
+     "karar": 4,
+     "verme": 4,
+     "bulun": 4,
+     "kisil": 4,
+     "getir": 4,
+     "isi": 4
+    },
+    "norm_topic": "muhendislik etigi",
+    "norm_title": "muhendislik etigi bilinmesi gerekenler"
+   },
+   "update_checked": "2026-11-29T07:36:34Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2009-10-16T21:22:43Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-muhendislik-981083-c76b0b9f.html"
   }
  ]
 }
