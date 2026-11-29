@@ -272,6 +272,30 @@
    "guid": "wpr-muhendislik-981083-c76b0b9f",
    "last": "2026-11-29T07:36:34Z",
    "attempts": 0
+  },
+  "1928668": {
+   "title": "Elektromanyetizma teorisi tarihi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-29T18:36:03Z",
+   "category": "onemli-olaylar",
+   "stage": "görsel"
+  },
+  "218466": {
+   "title": "Türkiye siyasi tarihi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-11-29T18:36:03Z",
+   "category": "onemli-olaylar",
+   "stage": "kalite"
+  },
+  "1211822": {
+   "title": "2011 Tōhoku depremi ve tsunamisi",
+   "status": "published",
+   "category": "onemli-olaylar",
+   "guid": "wpr-onemli-olaylar-1211822-9166d92a",
+   "last": "2026-11-29T18:36:03Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -476,6 +500,18 @@
      "title": "Mühendislik etiği: Bilinmesi Gerekenler",
      "pageid": 981083,
      "pub": "2026-11-29T07:36:34Z"
+    }
+   ]
+  },
+  "onemli-olaylar": {
+   "count": 1,
+   "last_pub": "2026-11-29T18:36:03Z",
+   "items": [
+    {
+     "guid": "wpr-onemli-olaylar-1211822-9166d92a",
+     "title": "2011 Tōhoku depremi ve tsunamisi",
+     "pageid": 1211822,
+     "pub": "2026-11-29T18:36:03Z"
     }
    ]
   }

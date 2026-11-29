@@ -2033,6 +2033,142 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-onemli-olaylar-1211822-9166d92a": {
+   "wikipedia": {
+    "title": "2011 Tōhoku depremi ve tsunamisi",
+    "pageid": 1211822,
+    "url": "https://tr.wikipedia.org/wiki/2011_T%C5%8Dhoku_depremi_ve_tsunamisi",
+    "lang": "tr",
+    "revid": 38694195,
+    "page_updated": "2026-11-24T22:29:16Z",
+    "accessed": "2026-11-29T18:36:03Z",
+    "created": "2011-03-11T07:27:58Z",
+    "created_by": "Nanahuatl",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "2010'larda Hawaii",
+     "2011'de Japonya",
+     "2011'de Kaliforniya",
+     "2011'de Oregon",
+     "2011'de Washington (eyalet)",
+     "2011'deki depremler",
+     "Britanya Kolumbiyası tarihi",
+     "Hawaii'deki doğal afetler",
+     "Iwate prefektörlüğü tarihi",
+     "Japonya'daki depremler",
+     "Japonya'daki tsunamiler",
+     "Kanada'daki doğal afetler",
+     "Midway Adası tarihi",
+     "Miyagi prefektörlüğü tarihi",
+     "Nükleer kazalar",
+     "Papua Yeni Gine'deki afetler",
+     "Peru'daki doğal afetler",
+     "Sendai",
+     "Tokyo tarihi",
+     "Tsunamiler",
+     "Tōhoku",
+     "Şili'deki doğal afetler"
+    ],
+    "reference_count": 297
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Challenges of anticipating the 2011 Tohoku earthquake and tsunami using coastal geology",
+     "venue": "Geophysical Research Letters",
+     "year": 2012,
+     "url": "https://doi.org/10.1029/2012gl053692",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A Self‐Consistent Fault Slip Model for the 2011 Tohoku Earthquake and Tsunami",
+     "venue": "Journal of Geophysical Research Solid Earth",
+     "year": 2018,
+     "url": "https://doi.org/10.1002/2017jb014749",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Field Survey of the 2011 Tohoku Earthquake and Tsunami in Miyagi and Fukushima Prefectures",
+     "venue": "Coastal Engineering Journal",
+     "year": 2012,
+     "url": "https://doi.org/10.1142/s0578563412500118",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Impact of the 2011 Tohoku Earthquake and Tsunami on Beach Morphology Along the Northern Sendai Coast",
+     "venue": "Coastal Engineering Journal",
+     "year": 2012,
+     "url": "https://doi.org/10.1142/s057856341250009x",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Numerical modeling of tsunami: advances and future challenges after the 2011 Tohoku earthquake and tsunami",
+     "venue": "Earth-Science Reviews",
+     "year": 2021,
+     "url": "https://doi.org/10.1016/j.earscirev.2020.103498",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "An Overview of the 2011 Tohoku Earthquake and Tsunami",
+     "venue": "",
+     "year": 2011,
+     "url": "http://news-sv.aij.or.jp/tohoku/3-ROSE%20School%20Seminarについて.pdf",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Introduction to the Special Issue on the 2011 Tohoku Earthquake and Tsunami",
+     "venue": "Bulletin of the Seismological Society of America",
+     "year": 2013,
+     "url": "https://doi.org/10.1785/0120130001",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Trajectories of Posttraumatic Growth and Their Associations With Quality of Life After the 2011 Tohoku Earthquake and Tsunami",
+     "venue": "Journal of Traumatic Stress",
+     "year": 2020,
+     "url": "https://doi.org/10.1002/jts.22628",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Altruism or opportunism : international humanitarian assistance to Japan following the 2011 Tōhoku earthquake and tsunami",
+     "venue": "The University of Hong Kong Libraries",
+     "year": null,
+     "url": "https://doi.org/10.5353/th_991044104200803414",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Pebbles of Poetry: The Tōhoku Earthquake and Tsunami",
+     "venue": "Asia-Pacific Journal",
+     "year": 2011,
+     "url": "https://doi.org/10.1017/s1557466011011600",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:SH-60B helicopter flies over Sendai.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/SH-60B_helicopter_flies_over_Sendai.jpg/1280px-SH-60B_helicopter_flies_over_Sendai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:SH-60B_helicopter_flies_over_Sendai.jpg",
+    "author": "U.S. Navy photo",
+    "credit": "Bu görüntünün kullanımı 110312-N-0000X-003 ID kimliği ile ABD Navy Kuvvetlerince serbest bırakılmıştır (sonrakiler) . Bu etiket, ekli çalışmanın telif hakkı durumunu göstermez. Normal bir telif hakkı etiketi hâlâ gereklidir. Commons:Lisanslama sayfasına bakın. العربية ∙ বাংলা ∙ Bahasa Indonesia ∙ Bahaso Jambi ∙ Deutsch ∙ Deutsch (Sie-Form) ∙ English ∙ español ∙ euskara ∙ فارسی ∙ français ∙ italiano ∙ 日本語 ∙ 한국어 ∙ македонски ∙ മലയാളം ∙ Plattdüütsch ∙ Nederlands ∙ polski ∙ پښتو ∙ português ∙ русский ∙ slovenščina ∙ svenska ∙ Türkçe ∙ українська ∙ 简体中文 ∙ 繁體中文 ∙ +/−",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
