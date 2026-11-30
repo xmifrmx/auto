@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3325,7 +3325,7 @@
     "norm_topic": "mimar sinan guzel sanatlar universitesi",
     "norm_title": "mimar sinan guzel sanatlar universitesi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3565,7 +3565,7 @@
     "norm_topic": "suleymaniye camii",
     "norm_title": "suleymaniye camii bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3802,7 +3802,7 @@
     "norm_topic": "ilyada",
     "norm_title": "ilyada hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4042,7 +4042,7 @@
     "norm_topic": "muhendislik etigi",
     "norm_title": "muhendislik etigi bilinmesi gerekenler"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4282,7 +4282,7 @@
     "norm_topic": "2011 tohoku depremi ve tsunamisi",
     "norm_title": "2011 tohoku depremi ve tsunamisi"
    },
-   "update_checked": "2026-11-29T18:36:03Z",
+   "update_checked": "2026-11-30T08:35:01Z",
    "ai": {
     "provider": "none",
     "model": ""
