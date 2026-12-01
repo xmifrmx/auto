@@ -299,9 +299,9 @@
   },
   "38391": {
    "title": "İnsan",
-   "attempts": 1,
+   "attempts": 2,
    "status": "failed",
-   "last": "2026-11-30T08:35:01Z",
+   "last": "2026-12-01T02:22:17Z",
    "category": "ruya-tabirleri",
    "stage": "kalite"
   },
@@ -320,6 +320,22 @@
    "last": "2026-11-30T08:35:01Z",
    "category": "ruya-tabirleri",
    "stage": "kalite"
+  },
+  "1539629": {
+   "title": "Koyukonlar",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-01T02:22:17Z",
+   "category": "ruya-tabirleri",
+   "stage": "kalite"
+  },
+  "10285": {
+   "title": "Said Nursî",
+   "status": "published",
+   "category": "ruya-tabirleri",
+   "guid": "wpr-ruya-tabirleri-10285-bf6589b9",
+   "last": "2026-12-01T02:22:17Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -536,6 +552,18 @@
      "title": "2011 Tōhoku depremi ve tsunamisi",
      "pageid": 1211822,
      "pub": "2026-11-29T18:36:03Z"
+    }
+   ]
+  },
+  "ruya-tabirleri": {
+   "count": 1,
+   "last_pub": "2026-12-01T02:22:17Z",
+   "items": [
+    {
+     "guid": "wpr-ruya-tabirleri-10285-bf6589b9",
+     "title": "Said Nursî Hakkında Kapsamlı Bilgi",
+     "pageid": 10285,
+     "pub": "2026-12-01T02:22:17Z"
     }
    ]
   }

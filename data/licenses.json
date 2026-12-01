@@ -2169,6 +2169,152 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-ruya-tabirleri-10285-bf6589b9": {
+   "wikipedia": {
+    "title": "Said Nursî",
+    "pageid": 10285,
+    "url": "https://tr.wikipedia.org/wiki/Said_Nurs%C3%AE",
+    "lang": "tr",
+    "revid": 37703363,
+    "page_updated": "2026-08-07T07:42:41Z",
+    "accessed": "2026-12-01T02:22:17Z",
+    "created": "2005-06-26T01:07:04Z",
+    "created_by": "85.97.77.80",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "1878 doğumlular",
+     "1960'ta ölenler",
+     "Hizan doğumlular",
+     "I. Dünya Savaşı'nda Osmanlı askerleri",
+     "I. Dünya Savaşı'nda savaş tutsakları",
+     "Kürt Sünniler",
+     "Mutasavvıflar",
+     "Nurculuk",
+     "Osmanlı Kürtleri",
+     "Osmanlı gazetecileri",
+     "Osmanlı savaş tutsakları",
+     "Said Nursî",
+     "Türk antikomünistler",
+     "Türk İslamcılar",
+     "Türkiye'de defnedilenler",
+     "Türkiye Kürtleri",
+     "İslam filozofları",
+     "İslam âlimleri",
+     "Şanlıurfa ilinde ölenler"
+    ],
+    "reference_count": 210
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Islam in Modern Turkey: An Intellectual Biography of Bediuzzaman Said Nursi",
+     "venue": "State University of New York Press eBooks",
+     "year": 2005,
+     "url": "https://doi.org/10.1353/book4967",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Bediuzzaman Said Nursi",
+     "venue": "",
+     "year": 2017,
+     "url": "http://irep.iium.edu.my/60869/",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Globalization, Ethics and Islam: The Case of Bediuzzaman Said Nursi",
+     "venue": "",
+     "year": 2005,
+     "url": "https://openlibrary.org/books/OL28880160M/Globalization_Ethics_and_Islam",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Bediuzzaman Said Nursi and The Sufi Tradition",
+     "venue": "Al-Jami ah Journal of Islamic Studies",
+     "year": 2005,
+     "url": "https://doi.org/10.14421/ajis.2005.431.1-21",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "PEMIKIRAN SUFISTIK SAID NURSI",
+     "venue": "Jurnal Ushuluddin",
+     "year": 2018,
+     "url": "http://jurnal.uinsu.ac.id/index.php/ushuluddin/article/download/5053/2317",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Pemikiran Said Nursi tentang perdamaian",
+     "venue": "Repository UIN Sumatera Utara (UIN Sumatera Utara)",
+     "year": 2012,
+     "url": "http://repository.uinsu.ac.id/1449/1/Tesis%20Jannah.pdf",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Dialogverständnis von Said Nursi",
+     "venue": "University of Vienna",
+     "year": 2014,
+     "url": "https://doi.org/10.25365/thesis.32693",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Companion to Said Nursi Studies",
+     "venue": "Katre Uluslararasi Insan Arastirmalari Dergisi",
+     "year": 2020,
+     "url": "https://dergipark.org.tr/en/pub/katre/article/717710",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Said Nursi",
+     "venue": "Contemporary Islam",
+     "year": 2010,
+     "url": "https://doi.org/10.1007/s11562-009-0113-z",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Inner Peace in the Life of Said Nursi",
+     "venue": "Australian Journal of Islamic Studies",
+     "year": 2019,
+     "url": "https://doi.org/10.55831/ajis.v4i3.243",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "doğum tarihi",
+     "year": 1877,
+     "in_wikipedia_text": false
+    },
+    {
+     "property": "ölüm tarihi",
+     "year": 1960,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [
+    "Wikidata doğum tarihi olarak 1877 yılını gösteriyor; Vikipedi metninde bu yıl geçmiyor."
+   ],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Said Nursi passport photo 1918.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Said_Nursi_passport_photo_1918.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Said_Nursi_passport_photo_1918.jpg",
+    "author": "Bilinmiyor Unknown author",
+    "credit": "https://www.biyografya.com/biyografi/16845 (archive: https://web.archive.org/web/20221129042818/https://www.biyografya.com/biyografi/16845 )",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
