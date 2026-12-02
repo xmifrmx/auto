@@ -336,6 +336,38 @@
    "guid": "wpr-ruya-tabirleri-10285-bf6589b9",
    "last": "2026-12-01T02:22:17Z",
    "attempts": 0
+  },
+  "119815": {
+   "title": "Osmanlı donanması",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-02T02:48:46Z",
+   "category": "tarih",
+   "stage": "kalite"
+  },
+  "1429626": {
+   "title": "Osmanlı İmparatorluğu",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-02T02:48:46Z",
+   "category": "tarih",
+   "stage": "kalite"
+  },
+  "15917": {
+   "title": "Bizans İmparatorluğu",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-02T02:48:46Z",
+   "category": "tarih",
+   "stage": "kalite"
+  },
+  "93171": {
+   "title": "Ahameniş İmparatorluğu",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-02T02:48:46Z",
+   "category": "tarih",
+   "stage": "kalite"
   }
  },
  "categories": {
