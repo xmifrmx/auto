@@ -427,6 +427,39 @@
     "derleme için yeterli bölüm yok (1 < 3)"
    ],
    "score": null
+  },
+  {
+   "time": "2026-12-03T07:36:59Z",
+   "category": "tarih",
+   "title": "Osmanlı donanması",
+   "pageid": 119815,
+   "stage": "kalite",
+   "reasons": [
+    "kaynaklarda bulunmayan yıllar: 1387, 1416, 1422, 1495"
+   ],
+   "score": 99.1
+  },
+  {
+   "time": "2026-12-03T07:36:59Z",
+   "category": "tarih",
+   "title": "Roma Cumhuriyeti",
+   "pageid": 242535,
+   "stage": "kalite",
+   "reasons": [
+    "derleme için yeterli bölüm yok (1 < 3)"
+   ],
+   "score": null
+  },
+  {
+   "time": "2026-12-03T07:36:59Z",
+   "category": "tarih",
+   "title": "Kutsal Roma İmparatorluğu",
+   "pageid": 482337,
+   "stage": "kalite",
+   "reasons": [
+    "derleme için yeterli bölüm yok (1 < 3)"
+   ],
+   "score": null
   }
  ]
 }

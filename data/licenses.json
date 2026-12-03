@@ -2315,6 +2315,152 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-tarih-42747-7225e1d9": {
+   "wikipedia": {
+    "title": "Devlet Bahçeli",
+    "pageid": 42747,
+    "url": "https://tr.wikipedia.org/wiki/Devlet_Bah%C3%A7eli",
+    "lang": "tr",
+    "revid": 38613653,
+    "page_updated": "2026-11-17T02:02:06Z",
+    "accessed": "2026-12-03T07:36:59Z",
+    "created": "2006-01-14T03:44:48Z",
+    "created_by": "Erdemsenol",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "1948 doğumlular",
+     "21. yüzyıl Türk siyasetçileri",
+     "57. Hükûmet - 5. Ecevit Hükûmeti",
+     "Ata Lisesinde öğrenim görenler",
+     "Bahçe doğumlular",
+     "Cumhur İttifakı",
+     "Devlet Bahçeli",
+     "Ermeni Soykırımı'nı reddedenler",
+     "Gazi Üniversitesi öğretim üyeleri",
+     "Gazi Üniversitesi İktisadi ve İdari Bilimler Fakültesinde öğrenim görenler",
+     "Milliyetçi Hareket Partisi genel başkanları",
+     "Milliyetçi Çalışma Partisi mensubu siyasetçiler",
+     "Osmaniye ili doğumlu siyasetçiler",
+     "TBMM 21. dönem Osmaniye milletvekilleri",
+     "TBMM 23. dönem Osmaniye milletvekilleri",
+     "TBMM 24. dönem Osmaniye milletvekilleri",
+     "TBMM 25. dönem Osmaniye milletvekilleri",
+     "TBMM 26. dönem Osmaniye milletvekilleri",
+     "TBMM 27. dönem Osmaniye milletvekilleri",
+     "TBMM 28. dönem Osmaniye milletvekilleri",
+     "Türk Sünniler",
+     "Türk ekonomi akademisyenleri",
+     "Türkiye Büyük Millet Meclisi başkanları",
+     "Türkiye başbakan yardımcıları",
+     "Yaşayan insanlar",
+     "Ülkücüler"
+    ],
+    "reference_count": 322
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Devlet Bahçeli",
+     "venue": "Routledge eBooks",
+     "year": 2024,
+     "url": "https://doi.org/10.4324/9781003407270-4",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Lider:Devlet Bahçeli",
+     "venue": "Dokuz Eylül University - AVESIS",
+     "year": 2019,
+     "url": "https://avesis.deu.edu.tr/publication/details/960d5547-c4d0-4cd9-9fe8-71379bf5f18a/oai",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Devlet Bahçeli bildirisine Roma'da akademik ödül",
+     "venue": "",
+     "year": 2019,
+     "url": "https://www.turkgun.com/devlet-bahceli-bildirisine-romada-akademik-odul",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Common Sense Leadership in the Example of Turkish Political Leader Devlet Bahçeli",
+     "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+     "year": 2019,
+     "url": "https://doi.org/10.5281/zenodo.2576987",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Son dakika... Cumhurbaşkanı Erdoğan, Devlet Bahçeli ile görüştü",
+     "venue": "Yeni Şafak",
+     "year": 2017,
+     "url": "https://www.yenisafak.com/politika/bestepede-kritik-gorusme-2937016",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Siyasal İletişimde Karizmatik Liderlik:Devlet Bahçeli",
+     "venue": "Dokuz Eylül University - AVESIS",
+     "year": 2019,
+     "url": "https://avesis.deu.edu.tr/publication/details/e5b30eef-4740-43be-be23-239b7bc6eaba/oai",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Bilge Liderlik Modeli: Devlet Bahçeli",
+     "venue": "Dokuz Eylül University - AVESIS",
+     "year": 2019,
+     "url": "https://avesis.deu.edu.tr/publication/details/836b553f-8964-4c99-a08d-1896b7776bf7/oai",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Siyasal Kimlik Olarak Milliyetçilik Söylemi: Devlet Bahçeli Örneği",
+     "venue": "Turkish Studies - Economics Finance Politics",
+     "year": 2024,
+     "url": "https://doi.org/10.7827/turkishstudies.70628",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Çankırı Devlet Bahçeli Parkı Millet Bahçesinin Kentsel Yeşil Alan Planlama ve Tasarım Kriterlerine Göre İncelenmesi",
+     "venue": "Kocaeli Üniversitesi Mimarlık ve Yaşam Dergisi",
+     "year": 2024,
+     "url": "https://doi.org/10.26835/my.1522541",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Devlet Bahçeli and ‘far right’ politics in Turkey, 1999–2002",
+     "venue": "Middle Eastern Studies",
+     "year": 2006,
+     "url": "https://doi.org/10.1080/00263200600922981",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "doğum tarihi",
+     "year": 1948,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Devlet Bahçeli VOA 2015 (cropped).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Devlet_Bah%C3%A7eli_VOA_2015_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Devlet_Bah%C3%A7eli_VOA_2015_(cropped).jpg",
+    "author": "Yıldız Yazıcıoğlu",
+    "credit": "VOA",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

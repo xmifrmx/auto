@@ -339,9 +339,9 @@
   },
   "119815": {
    "title": "Osmanlı donanması",
-   "attempts": 1,
+   "attempts": 2,
    "status": "failed",
-   "last": "2026-12-02T02:48:46Z",
+   "last": "2026-12-03T07:36:59Z",
    "category": "tarih",
    "stage": "kalite"
   },
@@ -368,6 +368,30 @@
    "last": "2026-12-02T02:48:46Z",
    "category": "tarih",
    "stage": "kalite"
+  },
+  "242535": {
+   "title": "Roma Cumhuriyeti",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-03T07:36:59Z",
+   "category": "tarih",
+   "stage": "kalite"
+  },
+  "482337": {
+   "title": "Kutsal Roma İmparatorluğu",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-03T07:36:59Z",
+   "category": "tarih",
+   "stage": "kalite"
+  },
+  "42747": {
+   "title": "Devlet Bahçeli",
+   "status": "published",
+   "category": "tarih",
+   "guid": "wpr-tarih-42747-7225e1d9",
+   "last": "2026-12-03T07:36:59Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -596,6 +620,18 @@
      "title": "Said Nursî Hakkında Kapsamlı Bilgi",
      "pageid": 10285,
      "pub": "2026-12-01T02:22:17Z"
+    }
+   ]
+  },
+  "tarih": {
+   "count": 1,
+   "last_pub": "2026-12-03T07:36:59Z",
+   "items": [
+    {
+     "guid": "wpr-tarih-42747-7225e1d9",
+     "title": "Devlet Bahçeli: Bilinmesi Gerekenler",
+     "pageid": 42747,
+     "pub": "2026-12-03T07:36:59Z"
     }
    ]
   }
