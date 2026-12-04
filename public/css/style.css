@@ -9,3 +9,12 @@ html #top{--hh:64px;--lgh:48px}html{scroll-padding-top:72px}
 @media(max-height:480px)and (orientation:landscape){html #top{--hh:46px;--lgh:32px}html{scroll-padding-top:54px}}
 html.nt-page #top .page{display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100dvh - var(--hh))}
 html.nt-page #top #main-content{flex:1 0 auto}
+html #top .cat-head:has(.nt-headbtn){padding-right:0}
+html #top .cat-head .nt-headbtn{align-self:stretch;height:auto;min-height:var(--btn-h);margin:0;padding:0 16px 0 12px;gap:9px;border:0;border-left:1px solid #00105499;border-radius:0;background:linear-gradient(180deg,#00105438,#00105480);box-shadow:inset 1px 0 #ffffff40,inset 0 1px #ffffff2e;text-shadow:0 1px 1px #00105499;letter-spacing:.01em}
+html #top .cat-head .nt-headbtn:hover{background:linear-gradient(180deg,#0010541a,#00105459);border-color:#00105499}
+html #top .cat-head .nt-headbtn:active,html #top .cat-head .nt-headbtn[aria-expanded=true]{background:linear-gradient(180deg,#00105480,#0010545c);box-shadow:inset 1px 0 #ffffff26,inset 0 2px 5px #00105480}
+html #top .cat-head .nt-headbtn:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+html[data-skin=orange] #top .cat-head .nt-headbtn{border-left-color:#6e460066;background:linear-gradient(180deg,#6e46002e,#6e460066);box-shadow:inset 1px 0 #ffffff59,inset 0 1px #ffffff4d;text-shadow:none}
+html[data-skin=orange] #top .cat-head .nt-headbtn:hover{background:linear-gradient(180deg,#6e460014,#6e460047)}
+html[data-skin=orange] #top .cat-head .nt-headbtn:active,html[data-skin=orange] #top .cat-head .nt-headbtn[aria-expanded=true]{background:linear-gradient(180deg,#6e460066,#6e460047);box-shadow:inset 1px 0 #ffffff40,inset 0 2px 5px #6e460066}
+@media(max-width:480px){html #top .cat-head .nt-headbtn{padding:0 13px 0 10px;gap:7px}}
