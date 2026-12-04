@@ -471,6 +471,32 @@
     "derleme için yeterli bölüm yok (2 < 3)"
    ],
    "score": null
+  },
+  {
+   "time": "2026-12-04T20:55:59Z",
+   "category": "teknoloji",
+   "title": "İnternetin tarihi",
+   "pageid": 213378,
+   "stage": "kalite",
+   "reasons": [
+    "yinelenen içerik: başlık 'Yerküre tarihi: Tarihçe, Özellikler ve Önemi' ile çok benzer (0.87)"
+   ],
+   "score": 91.9
+  },
+  {
+   "time": "2026-12-04T20:55:59Z",
+   "category": "teknoloji",
+   "title": "İnternet protokol paketi",
+   "pageid": 16939,
+   "stage": "görsel",
+   "reasons": [
+    "lisanslı, erişilebilir görsel bulunamadı",
+    "File:Application Layer.png: çözünürlük düşük (579px)",
+    "Dosya:Application Layer.png: Commons'ta yok (yerel/serbest olmayan olabilir)",
+    "File:TCP-IP OSI comparison table.jpg: çözünürlük düşük (211px)",
+    "File:Osi y tcp-ip.jpg: çözünürlük düşük (359px)"
+   ],
+   "score": null
   }
  ]
 }

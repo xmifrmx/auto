@@ -2591,6 +2591,140 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-teknoloji-628531-7fdc32b6": {
+   "wikipedia": {
+    "title": "NEC",
+    "pageid": 628531,
+    "url": "https://tr.wikipedia.org/wiki/NEC",
+    "lang": "tr",
+    "revid": 38722930,
+    "page_updated": "2026-11-29T05:13:26Z",
+    "accessed": "2026-12-04T20:55:59Z",
+    "created": "2008-08-05T20:39:49Z",
+    "created_by": "Bercaio",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Bilgisayar güvenliği şirketleri",
+     "Cep telefonu üreticileri",
+     "Fukuoka Borsası'ndaki şirketler",
+     "Japon markaları",
+     "Japonya merkezli elektronik şirketleri",
+     "Japonya merkezli konglomeratlar",
+     "Japonya merkezli savunma şirketleri",
+     "Londra Borsası'ndaki eski şirketler",
+     "NASDAQ’da daha önce listelenen şirketler",
+     "NEC",
+     "Osaka Menkul Kıymetler Borsası'ndaki şirketler",
+     "Tokyo Borsası'ndaki şirketler",
+     "Tüketici elektroniği markaları",
+     "Yazıcı şirketleri"
+    ],
+    "reference_count": 71
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Changing the paradigm of defining, detecting, and diagnosing NEC: Perspectives on Bell’s stages and biomarkers for NEC",
+     "venue": "Seminars in Pediatric Surgery",
+     "year": 2017,
+     "url": "https://doi.org/10.1053/j.sempedsurg.2017.11.002",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Understanding the Susceptibility of the Premature Infant to Necrotizing Enterocolitis (NEC)",
+     "venue": "Pediatric Research",
+     "year": 2008,
+     "url": "https://doi.org/10.1203/pdr.0b013e31815ed64c",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "NEC is likely a NETs dependent process and markers of NETosis are predictive of NEC in mice and humans",
+     "venue": "Scientific Reports",
+     "year": 2018,
+     "url": "https://doi.org/10.1038/s41598-018-31087-0",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "From the \"old NEC\" to the \"new NECs\"",
+     "venue": "Journal of pediatric and neonatal individualized medicine",
+     "year": 2014,
+     "url": "https://doi.org/10.7363/030245",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Pathogenesis of NEC: Impact of an altered intestinal microbiome",
+     "venue": "Seminars in Perinatology",
+     "year": 2016,
+     "url": "https://doi.org/10.1053/j.semperi.2016.09.015",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "NEC in Infancy Is NEC for Life",
+     "venue": "Neonatal Network The Journal of Neonatal Nursing",
+     "year": 2022,
+     "url": "https://doi.org/10.1891/11-t-762",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A critical question for NEC researchers: Can we create a consensus definition of NEC that facilitates research progress?",
+     "venue": "Seminars in Perinatology",
+     "year": 2016,
+     "url": "https://doi.org/10.1053/j.semperi.2016.09.013",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The role of intestinal epithelial barrier function in the development of NEC",
+     "venue": "Tissue Barriers",
+     "year": 2015,
+     "url": "https://doi.org/10.1080/21688370.2014.1000707",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Table 6: Subgroup analysis of early-onset NEC and late-onset NEC.",
+     "venue": "PeerJ",
+     "year": null,
+     "url": "https://doi.org/10.7717/peerj.21454/table-6",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "“Nec omnia, nec semper, nec ab omnibus.”",
+     "venue": "Notes and Queries",
+     "year": 1882,
+     "url": "https://doi.org/10.1093/nq/s6-vi.141.208n",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "kuruluş/yapım tarihi",
+     "year": 1899,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:NEC Supertower 2023.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/NEC_Supertower_2023.jpg/1280px-NEC_Supertower_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:NEC_Supertower_2023.jpg",
+    "author": "Akonnchiroll",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

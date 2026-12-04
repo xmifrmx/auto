@@ -408,6 +408,30 @@
    "guid": "wpr-tarihi-yapilar-670917-6663419e",
    "last": "2026-12-04T07:59:19Z",
    "attempts": 0
+  },
+  "213378": {
+   "title": "İnternetin tarihi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-04T20:55:59Z",
+   "category": "teknoloji",
+   "stage": "kalite"
+  },
+  "16939": {
+   "title": "İnternet protokol paketi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-04T20:55:59Z",
+   "category": "teknoloji",
+   "stage": "görsel"
+  },
+  "628531": {
+   "title": "NEC",
+   "status": "published",
+   "category": "teknoloji",
+   "guid": "wpr-teknoloji-628531-7fdc32b6",
+   "last": "2026-12-04T20:55:59Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -660,6 +684,18 @@
      "title": "Zafer Anıtı Hakkında Kapsamlı Bilgi",
      "pageid": 670917,
      "pub": "2026-12-04T07:59:19Z"
+    }
+   ]
+  },
+  "teknoloji": {
+   "count": 1,
+   "last_pub": "2026-12-04T20:55:59Z",
+   "items": [
+    {
+     "guid": "wpr-teknoloji-628531-7fdc32b6",
+     "title": "NEC: Bilinmesi Gerekenler",
+     "pageid": 628531,
+     "pub": "2026-12-04T20:55:59Z"
     }
    ]
   }

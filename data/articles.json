@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3325,7 +3325,7 @@
     "norm_topic": "mimar sinan guzel sanatlar universitesi",
     "norm_title": "mimar sinan guzel sanatlar universitesi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3565,7 +3565,7 @@
     "norm_topic": "suleymaniye camii",
     "norm_title": "suleymaniye camii bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3802,7 +3802,7 @@
     "norm_topic": "ilyada",
     "norm_title": "ilyada hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4042,7 +4042,7 @@
     "norm_topic": "muhendislik etigi",
     "norm_title": "muhendislik etigi bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4282,7 +4282,7 @@
     "norm_topic": "2011 tohoku depremi ve tsunamisi",
     "norm_title": "2011 tohoku depremi ve tsunamisi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4522,7 +4522,7 @@
     "norm_topic": "said nursi",
     "norm_title": "said nursi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4764,7 +4764,7 @@
     "norm_topic": "devlet bahceli",
     "norm_title": "devlet bahceli bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5004,7 +5004,7 @@
     "norm_topic": "zafer aniti",
     "norm_title": "zafer aniti hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T07:59:19Z",
+   "update_checked": "2026-12-04T20:55:59Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5017,6 +5017,246 @@
     "cautious_points": []
    },
    "content_file": "wpr-tarihi-yapilar-670917-6663419e.html"
+  },
+  {
+   "guid": "wpr-teknoloji-628531-7fdc32b6",
+   "category": "teknoloji",
+   "category_label": "Teknoloji",
+   "pageid": 628531,
+   "title": "NEC: Bilinmesi Gerekenler",
+   "summary": "NEC Corporation (日本 電 気 株式会社, Nippon Denki Kabushiki-gaisha), merkezi Minato, Tokyo'da bulunan bir Japon çok uluslu bilgi teknolojisi ve elektronik şirketidir. Şirket, 1983 yılında NEC olarak yeniden markalaşmadan önce Nippon Electric Company, Limited olarak biliniyordu.",
+   "source_title": "NEC",
+   "source_url": "https://tr.wikipedia.org/wiki/NEC",
+   "source_length": 42097,
+   "revid": 38722930,
+   "pub": "2026-12-04T20:55:59Z",
+   "date": "2026-12-04",
+   "seo": {
+    "title": "NEC: Bilinmesi Gerekenler",
+    "seo_title": "NEC: Özet Bilgi",
+    "meta_description": "NEC Corporation (日本 電 気 株式会社, Nippon Denki Kabushiki-gaisha), merkezi Minato, Tokyo'da bulunan bir Japon çok uluslu bilgi teknolojisi ve elektronik",
+    "tagline": "NEC Corporation (日本 電 気 株式会社, Nippon Denki Kabushiki-gaisha), merkezi Minato, Tokyo'da bulunan bir Japon çok uluslu bilgi teknolojisi ve",
+    "focus_keyword": "NEC",
+    "related_keywords": [
+     "Bilgisayar güvenliği şirketleri",
+     "Cep telefonu üreticileri",
+     "Fukuoka Borsası'ndaki şirketler",
+     "Japon markaları",
+     "Japonya merkezli elektronik şirketleri"
+    ],
+    "slug": "nec",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/teknoloji/nec/",
+    "image_alt": "NEC ile ilgili görsel: NEC Super Tower in 2023",
+    "image_title": "NEC görseli",
+    "image_description": "NEC Super Tower in 2023"
+   },
+   "image": {
+    "file_title": "File:NEC Supertower 2023.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/NEC_Supertower_2023.jpg/1280px-NEC_Supertower_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 1800,
+    "mime": "image/jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/NEC_Supertower_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:NEC_Supertower_2023.jpg",
+    "author": "Akonnchiroll",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "attribution_required": true,
+    "description_source": "NEC Super Tower in 2023",
+    "date": "2023-05-16 17:47:02",
+    "url_checked": true
+   },
+   "rights": "“NEC” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 38722930). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "NEC Corporation (日本 電 気 株式会社, Nippon Denki Kabushiki-gaisha), merkezi Minato, Tokyo'da bulunan bir Japon çok uluslu bilgi teknolojisi ve elektronik şirketidir.",
+   "closing": "J / TPS-102 Kendinden tahrikli yere dayalı erken uyarı 3D radarı (JGSDF)",
+   "word_count": 2479,
+   "score": 95.5,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 4.25,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 7.2,
+    "dogal_anlatim": 3.9,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 2.6,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     103229457149277,
+     207098246765735,
+     2555247691295622,
+     1637309980155224,
+     609402579642050,
+     140566250132583,
+     383807143419312,
+     115510856254085,
+     1016518721636433,
+     150267490718865,
+     3807697364811046,
+     1605095103749456,
+     891720445121901,
+     2775625042804,
+     427198003251214,
+     299793901897212,
+     908091966908916,
+     2043316902505617,
+     320891545403406,
+     965677351444616,
+     15869537978483,
+     844537739532177,
+     767484359595917,
+     144293464712921,
+     690917850118479,
+     462020764468837,
+     620228274845224,
+     1234999190740370,
+     263950524337618,
+     418046960948222,
+     39089304039334,
+     752490379256280,
+     1075359277741407,
+     148427500725879,
+     42130811702267,
+     295391180970028,
+     128758080099370,
+     136602344286671,
+     256455604658053,
+     152855736808710,
+     123559143408994,
+     3983571747736073,
+     2072838675819457,
+     698662543962623,
+     223924733279583,
+     534936047016119,
+     2143212735452522,
+     996122924286451,
+     862367475676581,
+     259518386197141,
+     215853377036885,
+     1309237388664589,
+     493153128974606,
+     1261672531350150,
+     1903155419384228,
+     856554980964831,
+     2491857619748909,
+     927078738254475,
+     397364523681559,
+     2242444271314767,
+     59540320006749,
+     96702020801616,
+     316229218039227,
+     238692220244146
+    ],
+    "terms": {
+     "nec": 122,
+     "yilin": 34,
+     "japon": 33,
+     "sirke": 28,
+     "basla": 22,
+     "ureti": 21,
+     "ortak": 21,
+     "telef": 21,
+     "siste": 20,
+     "elect": 19,
+     "kurul": 19,
+     "corpo": 18,
+     "buyuk": 16,
+     "bilgi": 15,
+     "ileti": 15,
+     "ilk": 15,
+     "ayni": 15,
+     "pazar": 14,
+     "giris": 13,
+     "olan": 13,
+     "yil": 13,
+     "abd": 12,
+     "000": 12,
+     "gelis": 12,
+     "nippo": 11,
+     "elekt": 11,
+     "arast": 11,
+     "sagla": 10,
+     "anaht": 10,
+     "cin": 10,
+     "hisse": 10,
+     "hizme": 9,
+     "taraf": 9,
+     "oldu": 9,
+     "kurdu": 9,
+     "etti": 9,
+     "sahip": 9,
+     "radyo": 9,
+     "yayin": 9,
+     "brezi": 9,
+     "yari": 8,
+     "iletk": 8,
+     "arasi": 8,
+     "tesis": 8,
+     "anlas": 8,
+     "tamam": 8,
+     "yeni": 8,
+     "kontr": 8,
+     "genis": 8,
+     "ekipm": 8,
+     "ameri": 8,
+     "fabri": 7,
+     "milyo": 7,
+     "hukum": 7,
+     "otoma": 7,
+     "brasi": 7,
+     "devle": 6,
+     "iwada": 6,
+     "satin": 6,
+     "satis": 6,
+     "weste": 6,
+     "edild": 6,
+     "bakan": 6,
+     "kablo": 6,
+     "nisan": 6,
+     "ilgil": 6,
+     "lenov": 6,
+     "yenid": 5,
+     "seris": 5,
+     "dunya": 5,
+     "sumit": 5,
+     "kulla": 5,
+     "girdi": 5,
+     "yonet": 5,
+     "abone": 5,
+     "yukse": 5,
+     "zaman": 5,
+     "ocak": 5,
+     "1": 5,
+     "uretm": 5
+    },
+    "norm_topic": "nec",
+    "norm_title": "nec bilinmesi gerekenler"
+   },
+   "update_checked": "2026-12-04T20:55:59Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2008-08-05T20:39:49Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-teknoloji-628531-7fdc32b6.html"
   }
  ]
 }
