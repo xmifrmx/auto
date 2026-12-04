@@ -7,3 +7,5 @@ html #top{--hh:64px;--lgh:48px}html{scroll-padding-top:72px}
 @media(min-width:1366px){html #top{--hh:82px;--lgh:64px}html{scroll-padding-top:90px}}
 @media(min-width:1751px){html #top{--hh:92px;--lgh:72px}html{scroll-padding-top:100px}}
 @media(max-height:480px)and (orientation:landscape){html #top{--hh:46px;--lgh:32px}html{scroll-padding-top:54px}}
+html.nt-page #top .page{display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100dvh - var(--hh))}
+html.nt-page #top #main-content{flex:1 0 auto}
