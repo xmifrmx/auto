@@ -392,6 +392,22 @@
    "guid": "wpr-tarih-42747-7225e1d9",
    "last": "2026-12-03T07:36:59Z",
    "attempts": 0
+  },
+  "2026321": {
+   "title": "Sovyet Savaş Anıtı (Treptower Parkı)",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-04T07:59:19Z",
+   "category": "tarihi-yapilar",
+   "stage": "kalite"
+  },
+  "670917": {
+   "title": "Zafer Anıtı (Ankara)",
+   "status": "published",
+   "category": "tarihi-yapilar",
+   "guid": "wpr-tarihi-yapilar-670917-6663419e",
+   "last": "2026-12-04T07:59:19Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -632,6 +648,18 @@
      "title": "Devlet Bahçeli: Bilinmesi Gerekenler",
      "pageid": 42747,
      "pub": "2026-12-03T07:36:59Z"
+    }
+   ]
+  },
+  "tarihi-yapilar": {
+   "count": 1,
+   "last_pub": "2026-12-04T07:59:19Z",
+   "items": [
+    {
+     "guid": "wpr-tarihi-yapilar-670917-6663419e",
+     "title": "Zafer Anıtı Hakkında Kapsamlı Bilgi",
+     "pageid": 670917,
+     "pub": "2026-12-04T07:59:19Z"
     }
    ]
   }

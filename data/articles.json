@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3325,7 +3325,7 @@
     "norm_topic": "mimar sinan guzel sanatlar universitesi",
     "norm_title": "mimar sinan guzel sanatlar universitesi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3565,7 +3565,7 @@
     "norm_topic": "suleymaniye camii",
     "norm_title": "suleymaniye camii bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3802,7 +3802,7 @@
     "norm_topic": "ilyada",
     "norm_title": "ilyada hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4042,7 +4042,7 @@
     "norm_topic": "muhendislik etigi",
     "norm_title": "muhendislik etigi bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4282,7 +4282,7 @@
     "norm_topic": "2011 tohoku depremi ve tsunamisi",
     "norm_title": "2011 tohoku depremi ve tsunamisi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4522,7 +4522,7 @@
     "norm_topic": "said nursi",
     "norm_title": "said nursi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4764,7 +4764,7 @@
     "norm_topic": "devlet bahceli",
     "norm_title": "devlet bahceli bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-03T07:36:59Z",
+   "update_checked": "2026-12-04T07:59:19Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4777,6 +4777,246 @@
     "cautious_points": []
    },
    "content_file": "wpr-tarih-42747-7225e1d9.html"
+  },
+  {
+   "guid": "wpr-tarihi-yapilar-670917-6663419e",
+   "category": "tarihi-yapilar",
+   "category_label": "Tarihi Yapılar",
+   "pageid": 670917,
+   "title": "Zafer Anıtı Hakkında Kapsamlı Bilgi",
+   "summary": "Zafer Anıtı, Ankara'nın Altındağ ilçesindeki Ulus Meydanı'nda bulunan, Anadolu'daki Millî Mücadele'nin hatırasını yaşatmak üzere 1927'de yapılmış anıttır. Yeni Gün gazetesi öncülüğünde 1925 yılında açılan uluslararası yarışma sonucu yaptırılan anıt, Avusturyalı heykeltıraş Heinrich Krippel",
+   "source_title": "Zafer Anıtı (Ankara)",
+   "source_url": "https://tr.wikipedia.org/wiki/Zafer_An%C4%B1t%C4%B1_(Ankara)",
+   "source_length": 33768,
+   "revid": 38479651,
+   "pub": "2026-12-04T07:59:19Z",
+   "date": "2026-12-04",
+   "seo": {
+    "title": "Zafer Anıtı Hakkında Kapsamlı Bilgi",
+    "seo_title": "Zafer Anıtı: Özet Bilgi",
+    "meta_description": "Zafer Anıtı, Ankara'nın Altındağ ilçesindeki Ulus Meydanı'nda bulunan, Anadolu'daki Millî Mücadele'nin hatırasını yaşatmak üzere 1927'de yapılmış anıttır.",
+    "tagline": "Zafer Anıtı, Ankara'nın Altındağ ilçesindeki Ulus Meydanı'nda bulunan, Anadolu'daki Millî Mücadele'nin hatırasını yaşatmak üzere 1927'de",
+    "focus_keyword": "Zafer Anıtı",
+    "related_keywords": [
+     "1927 heykelleri",
+     "Ankara'daki anıtlar",
+     "Ankara'nın askerî tarihi",
+     "Atatürk anıtları",
+     "Hacı Bayram, Altındağ"
+    ],
+    "slug": "zafer-aniti",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/tarihi-yapilar/zafer-aniti/",
+    "image_alt": "Zafer Anıtı ile ilgili görsel: Zafer Anıtı (Ankara)",
+    "image_title": "Zafer Anıtı görseli",
+    "image_description": "Zafer Anıtı (Ankara)"
+   },
+   "image": {
+    "file_title": "File:Zafer Anıtı (Ankara).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Zafer_An%C4%B1t%C4%B1_%28Ankara%29.jpg/1280px-Zafer_An%C4%B1t%C4%B1_%28Ankara%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 800,
+    "mime": "image/jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Zafer_An%C4%B1t%C4%B1_%28Ankara%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Zafer_An%C4%B1t%C4%B1_(Ankara).jpg",
+    "author": "Omer Unlu",
+    "credit": "https://www.flickr.com/photos/55293400@N07/51745927081/",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "attribution_required": true,
+    "description_source": "Zafer Anıtı (Ankara)",
+    "date": "2021-12-08 13:34:26",
+    "url_checked": true
+   },
+   "rights": "“Zafer Anıtı (Ankara)” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 38479651). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "Zafer Anıtı, Ankara'nın Altındağ ilçesindeki Ulus Meydanı'nda bulunan, Anadolu'daki Millî Mücadele'nin hatırasını yaşatmak üzere 1927'de yapılmış anıttır.",
+   "closing": "1966 tarihli Meydan Köpeği ise Zafer Anıtı'nın kayda alındığı ilk yerli Türk filmi olma özelliği taşır. 1969 yılında yayımlanan Aşk Mabudesi ise anıtın dekor ve arka plan olarak kullanıldığı ikinci Yeşilçam filmidir.",
+   "word_count": 1740,
+   "score": 100.0,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 5.0,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 8.0,
+    "dogal_anlatim": 6.0,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 4.0,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     526842674170879,
+     660053422699062,
+     791730942591010,
+     165492268846992,
+     3111368705595648,
+     392594755613975,
+     1673873420514845,
+     1203294210467105,
+     3344433119366211,
+     1991245422253565,
+     429120377754832,
+     1516164162171481,
+     405053993241967,
+     382727204250517,
+     1430382625342821,
+     353985905625245,
+     60420933919296,
+     4808434831901400,
+     8894826154929890,
+     1046229376960702,
+     3310496565042467,
+     3118591721910240,
+     1027472357726641,
+     4071552274178172,
+     366158753885739,
+     882195956036190,
+     1719407839934786,
+     2981451076134057,
+     526689274986389,
+     254377389654011,
+     670174325776161,
+     176042447527729,
+     380937418016290,
+     4683784922700670,
+     1195294164253619,
+     578874685424500,
+     691502363520769,
+     584597979954649,
+     2560145732286400,
+     394768653701903,
+     264841237911088,
+     1710801339057631,
+     3474633811298232,
+     859094557543773,
+     2810667463132712,
+     664264726781878,
+     1270352884329456,
+     998158308380836,
+     116936346689416,
+     60557295446347,
+     3329559324450134,
+     2378135691200964,
+     295980669535257,
+     3127388442834902,
+     2215364055128780,
+     2804962483554712,
+     1173505036351146,
+     194004971354001,
+     483254143980560,
+     1317592661924356,
+     1730184505253013,
+     169416021596851,
+     1027132798792470,
+     2145711530095118
+    ],
+    "terms": {
+     "aniti": 35,
+     "zafer": 22,
+     "heyke": 22,
+     "turk": 20,
+     "atatu": 19,
+     "olan": 16,
+     "yapil": 15,
+     "tarih": 15,
+     "kadin": 13,
+     "savas": 13,
+     "meyda": 12,
+     "bulun": 12,
+     "yer": 11,
+     "ankar": 10,
+     "uzeri": 10,
+     "edilm": 10,
+     "donem": 10,
+     "mucad": 9,
+     "anit": 9,
+     "kaide": 9,
+     "ilk": 9,
+     "asker": 8,
+     "cumhu": 8,
+     "turki": 8,
+     "kemal": 7,
+     "edile": 7,
+     "kulla": 7,
+     "sivil": 7,
+     "figur": 7,
+     "konum": 7,
+     "yuzun": 7,
+     "milli": 6,
+     "gazet": 6,
+     "musta": 6,
+     "kurtu": 6,
+     "anlat": 6,
+     "gun": 5,
+     "yilin": 5,
+     "tasvi": 5,
+     "merme": 5,
+     "biri": 5,
+     "kazan": 5,
+     "bey": 5,
+     "basla": 5,
+     "konus": 5,
+     "ifade": 5,
+     "merke": 5,
+     "isiml": 5,
+     "toren": 5,
+     "mille": 5,
+     "etraf": 5,
+     "alir": 5,
+     "cephe": 5,
+     "altin": 4,
+     "ulus": 4,
+     "anado": 4,
+     "1927": 4,
+     "yeni": 4,
+     "yaris": 4,
+     "sakar": 4,
+     "yerle": 4,
+     "iki": 4,
+     "betim": 4,
+     "rolye": 4,
+     "olusu": 4,
+     "cevre": 4,
+     "simge": 4,
+     "ruhun": 4,
+     "aktar": 4,
+     "halki": 4,
+     "soz": 4,
+     "adina": 4,
+     "duzen": 4,
+     "ozell": 4,
+     "yani": 4,
+     "sira": 4,
+     "gelen": 4,
+     "buyuk": 4,
+     "oneml": 4,
+     "resmi": 4
+    },
+    "norm_topic": "zafer aniti",
+    "norm_title": "zafer aniti hakkinda kapsamli bilgi"
+   },
+   "update_checked": "2026-12-04T07:59:19Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2008-09-30T12:54:43Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-tarihi-yapilar-670917-6663419e.html"
   }
  ]
 }

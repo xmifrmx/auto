@@ -2461,6 +2461,136 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-tarihi-yapilar-670917-6663419e": {
+   "wikipedia": {
+    "title": "Zafer Anıtı (Ankara)",
+    "pageid": 670917,
+    "url": "https://tr.wikipedia.org/wiki/Zafer_An%C4%B1t%C4%B1_(Ankara)",
+    "lang": "tr",
+    "revid": 38479651,
+    "page_updated": "2026-11-05T16:52:23Z",
+    "accessed": "2026-12-04T07:59:19Z",
+    "created": "2008-09-30T12:54:43Z",
+    "created_by": "Nosferatü",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "1927 heykelleri",
+     "Ankara'daki anıtlar",
+     "Ankara'nın askerî tarihi",
+     "Atatürk anıtları",
+     "Hacı Bayram, Altındağ",
+     "Heinrich Krippel heykelleri",
+     "Türk Kurtuluş Savaşı anıtları",
+     "Türk lirası üstünde görünen yapılar",
+     "Türkiye'deki atlı heykeller",
+     "Türkiye'deki bronz heykeller"
+    ],
+    "reference_count": 66
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Victory Monument in Riga, Latvia",
+     "venue": "Research Explorer (The University of Manchester)",
+     "year": 2025,
+     "url": "https://research.manchester.ac.uk/en/publications/c23f6a24-e972-48e9-b41f-43dfd60de126",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Moving Images: Fifth-Century Victory Monuments and the Athlete's Allure",
+     "venue": "Classical Antiquity",
+     "year": 1998,
+     "url": "https://doi.org/10.2307/25011076",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "From Victory to Democracy: The “Democracy” in Thailand’s Victory Monument",
+     "venue": "Manusya Journal of Humanities",
+     "year": 2024,
+     "url": "https://doi.org/10.1163/26659077-20242710",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Victory Monument of Timoleon at Corinth",
+     "venue": "Hesperia The Journal of the American School of Classical Studies at Athens",
+     "year": 1952,
+     "url": "https://doi.org/10.2307/146935",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Religion. Dedications: victory monuments.",
+     "venue": "",
+     "year": 2016,
+     "url": "https://doi.org/10.1163/1874-6772_seg_a61_1657",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Great Victory Monument of Attalus I",
+     "venue": "American Journal of Archaeology",
+     "year": 1937,
+     "url": "https://doi.org/10.2307/498215",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A Fragment of a Prehistoric Egyptian Victory Monument",
+     "venue": "The Metropolitan Museum of Art Bulletin",
+     "year": 1939,
+     "url": "https://doi.org/10.2307/3256081",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Magnificentia publica: The victory monuments of the Roman generals in the era of the Punic Wars",
+     "venue": "",
+     "year": 1987,
+     "url": "https://ci.nii.ac.jp/ncid/BA44783587",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Ankara Zafer Anıtı - Victory Monument in Ankara",
+     "venue": "",
+     "year": 1990,
+     "url": "https://archives.saltresearch.org/handle/123456789/8461",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Athens. Victory monument of Menodoros, ca. 150 B.C.",
+     "venue": "Supplementum Epigraphicum Graecum",
+     "year": null,
+     "url": "https://doi.org/10.1163/1874-6772_seg_a27_22",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "kuruluş/yapım tarihi",
+     "year": 1927,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Zafer Anıtı (Ankara).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Zafer_An%C4%B1t%C4%B1_%28Ankara%29.jpg/1280px-Zafer_An%C4%B1t%C4%B1_%28Ankara%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Zafer_An%C4%B1t%C4%B1_(Ankara).jpg",
+    "author": "Omer Unlu",
+    "credit": "https://www.flickr.com/photos/55293400@N07/51745927081/",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
