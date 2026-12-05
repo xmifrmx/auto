@@ -432,6 +432,22 @@
    "guid": "wpr-teknoloji-628531-7fdc32b6",
    "last": "2026-12-04T20:55:59Z",
    "attempts": 0
+  },
+  "735": {
+   "title": "Astronomi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-05T07:56:13Z",
+   "category": "uzay-astronomi",
+   "stage": "kalite"
+  },
+  "24852": {
+   "title": "Büyük Patlama",
+   "status": "published",
+   "category": "uzay-astronomi",
+   "guid": "wpr-uzay-astronomi-24852-6aa4b59e",
+   "last": "2026-12-05T07:56:13Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -696,6 +712,18 @@
      "title": "NEC: Bilinmesi Gerekenler",
      "pageid": 628531,
      "pub": "2026-12-04T20:55:59Z"
+    }
+   ]
+  },
+  "uzay-astronomi": {
+   "count": 1,
+   "last_pub": "2026-12-05T07:56:13Z",
+   "items": [
+    {
+     "guid": "wpr-uzay-astronomi-24852-6aa4b59e",
+     "title": "Büyük Patlama: Ansiklopedik Bilgi ve Ayrıntılar",
+     "pageid": 24852,
+     "pub": "2026-12-05T07:56:13Z"
     }
    ]
   }

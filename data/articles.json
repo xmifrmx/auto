@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3325,7 +3325,7 @@
     "norm_topic": "mimar sinan guzel sanatlar universitesi",
     "norm_title": "mimar sinan guzel sanatlar universitesi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3565,7 +3565,7 @@
     "norm_topic": "suleymaniye camii",
     "norm_title": "suleymaniye camii bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3802,7 +3802,7 @@
     "norm_topic": "ilyada",
     "norm_title": "ilyada hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4042,7 +4042,7 @@
     "norm_topic": "muhendislik etigi",
     "norm_title": "muhendislik etigi bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4282,7 +4282,7 @@
     "norm_topic": "2011 tohoku depremi ve tsunamisi",
     "norm_title": "2011 tohoku depremi ve tsunamisi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4522,7 +4522,7 @@
     "norm_topic": "said nursi",
     "norm_title": "said nursi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4764,7 +4764,7 @@
     "norm_topic": "devlet bahceli",
     "norm_title": "devlet bahceli bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5004,7 +5004,7 @@
     "norm_topic": "zafer aniti",
     "norm_title": "zafer aniti hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5244,7 +5244,7 @@
     "norm_topic": "nec",
     "norm_title": "nec bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-04T20:55:59Z",
+   "update_checked": "2026-12-05T07:56:13Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5257,6 +5257,245 @@
     "cautious_points": []
    },
    "content_file": "wpr-teknoloji-628531-7fdc32b6.html"
+  },
+  {
+   "guid": "wpr-uzay-astronomi-24852-6aa4b59e",
+   "category": "uzay-astronomi",
+   "category_label": "Uzay ve Astronomi",
+   "pageid": 24852,
+   "title": "Büyük Patlama: Ansiklopedik Bilgi ve Ayrıntılar",
+   "summary": "Büyük Patlama (İngilizce: Big Bang), evrenin en eski 13,8 milyar yıl önce tekillik noktası denilen bir noktadan itibaren genişlediğini varsayan evrenin evrimi kuramı ve geniş şekilde kabul gören kozmolojik modeldir.",
+   "source_title": "Büyük Patlama",
+   "source_url": "https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Patlama",
+   "source_length": 111839,
+   "revid": 37883619,
+   "pub": "2026-12-05T07:56:13Z",
+   "date": "2026-12-05",
+   "seo": {
+    "title": "Büyük Patlama: Ansiklopedik Bilgi ve Ayrıntılar",
+    "seo_title": "Büyük Patlama: Özet Bilgi",
+    "meta_description": "Büyük Patlama (İngilizce: Big Bang), evrenin en eski 13,8 milyar yıl önce tekillik noktası denilen bir noktadan itibaren genişlediğini varsayan evrenin",
+    "tagline": "Büyük Patlama (İngilizce: Big Bang), evrenin en eski 13,8 milyar yıl önce tekillik noktası denilen bir noktadan itibaren genişlediğini",
+    "focus_keyword": "Büyük Patlama",
+    "related_keywords": [
+     "Astronomi olayları",
+     "Başlangıçlar",
+     "Fiziksel kozmoloji",
+     "Kökenler"
+    ],
+    "slug": "buyuk-patlama",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/uzay-astronomi/buyuk-patlama/",
+    "image_alt": "Büyük Patlama ile ilgili görsel: Unibertsoaren eboluzioaren irudikapena: Big Banga eta ondorengo hedapena.",
+    "image_title": "Büyük Patlama görseli",
+    "image_description": "Unibertsoaren eboluzioaren irudikapena: Big Banga eta ondorengo hedapena. Eboluzioa irudikatzeko, bi dimentsio espazial (irudiaren sekzioa) eta denbora-dimentsio bat erabili dira"
+   },
+   "image": {
+    "file_title": "File:Big Bang - Euskarazko eskema.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Big_Bang_-_Euskarazko_eskema.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "width": 1200,
+    "height": 750,
+    "mime": "image/jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Big_Bang_-_Euskarazko_eskema.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Big_Bang_-_Euskarazko_eskema.jpg",
+    "author": "Mikel Susperregi",
+    "credit": "http://zthiztegiberria.elhuyar.org/artikuluak/Fitxategi:Big_Banga_1.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false,
+    "description_source": "Unibertsoaren eboluzioaren irudikapena: Big Banga eta ondorengo hedapena. Eboluzioa irudikatzeko, bi dimentsio espazial (irudiaren sekzioa) eta denbora-dimentsio bat erabili dira",
+    "date": "2013-01-21",
+    "url_checked": true
+   },
+   "rights": "“Büyük Patlama” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 37883619). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "Büyük Patlama (İngilizce: Big Bang), evrenin en eski 13,8 milyar yıl önce tekillik noktası denilen bir noktadan itibaren genişlediğini varsayan evrenin evrimi kuramı ve geniş şekilde kabul gören kozmolojik modeldir.",
+   "closing": "Sonuç olarak 380.000 yıl süresi 300.000 yılın yerini almış değildir, WMAP uydusunun evrenin daha net bir haritasını çıkarmak adına gözlemlediği zamandaki durumunu yansıtır.",
+   "word_count": 2533,
+   "score": 98.0,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 3.53,
+    "isim_dogrulugu": 5.0,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 7.2,
+    "dogal_anlatim": 3.9,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 4.0,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     553969676737380,
+     827246622104474,
+     1049041761085857,
+     794482607948600,
+     920599074249502,
+     1592478346521403,
+     99377788380291,
+     1627732136508606,
+     2609885145008401,
+     1132435921991242,
+     2726297691828669,
+     1024652197696446,
+     614348355120309,
+     184641491270460,
+     23468679823125,
+     463183155998960,
+     179164758238489,
+     281662452921514,
+     1576906241689660,
+     336355531795633,
+     134179598578924,
+     507163397135742,
+     903019906832646,
+     578516111488639,
+     1336187481619137,
+     181929522619587,
+     42689713135854,
+     1680371945197295,
+     81735896379385,
+     637431701003439,
+     1688922185312375,
+     338925962484332,
+     686401963658323,
+     1167465952974329,
+     346947359337441,
+     463826343087040,
+     512836979934725,
+     95980380934917,
+     1568717878898190,
+     216022835153917,
+     155768885431973,
+     314246974459330,
+     3447394716903030,
+     1462563721573993,
+     41941197951832,
+     24693063774592,
+     210309647431957,
+     1060116254392987,
+     285448239461235,
+     689501522795133,
+     961856038293408,
+     1155484743419429,
+     543969289342957,
+     1182536796159745,
+     965704987471732,
+     279575520465950,
+     703967509601472,
+     713956827444120,
+     490921950109368,
+     2880784999024007,
+     2235701574083857,
+     335975372449372,
+     62148052070071,
+     2437911865109293
+    ],
+    "terms": {
+     "evren": 65,
+     "isima": 34,
+     "galak": 31,
+     "ilk": 29,
+     "big": 27,
+     "bang": 27,
+     "gozle": 25,
+     "model": 20,
+     "oldug": 20,
+     "zaman": 19,
+     "genis": 18,
+     "donem": 17,
+     "yogun": 15,
+     "yildi": 15,
+     "arka": 15,
+     "yil": 14,
+     "kozmo": 14,
+     "gore": 14,
+     "kozmi": 14,
+     "ortay": 13,
+     "teori": 13,
+     "basla": 13,
+     "plan": 13,
+     "kabul": 12,
+     "arasi": 12,
+     "sicak": 12,
+     "genel": 12,
+     "helyu": 12,
+     "buyuk": 11,
+     "gerek": 11,
+     "sonuc": 11,
+     "cisim": 11,
+     "gecmi": 10,
+     "belir": 10,
+     "yani": 10,
+     "einst": 10,
+     "000": 10,
+     "gunum": 9,
+     "gorel": 9,
+     "enerj": 9,
+     "eleme": 9,
+     "sonra": 9,
+     "halin": 9,
+     "milya": 8,
+     "taraf": 8,
+     "durum": 8,
+     "uzak": 8,
+     "isigi": 8,
+     "kesfi": 8,
+     "bulun": 8,
+     "acikl": 8,
+     "iki": 8,
+     "itiba": 7,
+     "kanit": 7,
+     "hipot": 7,
+     "nukle": 7,
+     "hubbl": 7,
+     "gorun": 7,
+     "olduk": 7,
+     "uzakl": 7,
+     "derec": 7,
+     "dogru": 7,
+     "degil": 7,
+     "orani": 7,
+     "hesap": 7,
+     "ayni": 7,
+     "sagla": 7,
+     "gerce": 7,
+     "olan": 7,
+     "farkl": 7,
+     "salin": 7,
+     "olmas": 7,
+     "atoml": 7,
+     "mevcu": 7,
+     "elekt": 7,
+     "nokta": 6,
+     "denil": 6,
+     "varsa": 6,
+     "georg": 6,
+     "atom": 6
+    },
+    "norm_topic": "buyuk patlama",
+    "norm_title": "buyuk patlama ansiklopedik bilgi ve ayrintilar"
+   },
+   "update_checked": "2026-12-05T07:56:13Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2005-11-05T11:09:22Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-uzay-astronomi-24852-6aa4b59e.html"
   }
  ]
 }

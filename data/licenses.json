@@ -2725,6 +2725,131 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-uzay-astronomi-24852-6aa4b59e": {
+   "wikipedia": {
+    "title": "Büyük Patlama",
+    "pageid": 24852,
+    "url": "https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Patlama",
+    "lang": "tr",
+    "revid": 37883619,
+    "page_updated": "2026-09-05T06:53:24Z",
+    "accessed": "2026-12-05T07:56:13Z",
+    "created": "2005-11-05T11:09:22Z",
+    "created_by": "Eşref",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Astronomi olayları",
+     "Başlangıçlar",
+     "Büyük Patlama",
+     "Fiziksel kozmoloji",
+     "Kökenler"
+    ],
+    "reference_count": 251
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "From big crunch to big bang",
+     "venue": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+     "year": 2002,
+     "url": "https://doi.org/10.1103/physrevd.65.086007",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Quantum Nature of the Big Bang",
+     "venue": "Physical Review Letters",
+     "year": 2006,
+     "url": "https://doi.org/10.1103/physrevlett.96.141301",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Pre-big-bang in string cosmology",
+     "venue": "Astroparticle Physics",
+     "year": 1993,
+     "url": "https://doi.org/10.1016/0927-6505(93)90017-8",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The big bang",
+     "venue": "W.H. Freeman eBooks",
+     "year": 1989,
+     "url": "https://ci.nii.ac.jp/ncid/BA04474576",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Big-Bang Nucleosynthesis Revisited",
+     "venue": "The Astrophysical Journal",
+     "year": 1973,
+     "url": "https://doi.org/10.1086/151873",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Was the big bang a whimper?",
+     "venue": "Communications in Mathematical Physics",
+     "year": 1974,
+     "url": "https://doi.org/10.1007/bf01651508",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Big-bang nucleosynthesis and gravitinos",
+     "venue": "Physical review. D. Particles, fields, gravitation, and cosmology/Physical review. D. Particles and fields",
+     "year": 2008,
+     "url": "https://doi.org/10.1103/physrevd.78.065011",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Nuclear Receptors, RXR, and the Big Bang",
+     "venue": "Cell",
+     "year": 2014,
+     "url": "https://doi.org/10.1016/j.cell.2014.03.012",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Büyük Patlama Nedir? Büyük Patlama Teorisi Hakkında Bilmeniz Gereken Her Şey!",
+     "venue": "",
+     "year": 2019,
+     "url": "https://doi.org/10.47023/ea.bilim.7758",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Büyük Patlama Kozmolojisi Üzerine Müslüman Bakış Açıları",
+     "venue": "KELAM ARAŞTIRMALARI DERGİSİ",
+     "year": 2013,
+     "url": "https://dergipark.org.tr/tr/pub/kader/issue/19180/203872",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [
+    {
+     "property": "keşif tarihi",
+     "year": 1931,
+     "in_wikipedia_text": true
+    }
+   ],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Big Bang - Euskarazko eskema.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Big_Bang_-_Euskarazko_eskema.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Big_Bang_-_Euskarazko_eskema.jpg",
+    "author": "Mikel Susperregi",
+    "credit": "http://zthiztegiberria.elhuyar.org/artikuluak/Fitxategi:Big_Banga_1.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }
