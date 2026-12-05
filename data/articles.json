@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3325,7 +3325,7 @@
     "norm_topic": "mimar sinan guzel sanatlar universitesi",
     "norm_title": "mimar sinan guzel sanatlar universitesi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3565,7 +3565,7 @@
     "norm_topic": "suleymaniye camii",
     "norm_title": "suleymaniye camii bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3802,7 +3802,7 @@
     "norm_topic": "ilyada",
     "norm_title": "ilyada hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4042,7 +4042,7 @@
     "norm_topic": "muhendislik etigi",
     "norm_title": "muhendislik etigi bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4282,7 +4282,7 @@
     "norm_topic": "2011 tohoku depremi ve tsunamisi",
     "norm_title": "2011 tohoku depremi ve tsunamisi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4522,7 +4522,7 @@
     "norm_topic": "said nursi",
     "norm_title": "said nursi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4764,7 +4764,7 @@
     "norm_topic": "devlet bahceli",
     "norm_title": "devlet bahceli bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5004,7 +5004,7 @@
     "norm_topic": "zafer aniti",
     "norm_title": "zafer aniti hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5244,7 +5244,7 @@
     "norm_topic": "nec",
     "norm_title": "nec bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5483,7 +5483,7 @@
     "norm_topic": "buyuk patlama",
     "norm_title": "buyuk patlama ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-05T07:56:13Z",
+   "update_checked": "2026-12-05T20:36:23Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5496,6 +5496,244 @@
     "cautious_points": []
    },
    "content_file": "wpr-uzay-astronomi-24852-6aa4b59e.html"
+  },
+  {
+   "guid": "wpr-antik-uygarliklar-396287-65871415",
+   "category": "antik-uygarliklar",
+   "category_label": "Antik Uygarlıklar",
+   "pageid": 396287,
+   "title": "Anadolu tarihi: Bilinmesi Gerekenler",
+   "summary": "Anadolu tarihi, Batı Asya yarımadası Anadolu etrafında yerleşen birçok milleti, devleti ve uygarlığı kapsamaktadır. Ayrıca Latince adıdır.",
+   "source_title": "Anadolu tarihi",
+   "source_url": "https://tr.wikipedia.org/wiki/Anadolu_tarihi",
+   "source_length": 41372,
+   "revid": 38564534,
+   "pub": "2026-12-05T20:36:23Z",
+   "date": "2026-12-05",
+   "seo": {
+    "title": "Anadolu tarihi: Bilinmesi Gerekenler",
+    "seo_title": "Anadolu tarihi: Özet Bilgi",
+    "meta_description": "Anadolu tarihi, Batı Asya yarımadası Anadolu etrafında yerleşen birçok milleti, devleti ve uygarlığı kapsamaktadır.",
+    "tagline": "Anadolu tarihi, Batı Asya yarımadası Anadolu etrafında yerleşen birçok milleti, devleti ve uygarlığı kapsamaktadır.",
+    "focus_keyword": "Anadolu tarihi",
+    "related_keywords": [
+     "Anadolu uygarlıkları",
+     "Türk tarihi",
+     "Türk uygarlığı"
+    ],
+    "slug": "anadolu-tarihi",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/antik-uygarliklar/anadolu-tarihi/",
+    "image_alt": "Anadolu tarihi ile ilgili görsel: göbekli tepe ş.urfa",
+    "image_title": "Anadolu tarihi görseli",
+    "image_description": "göbekli tepe ş.urfa"
+   },
+   "image": {
+    "file_title": "File:Göbekli tepe.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/G%C3%B6bekli_tepe.JPG/1280px-G%C3%B6bekli_tepe.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 900,
+    "mime": "image/jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/G%C3%B6bekli_tepe.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_tepe.JPG",
+    "author": "Benefits",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true,
+    "description_source": "göbekli tepe ş.urfa",
+    "date": "2012-03-09",
+    "url_checked": true
+   },
+   "rights": "“Anadolu tarihi” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 38564534). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "Anadolu tarihi, Batı Asya yarımadası Anadolu etrafında yerleşen birçok milleti, devleti ve uygarlığı kapsamaktadır.",
+   "closing": "Gelinen son noktada Büyük İskender'in imparatorluğu, bilinen dünyanın çok büyük bir bölümünü elinde bulunduruyordu.",
+   "word_count": 1551,
+   "score": 98.8,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 5.0,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 7.2,
+    "dogal_anlatim": 6.0,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 4.0,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     1359611073373748,
+     1027910365362098,
+     655504111600629,
+     2543379748691777,
+     296566646027261,
+     2576442785989086,
+     4159452984365021,
+     415951040984797,
+     92075141678360,
+     902746982497022,
+     45383665018474,
+     2048939356400939,
+     106204431560895,
+     806651908095900,
+     2264676567883156,
+     52275406277911,
+     168915925401460,
+     1661083320915781,
+     1449616193961406,
+     5210910698980529,
+     1209174373647233,
+     7310130789119198,
+     1080577066523717,
+     2805172806707242,
+     3195510532115489,
+     469321970560950,
+     4646490613965671,
+     999045915508093,
+     447979967059863,
+     1675036601329499,
+     1614103528324014,
+     95429871220807,
+     2442746999606210,
+     103844214769758,
+     2963877285807382,
+     388994357615616,
+     215899038522417,
+     2698066749720792,
+     3864479212961034,
+     1281812732569643,
+     692434258164875,
+     1855517826695974,
+     643441962162676,
+     1915477730824031,
+     225386041026270,
+     221996378482058,
+     1298464074634252,
+     180460119146386,
+     424778693394542,
+     2000159630324934,
+     555993759523292,
+     44909004840960,
+     612192257567982,
+     105264421752786,
+     6111220986513140,
+     3171394039904174,
+     130909101991661,
+     51606648687676,
+     594953789862211,
+     2668037026100661,
+     2114210111711325,
+     303794746815687,
+     177744785946047,
+     1129656497034576
+    ],
+    "terms": {
+     "anado": 25,
+     "lidya": 18,
+     "bolge": 13,
+     "buyuk": 12,
+     "impar": 12,
+     "hitit": 11,
+     "kulla": 11,
+     "olan": 11,
+     "tarih": 10,
+     "uygar": 10,
+     "persl": 9,
+     "isken": 9,
+     "altin": 9,
+     "ilk": 8,
+     "gobek": 8,
+     "pers": 8,
+     "krall": 8,
+     "isyan": 8,
+     "taraf": 8,
+     "son": 7,
+     "yerle": 6,
+     "karsi": 6,
+     "frigy": 6,
+     "donem": 6,
+     "krali": 6,
+     "dariu": 6,
+     "ele": 6,
+     "gecir": 6,
+     "baske": 6,
+     "arkeo": 5,
+     "yakin": 5,
+     "oldug": 5,
+     "eski": 5,
+     "ticar": 5,
+     "onlar": 5,
+     "anlas": 5,
+     "tunc": 5,
+     "oldu": 5,
+     "gumus": 5,
+     "etti": 5,
+     "bati": 4,
+     "bulun": 4,
+     "iyony": 4,
+     "cikti": 4,
+     "sehir": 4,
+     "maked": 4,
+     "ahame": 4,
+     "iii": 4,
+     "basar": 4,
+     "diger": 4,
+     "yonet": 4,
+     "sagla": 4,
+     "insan": 4,
+     "ureti": 4,
+     "onces": 4,
+     "merke": 4,
+     "kult": 4,
+     "yapil": 4,
+     "ortay": 4,
+     "yapti": 4,
+     "yuzyi": 4,
+     "midas": 4,
+     "paray": 4,
+     "savas": 4,
+     "yardi": 4,
+     "yenil": 4,
+     "donan": 4,
+     "asya": 3,
+     "birco": 3,
+     "devle": 3,
+     "turki": 3,
+     "sinir": 3,
+     "kuzey": 3,
+     "guney": 3,
+     "olust": 3,
+     "orta": 3,
+     "zaman": 3,
+     "sanli": 3,
+     "oneml": 3,
+     "koken": 3
+    },
+    "norm_topic": "anadolu tarihi",
+    "norm_title": "anadolu tarihi bilinmesi gerekenler"
+   },
+   "update_checked": "2026-12-05T20:36:23Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2007-09-07T12:14:35Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-antik-uygarliklar-396287-65871415.html"
   }
  ]
 }

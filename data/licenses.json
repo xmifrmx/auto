@@ -2850,6 +2850,115 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-antik-uygarliklar-396287-65871415": {
+   "wikipedia": {
+    "title": "Anadolu tarihi",
+    "pageid": 396287,
+    "url": "https://tr.wikipedia.org/wiki/Anadolu_tarihi",
+    "lang": "tr",
+    "revid": 38564534,
+    "page_updated": "2026-11-11T16:21:50Z",
+    "accessed": "2026-12-05T20:36:23Z",
+    "created": "2007-09-07T12:14:35Z",
+    "created_by": "Hasanbay",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Anadolu uygarlıkları",
+     "Türk tarihi",
+     "Türk uygarlığı"
+    ],
+    "reference_count": 24
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Grapevine throughout the History of Anatolia",
+     "venue": "International Journal of Botany",
+     "year": 2010,
+     "url": "https://doi.org/10.3923/ijb.2010.465.472",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Ancient Turkey: A Traveller's History of Anatolia",
+     "venue": "The Classical World",
+     "year": 1991,
+     "url": "https://doi.org/10.2307/4350817",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Genetic history of Anatolia during Holocene",
+     "venue": "Middle East Technical University - AVESIS",
+     "year": 2022,
+     "url": "https://avesis.metu.edu.tr/advisingTheses/details/4d692b83-768d-491a-b8e1-4189a098e021/oai",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Tectonic History of Anatolia from Adjoint Tomography",
+     "venue": "EGUGA",
+     "year": 2012,
+     "url": "http://meetingorganizer.copernicus.org/EGU2012/EGU2012-5650.pdf",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A History of Anatolia College: 1933–1950 (review)",
+     "venue": "Journal of modern Greek studies",
+     "year": 2008,
+     "url": "https://doi.org/10.1353/mgs.0.0012",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "A study on the political history of Anatolia (XI and XII. centuries)",
+     "venue": "DSpace - FIRAT (Fırat University)",
+     "year": 2024,
+     "url": "https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=KMB79M3N7zK1UR2WYeRgQlslqoJcKhcXVBvMqmPbLT0E4I8IEuFkLROGCgHORny1",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Ancient Turkey: A Traveller's History of Anatolia. Seton Lloyd.",
+     "venue": "The Biblical Archaeologist",
+     "year": 1992,
+     "url": "https://doi.org/10.2307/3210298",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Hittite Anatolia: A Political History",
+     "venue": "Oxford Handbooks Online",
+     "year": 2012,
+     "url": "https://doi.org/10.1093/oxfordhb/9780195376142.013.0026",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "The ‘Island Anatolia,’ a Maritime History Approach",
+     "venue": "Aquatic Worlds of Anatolia",
+     "year": 2025,
+     "url": "https://doi.org/10.65047/awoa.04",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Göbekli tepe.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/G%C3%B6bekli_tepe.JPG/1280px-G%C3%B6bekli_tepe.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_tepe.JPG",
+    "author": "Benefits",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

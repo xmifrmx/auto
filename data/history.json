@@ -11,9 +11,9 @@
   },
   "48627": {
    "title": "Maya uygarlığı",
-   "attempts": 1,
+   "attempts": 2,
    "status": "failed",
-   "last": "2026-11-27T07:54:41Z",
+   "last": "2026-12-05T20:36:23Z",
    "category": "antik-uygarliklar",
    "stage": "kalite"
   },
@@ -448,18 +448,48 @@
    "guid": "wpr-uzay-astronomi-24852-6aa4b59e",
    "last": "2026-12-05T07:56:13Z",
    "attempts": 0
+  },
+  "90820": {
+   "title": "Miken uygarlığı",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-05T20:36:23Z",
+   "category": "antik-uygarliklar",
+   "stage": "kalite"
+  },
+  "25530": {
+   "title": "Uygarlık",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-05T20:36:23Z",
+   "category": "antik-uygarliklar",
+   "stage": "kalite"
+  },
+  "396287": {
+   "title": "Anadolu tarihi",
+   "status": "published",
+   "category": "antik-uygarliklar",
+   "guid": "wpr-antik-uygarliklar-396287-65871415",
+   "last": "2026-12-05T20:36:23Z",
+   "attempts": 0
   }
  },
  "categories": {
   "antik-uygarliklar": {
-   "count": 1,
-   "last_pub": "2026-11-27T07:54:41Z",
+   "count": 2,
+   "last_pub": "2026-12-05T20:36:23Z",
    "items": [
     {
      "guid": "wpr-antik-uygarliklar-3478661-11f673bd",
      "title": "Uruk dönemi Hakkında Kapsamlı Bilgi",
      "pageid": 3478661,
      "pub": "2026-11-27T07:54:41Z"
+    },
+    {
+     "guid": "wpr-antik-uygarliklar-396287-65871415",
+     "title": "Anadolu tarihi: Bilinmesi Gerekenler",
+     "pageid": 396287,
+     "pub": "2026-12-05T20:36:23Z"
     }
    ]
   },
