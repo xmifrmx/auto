@@ -2959,6 +2959,126 @@
     "attribution_required": true
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-arkeoloji-38461-fee0d845": {
+   "wikipedia": {
+    "title": "İnsanın evrimi",
+    "pageid": 38461,
+    "url": "https://tr.wikipedia.org/wiki/%C4%B0nsan%C4%B1n_evrimi",
+    "lang": "tr",
+    "revid": 38504922,
+    "page_updated": "2026-11-07T06:18:43Z",
+    "accessed": "2026-12-06T07:41:58Z",
+    "created": "2005-12-27T13:16:03Z",
+    "created_by": "Caghan Kizil",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Antropoloji",
+     "Arkeoloji",
+     "Hominina",
+     "Jeolojik devirler",
+     "Primatların evrimi",
+     "İnsanın evrimi"
+    ],
+    "reference_count": 307
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Climate and Human Evolution",
+     "venue": "Science",
+     "year": 2011,
+     "url": "https://doi.org/10.1126/science.1190683",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Tools and Human Evolution",
+     "venue": "Scientific American",
+     "year": 1960,
+     "url": "https://doi.org/10.1038/scientificamerican0960-62",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Race and human evolution",
+     "venue": "",
+     "year": 1997,
+     "url": "https://ci.nii.ac.jp/ncid/BA30014482",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Paleolithic Technology and Human Evolution",
+     "venue": "Science",
+     "year": 2001,
+     "url": "https://doi.org/10.1126/science.1059487",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Hunter-gatherers and human evolution",
+     "venue": "Evolutionary Anthropology Issues News and Reviews",
+     "year": 2005,
+     "url": "https://doi.org/10.1002/evan.20046",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Mitochondrial DNA and human evolution",
+     "venue": "Nature",
+     "year": 1987,
+     "url": "https://doi.org/10.1038/325031a0",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Throwing and human evolution",
+     "venue": "African Archaeological Review",
+     "year": 1987,
+     "url": "https://doi.org/10.1007/bf01117078",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Human evolution: taxonomy and paleobiology",
+     "venue": "Journal of Anatomy",
+     "year": 2000,
+     "url": "https://doi.org/10.1046/j.1469-7580.2000.19710019.x",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Aspects of human evolution",
+     "venue": "Journal of Human Evolution",
+     "year": 1982,
+     "url": "https://doi.org/10.1016/s0047-2484(82)80016-x",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "The Concepts of Human Evolution",
+     "venue": "Journal of Human Evolution",
+     "year": 1977,
+     "url": "https://doi.org/10.1016/s0047-2484(77)80071-7",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:Ape skeletons.png",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Ape_skeletons.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:Ape_skeletons.png",
+    "author": "The original uploader was TimVickers at İngilizce Vikipedi .",
+    "credit": "en.wikipedia üzerinden Commons'a transfer edildi.",
+    "license": "Public domain",
+    "license_url": "",
+    "attribution_required": false
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

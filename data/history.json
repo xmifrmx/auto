@@ -472,6 +472,14 @@
    "guid": "wpr-antik-uygarliklar-396287-65871415",
    "last": "2026-12-05T20:36:23Z",
    "attempts": 0
+  },
+  "38461": {
+   "title": "İnsanın evrimi",
+   "status": "published",
+   "category": "arkeoloji",
+   "guid": "wpr-arkeoloji-38461-fee0d845",
+   "last": "2026-12-06T07:41:58Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -494,14 +502,20 @@
    ]
   },
   "arkeoloji": {
-   "count": 1,
-   "last_pub": "2026-11-27T11:23:40Z",
+   "count": 2,
+   "last_pub": "2026-12-06T07:41:58Z",
    "items": [
     {
      "guid": "wpr-arkeoloji-3302415-f9e4880b",
      "title": "Gravettiyen: Bilinmesi Gerekenler",
      "pageid": 3302415,
      "pub": "2026-11-27T11:23:40Z"
+    },
+    {
+     "guid": "wpr-arkeoloji-38461-fee0d845",
+     "title": "İnsanın evrimi Hakkında Kapsamlı Bilgi",
+     "pageid": 38461,
+     "pub": "2026-12-06T07:41:58Z"
     }
    ]
   },
