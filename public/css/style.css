@@ -21,3 +21,4 @@ html[data-skin=orange] #top .cat-head .nt-headbtn:active,html[data-skin=orange] 
 html #top #tabbox.fp-ppl .dt--threads .dt-row{opacity:.45;pointer-events:none}
 html #top .box-foot[hidden]{display:none}
 html.fp-in #top #fp-acct[hidden],html.fp-out #top #fp-acct[hidden]{display:flex!important}html.fp-in #top #fp-gicon{display:none!important}html.fp-in #top #fp-av[hidden]{display:flex!important}html.fp-in #top #fp-av:empty::before{content:var(--fp-i)}
+@media screen{html.js #top .ax2 #ax2-list[aria-busy="true"]~#ax2-foot[hidden]{display:flex!important;visibility:hidden;min-height:calc(var(--btn-h,36px) + 21px)}}
