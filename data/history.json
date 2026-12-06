@@ -480,6 +480,30 @@
    "guid": "wpr-arkeoloji-38461-fee0d845",
    "last": "2026-12-06T07:41:58Z",
    "attempts": 0
+  },
+  "1047": {
+   "title": "Bilim",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-06T20:37:45Z",
+   "category": "bilim",
+   "stage": "kalite"
+  },
+  "505335": {
+   "title": "Bor",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-06T20:37:45Z",
+   "category": "bilim",
+   "stage": "kalite"
+  },
+  "20430": {
+   "title": "Astrobiyoloji",
+   "status": "published",
+   "category": "bilim",
+   "guid": "wpr-bilim-20430-c340bf98",
+   "last": "2026-12-06T20:37:45Z",
+   "attempts": 0
   }
  },
  "categories": {
@@ -520,14 +544,20 @@
    ]
   },
   "bilim": {
-   "count": 1,
-   "last_pub": "2026-11-27T11:35:12Z",
+   "count": 2,
+   "last_pub": "2026-12-06T20:37:45Z",
    "items": [
     {
      "guid": "wpr-bilim-11090-1f5ef5c6",
      "title": "Evrim: Tarihçe, Özellikler ve Önemi",
      "pageid": 11090,
      "pub": "2026-11-27T11:35:12Z"
+    },
+    {
+     "guid": "wpr-bilim-20430-c340bf98",
+     "title": "Astrobiyoloji: Tarihçe, Özellikler ve Önemi",
+     "pageid": 20430,
+     "pub": "2026-12-06T20:37:45Z"
     }
    ]
   },

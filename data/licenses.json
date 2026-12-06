@@ -3079,6 +3079,127 @@
     "attribution_required": false
    },
    "derivative_license": "CC BY-SA 4.0"
+  },
+  "wpr-bilim-20430-c340bf98": {
+   "wikipedia": {
+    "title": "Astrobiyoloji",
+    "pageid": 20430,
+    "url": "https://tr.wikipedia.org/wiki/Astrobiyoloji",
+    "lang": "tr",
+    "revid": 38644033,
+    "page_updated": "2026-11-21T01:47:31Z",
+    "accessed": "2026-12-06T20:37:45Z",
+    "created": "2005-10-12T10:56:14Z",
+    "created_by": "Fagus",
+    "license": "Creative Commons Attribution-Share Alike 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.tr",
+    "categories": [
+     "Astrobiyoloji",
+     "Astronominin dalları",
+     "Biyolojinin genel alanları",
+     "Dünya dışı yaşam",
+     "Spekülatif evrim",
+     "Yaşamın kökeni",
+     "Önbilim"
+    ],
+    "reference_count": 197
+   },
+   "independent_sources": [
+    {
+     "verifier": "openalex",
+     "title": "Encyclopedia of Astrobiology",
+     "venue": "Springer eBooks",
+     "year": 2011,
+     "url": "https://doi.org/10.1007/978-3-642-11274-4",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Astrobiology: The Study of the Living Universe",
+     "venue": "Annual Review of Astronomy and Astrophysics",
+     "year": 2005,
+     "url": "https://doi.org/10.1146/annurev.astro.43.051804.102202",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The International Journal of Astrobiology",
+     "venue": "International Journal of Astrobiology",
+     "year": 2002,
+     "url": "https://doi.org/10.1017/s147355040200109x",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The NASA Astrobiology Roadmap",
+     "venue": "Astrobiology",
+     "year": 2008,
+     "url": "https://doi.org/10.1089/ast.2008.0819",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Astrobiology Primer v2.0",
+     "venue": "Astrobiology",
+     "year": 2016,
+     "url": "https://doi.org/10.1089/ast.2015.1460",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "Water and astrobiology",
+     "venue": "Geochemistry",
+     "year": 2007,
+     "url": "https://doi.org/10.1016/j.chemer.2007.09.002",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "openalex",
+     "title": "The Astrobiology of Nucleobases",
+     "venue": "The Astrophysical Journal",
+     "year": 2003,
+     "url": "https://doi.org/10.1086/378346",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Astrobiology Literature Watch",
+     "venue": "Astrobiology",
+     "year": 2003,
+     "url": "https://doi.org/10.1089/153110703322610735",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Astrobiology LiteratureWatch",
+     "venue": "Astrobiology",
+     "year": 2002,
+     "url": "https://doi.org/10.1089/15311070260192291",
+     "relevance": 1.0
+    },
+    {
+     "verifier": "crossref",
+     "title": "Astrobiology in Europe: The European Astrobiology Network Association",
+     "venue": "Astrobiology",
+     "year": 2005,
+     "url": "https://doi.org/10.1089/ast.2005.5.576",
+     "relevance": 1.0
+    }
+   ],
+   "crosschecks": [],
+   "conflicts": [],
+   "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+   "image": {
+    "file_title": "File:2014 June Astrobiology and Theology seminer 03.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/2014_June_Astrobiology_and_Theology_seminer_03.JPG/1280px-2014_June_Astrobiology_and_Theology_seminer_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:2014_June_Astrobiology_and_Theology_seminer_03.JPG",
+    "author": "Geraldshields11",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true
+   },
+   "derivative_license": "CC BY-SA 4.0"
   }
  }
 }

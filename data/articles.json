@@ -227,7 +227,7 @@
     "norm_topic": "uruk donemi",
     "norm_title": "uruk donemi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -465,7 +465,7 @@
     "norm_topic": "gravettiyen",
     "norm_title": "gravettiyen bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -706,7 +706,7 @@
     "norm_topic": "evrim",
     "norm_title": "evrim tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -943,7 +943,7 @@
     "norm_topic": "genel gorelilik",
     "norm_title": "genel gorelilik ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1180,7 +1180,7 @@
     "norm_topic": "turkiye de mimarlik",
     "norm_title": "turkiye de mimarlik tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1418,7 +1418,7 @@
     "norm_topic": "bilgisayar donanimi tarihi",
     "norm_title": "bilgisayar donanimi tarihi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1656,7 +1656,7 @@
     "norm_topic": "bilimde kadinlar zaman cizelgesi",
     "norm_title": "bilimde kadinlar zaman cizelgesi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -1894,7 +1894,7 @@
     "norm_topic": "istanbul bogazi",
     "norm_title": "istanbul bogazi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2131,7 +2131,7 @@
     "norm_topic": "doga",
     "norm_title": "doga ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2369,7 +2369,7 @@
     "norm_topic": "troya",
     "norm_title": "troya bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2609,7 +2609,7 @@
     "norm_topic": "kus",
     "norm_title": "kus hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -2848,7 +2848,7 @@
     "norm_topic": "yerkure tarihi",
     "norm_title": "yerkure tarihi tarihce ozellikler ve onemi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3085,7 +3085,7 @@
     "norm_topic": "turk edebiyati",
     "norm_title": "turk edebiyati bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3325,7 +3325,7 @@
     "norm_topic": "mimar sinan guzel sanatlar universitesi",
     "norm_title": "mimar sinan guzel sanatlar universitesi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3565,7 +3565,7 @@
     "norm_topic": "suleymaniye camii",
     "norm_title": "suleymaniye camii bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -3802,7 +3802,7 @@
     "norm_topic": "ilyada",
     "norm_title": "ilyada hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4042,7 +4042,7 @@
     "norm_topic": "muhendislik etigi",
     "norm_title": "muhendislik etigi bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4282,7 +4282,7 @@
     "norm_topic": "2011 tohoku depremi ve tsunamisi",
     "norm_title": "2011 tohoku depremi ve tsunamisi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4522,7 +4522,7 @@
     "norm_topic": "said nursi",
     "norm_title": "said nursi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -4764,7 +4764,7 @@
     "norm_topic": "devlet bahceli",
     "norm_title": "devlet bahceli bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5004,7 +5004,7 @@
     "norm_topic": "zafer aniti",
     "norm_title": "zafer aniti hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5244,7 +5244,7 @@
     "norm_topic": "nec",
     "norm_title": "nec bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5483,7 +5483,7 @@
     "norm_topic": "buyuk patlama",
     "norm_title": "buyuk patlama ansiklopedik bilgi ve ayrintilar"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5721,7 +5721,7 @@
     "norm_topic": "anadolu tarihi",
     "norm_title": "anadolu tarihi bilinmesi gerekenler"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5961,7 +5961,7 @@
     "norm_topic": "insanin evrimi",
     "norm_title": "insanin evrimi hakkinda kapsamli bilgi"
    },
-   "update_checked": "2026-12-06T07:41:58Z",
+   "update_checked": "2026-12-06T20:37:45Z",
    "ai": {
     "provider": "none",
     "model": ""
@@ -5974,6 +5974,245 @@
     "cautious_points": []
    },
    "content_file": "wpr-arkeoloji-38461-fee0d845.html"
+  },
+  {
+   "guid": "wpr-bilim-20430-c340bf98",
+   "category": "bilim",
+   "category_label": "Bilim",
+   "pageid": 20430,
+   "title": "Astrobiyoloji: Tarihçe, Özellikler ve Önemi",
+   "summary": "Astrobiyoloji ya da eksobiyoloji, disiplinlerarası bir bilim olup, özellikle evrende yaşamın ortaya çıkmasını ve evrimini sağlayan jeokimyasal ve biyokimyasal etken ve süreçleri konu alır; bir başka deyişle, evrende biyolojik kökenin, evrimin, dağılımın ve canlıların geleceğinin incelenmesidir.",
+   "source_title": "Astrobiyoloji",
+   "source_url": "https://tr.wikipedia.org/wiki/Astrobiyoloji",
+   "source_length": 84267,
+   "revid": 38644033,
+   "pub": "2026-12-06T20:37:45Z",
+   "date": "2026-12-06",
+   "seo": {
+    "title": "Astrobiyoloji: Tarihçe, Özellikler ve Önemi",
+    "seo_title": "Astrobiyoloji: Özet Bilgi",
+    "meta_description": "Astrobiyoloji ya da eksobiyoloji, disiplinlerarası bir bilim olup, özellikle evrende yaşamın ortaya çıkmasını ve evrimini sağlayan jeokimyasal ve",
+    "tagline": "Astrobiyoloji ya da eksobiyoloji, disiplinlerarası bir bilim olup, özellikle evrende yaşamın ortaya çıkmasını ve evrimini sağlayan",
+    "focus_keyword": "Astrobiyoloji",
+    "related_keywords": [
+     "Astronominin dalları",
+     "Biyolojinin genel alanları",
+     "Dünya dışı yaşam",
+     "Spekülatif evrim"
+    ],
+    "slug": "astrobiyoloji",
+    "suggested_url": "https://auto.mifrm.workers.dev/makale/bilim/astrobiyoloji/",
+    "image_alt": "Astrobiyoloji ile ilgili görsel: In June 2014, the John W. Kluge Center of the Library of Congress help a seminar focusing",
+    "image_title": "Astrobiyoloji görseli",
+    "image_description": "In June 2014, the John W. Kluge Center of the Library of Congress help a seminar focusing on astrobiology. Timothy E. Eastman in audience."
+   },
+   "image": {
+    "file_title": "File:2014 June Astrobiology and Theology seminer 03.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/2014_June_Astrobiology_and_Theology_seminer_03.JPG/1280px-2014_June_Astrobiology_and_Theology_seminer_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "width": 1200,
+    "height": 1806,
+    "mime": "image/jpeg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/2014_June_Astrobiology_and_Theology_seminer_03.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "commons_page": "https://commons.wikimedia.org/wiki/File:2014_June_Astrobiology_and_Theology_seminer_03.JPG",
+    "author": "Geraldshields11",
+    "credit": "Yükleyenin kendi çalışması",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "attribution_required": true,
+    "description_source": "In June 2014, the John W. Kluge Center of the Library of Congress help a seminar focusing on astrobiology. Timothy E. Eastman in audience.",
+    "date": "2014-06-18 16:08:11",
+    "url_checked": true
+   },
+   "rights": "“Astrobiyoloji” için Vikipedi katkıda bulunanlarına atıf: tr.wikipedia.org (revizyon 38644033). Lisans: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Değişiklik yapılmıştır: metin kısaltılmış ve yeniden düzenlenmiştir (derleme; özgün yazım değildir).",
+   "opening": "Astrobiyoloji ya da eksobiyoloji, disiplinlerarası bir bilim olup, özellikle evrende yaşamın ortaya çıkmasını ve evrimini sağlayan jeokimyasal ve biyokimyasal etken ve süreçleri konu alır; bir başka deyişle, evrende biyolojik kökenin, evrimin, dağılımın ve canlıların geleceğinin incelenmesidir.",
+   "closing": "Bu oluşumlar biçim ve boyut bakımından fosilleşmiş nanobakterilere benzemektedir.",
+   "word_count": 3699,
+   "score": 100.0,
+   "quality": {
+    "kaynak_yeterliligi": 6.0,
+    "tarih_dogrulugu": 6.0,
+    "sayisal_veri_dogrulugu": 4.0,
+    "isim_dogrulugu": 5.0,
+    "bilgi_dogrulugu": 0.0,
+    "bilimsel_tutarlilik": 5.0,
+    "turkce_dil_kalitesi": 8.0,
+    "dogal_anlatim": 1.8,
+    "ozgunluk": 0.0,
+    "paragraf_butunlugu": 4.0,
+    "tekrar_kontrolu": 4.0,
+    "baslik_kalitesi": 4.0,
+    "seo_kalitesi": 6.0,
+    "meta_aciklama": 3.0,
+    "html_gecerliligi": 6.0,
+    "gorsel_uygunlugu": 5.0,
+    "lisans_uygunlugu": 5.0,
+    "rss_uyumlulugu": 5.0
+   },
+   "fingerprint": {
+    "minhash": [
+     659422632613936,
+     1990154312268524,
+     326367101053718,
+     1420272845416460,
+     201253841704838,
+     1199706538102061,
+     515599522381078,
+     1223239921255377,
+     3100154566257636,
+     560782617853051,
+     453306273631873,
+     326746607749719,
+     1280603940789972,
+     391439542916313,
+     1836139245089334,
+     507347406137130,
+     291973587662684,
+     68232533288887,
+     164842632796610,
+     272962527096538,
+     318749547638189,
+     143354324354149,
+     403724355701945,
+     1462843623005006,
+     191071993242666,
+     12477012764123,
+     2036095692702533,
+     963800613152062,
+     1427758475828042,
+     957076961416096,
+     219597284069235,
+     203273085336309,
+     174095764820673,
+     2241261843696035,
+     1455018298445391,
+     168740147618614,
+     1068817675501375,
+     31906846342699,
+     75913553645886,
+     569528958436474,
+     9994040891457,
+     675424984126656,
+     113561484063859,
+     250411872923908,
+     15395567103836,
+     125479277777439,
+     594096087046277,
+     1799550685570240,
+     27145296147103,
+     1792123900519414,
+     1809295243029511,
+     86199393882141,
+     2213012465803030,
+     392181541359334,
+     351942244152177,
+     718629835656867,
+     217567834001116,
+     388230413541356,
+     153252591264728,
+     114393581768028,
+     566791700479306,
+     203833394029675,
+     19409079778166,
+     430866904908363
+    ],
+    "terms": {
+     "yasam": 80,
+     "gezeg": 70,
+     "dunya": 62,
+     "gunes": 42,
+     "siste": 40,
+     "astro": 39,
+     "mars": 39,
+     "oldug": 33,
+     "arast": 31,
+     "bulun": 26,
+     "incel": 24,
+     "yildi": 21,
+     "meteo": 21,
+     "ortay": 19,
+     "nasa": 19,
+     "disi": 19,
+     "karbo": 18,
+     "disin": 17,
+     "calis": 17,
+     "sapta": 17,
+     "olan": 17,
+     "proje": 17,
+     "yuzey": 17,
+     "atmos": 17,
+     "uzeri": 16,
+     "sonuc": 16,
+     "baska": 15,
+     "organ": 15,
+     "sivi": 15,
+     "benze": 15,
+     "bilim": 14,
+     "ilk": 14,
+     "uzay": 14,
+     "olmas": 14,
+     "gore": 14,
+     "sagla": 13,
+     "yasan": 13,
+     "kimya": 13,
+     "taraf": 13,
+     "ozell": 12,
+     "ortam": 12,
+     "olabi": 12,
+     "kesfe": 12,
+     "zaman": 12,
+     "goste": 12,
+     "olusu": 12,
+     "olup": 11,
+     "yapil": 11,
+     "bunla": 11,
+     "uzere": 11,
+     "anlam": 11,
+     "birli": 11,
+     "gelis": 11,
+     "temel": 11,
+     "buyuk": 11,
+     "koken": 10,
+     "konus": 10,
+     "yani": 10,
+     "olusm": 10,
+     "bilin": 10,
+     "gerek": 10,
+     "elver": 10,
+     "biles": 10,
+     "evren": 9,
+     "biyol": 9,
+     "diger": 9,
+     "kisa": 9,
+     "belir": 9,
+     "europ": 9,
+     "gunum": 9,
+     "cevre": 9,
+     "firla": 9,
+     "bakim": 9,
+     "sahip": 9,
+     "kosul": 9,
+     "okyan": 9,
+     "altin": 9,
+     "icere": 8,
+     "dogru": 8,
+     "molek": 8
+    },
+    "norm_topic": "astrobiyoloji",
+    "norm_title": "astrobiyoloji tarihce ozellikler ve onemi"
+   },
+   "update_checked": "2026-12-06T20:37:45Z",
+   "ai": {
+    "provider": "none",
+    "model": ""
+   },
+   "mode": "extractive",
+   "created": "2005-10-12T10:56:14Z",
+   "source_notes": {
+    "editorial_changes": "Yapay zekâ kullanılmadan derlendi: Vikipedi metninden bölümler sırayla seçildi; kaynakça, kısa satırlar ve bağlantı içeren satırlar çıkarıldı; uzun paragraflar bölündü. Metin özgün değildir.",
+    "conflicts": [],
+    "cautious_points": []
+   },
+   "content_file": "wpr-bilim-20430-c340bf98.html"
   }
  ]
 }
