@@ -339,7 +339,7 @@ def compose(cat, src, existing_titles=()):
         blocks = uniq
 
     title, base = _title(src, cat, [g[0] for g in groups] + [k[0] for g in groups for k in g[2]], person)
-    if any(SequenceMatcher(None, _stem(title), _stem(t)).ratio() > 0.85 for t in existing_titles):  # ortak ek benzerliği şişirmesin
+    if any(SequenceMatcher(None, _stem(title), _stem(t)).ratio() > 0.95 for t in existing_titles):  # yalnızca neredeyse aynı konu
         raise article.ArticleError("başlık mevcut bir makaleyle neredeyse aynı")
     meta = _meta(intro, cat, base)
     if not 100 <= len(meta) <= 165:
