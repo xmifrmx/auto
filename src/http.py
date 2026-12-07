@@ -11,6 +11,23 @@ _REPO = os.environ.get("GITHUB_REPOSITORY", "")
 UA = "WikipediaPremiumRSS/2.0 (https://github.com/%s; RSS uretim motoru)" % (_REPO or "local")
 
 
+class _KeepMethodRedirect(urllib.request.HTTPRedirectHandler):
+    """POST yönlendirmesinde yöntemi ve gövdeyi korur (curl -L gibi). Varsayılan davranış 301/302/303'te
+    POST'u gövdesiz GET'e çevirir; GitHub Models'te bu, 200 'OK' gövdeli sahte bir yanıta yol açıyordu."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if req.data is None or code not in (301, 302, 303, 307, 308):
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+        hdrs = dict(req.header_items())
+        if urllib.parse.urlparse(newurl).netloc != urllib.parse.urlparse(req.full_url).netloc:
+            hdrs = {k: v for k, v in hdrs.items() if k.lower() != "authorization"}  # anahtar başka sunucuya sızmasın
+        return urllib.request.Request(newurl, data=req.data, headers=hdrs, method=req.get_method(),
+                                      origin_req_host=req.origin_req_host, unverifiable=True)
+
+
+_OPENER = urllib.request.build_opener(_KeepMethodRedirect)
+
+
 class HttpError(Exception):
     """status: HTTP kodu; -1 = ağ/zaman aşımı/bozuk yanıt (geçici hata)."""
 
@@ -25,7 +42,7 @@ def request(url, data=None, headers=None, timeout=30):
     hdrs.update(headers or {})
     req = urllib.request.Request(url, data=data, headers=hdrs)
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
+        with _OPENER.open(req, timeout=timeout) as resp:
             return resp.read()
     except urllib.error.HTTPError as e:
         ra = e.headers.get("Retry-After") if e.headers else None
