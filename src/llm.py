@@ -38,7 +38,7 @@ _SPECS = [
     ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
      "GEMINI_MODEL", "gemini-2.5-flash", "GEMINI_API_KEY", 6.0, 8000),
     ("github-models", "https://models.github.ai/inference/chat/completions",
-     "GITHUB_MODELS_MODEL", "meta/Llama-3.3-70B-Instruct", "GITHUB_MODELS_TOKEN", 5.0, 4500),
+     "GITHUB_MODELS_MODEL", "meta/Llama-3.3-70B-Instruct", "GITHUB_MODELS_TOKEN", 5.0, 4000),
     ("groq", "https://api.groq.com/openai/v1/chat/completions",
      "GROQ_MODEL", "llama-3.3-70b-versatile", "GROQ_API_KEY", 12.0, 4500),
     ("openrouter", "https://openrouter.ai/api/v1/chat/completions",
