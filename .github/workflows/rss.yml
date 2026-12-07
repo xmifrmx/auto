@@ -31,10 +31,7 @@ jobs:
 
       - name: Makaleleri üret ve RSS dosyalarını oluştur
         env:
-          # Anahtarı olmayan servis atlanır; en az biri tanımlı olmalıdır.
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          # Harici anahtar gerekmez: yerleşik token ile GitHub Models (ücretsiz)
           GITHUB_MODELS_TOKEN: ${{ github.token }}
           SITE_URL: ${{ vars.SITE_URL }}   # isteğe bağlı: özel alan adı
         run: python3 -m src
