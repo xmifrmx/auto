@@ -199,7 +199,7 @@ def main(argv=None):
     providers = llm.build_providers()
     log("Etkin servisler: " + (", ".join(f"{p.name}={p.model}" for p in providers) or "YOK"))
     if not providers:
-        log("::error::GITHUB_MODELS_TOKEN tanımlı değil; iş akışında permissions altında 'models: read' olmalı.")
+        log("::error::Hiçbir yapay zekâ anahtarı tanımlı değil; depo Secrets bölümüne GEMINI_API_KEY (ve isteğe bağlı GROQ_API_KEY, OPENROUTER_API_KEY) ekleyin.")
     pool = llm.LLMPool(providers)
     run = Run(pool)
     report, empty = run.run(os.environ.get("OUTPUT_DIR", "site"))

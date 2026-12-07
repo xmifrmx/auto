@@ -1,7 +1,8 @@
-"""Ücretsiz GitHub Models istemcisi (OpenAI uyumlu uç nokta), model bazında yedekli.
+"""Ücretsiz katmanı olan OpenAI uyumlu servisler için yedekli istemci (Gemini → Groq → OpenRouter).
 
-Hiçbir harici API anahtarı gerekmez: yerleşik GITHUB_TOKEN kullanılır. Bir model hata verirse sıradaki
-modele geçilir; kimlik/kota hatasında o model çalışma boyunca devre dışı kalır.
+GitHub Models 30 Temmuz 2026'da kapatıldığı için servisler artık depo gizli anahtarlarıyla çalışır; yalnızca
+anahtarı tanımlı olanlar etkinleşir (en az biri yeterli). Bir servis hata verirse sıradakine geçilir;
+kimlik/kota hatasında o servis çalışma boyunca devre dışı kalır.
 """
 import os
 import re
@@ -28,28 +29,33 @@ class Provider:
     key: str
     min_interval: float
     max_tokens: int
+    extra: dict = field(default_factory=dict)
     disabled: str = ""
     fails: int = 0
     next_at: float = 0.0
     lock: threading.Lock = field(default_factory=threading.Lock)
 
 
-_GH = "https://models.github.ai/inference/chat/completions"
-# Hepsi yerleşik GITHUB_TOKEN ile çalışır; ek anahtar gerekmez. Bir model hata verirse sıradakine geçilir.
+# (ad, uç nokta, anahtar ortam değişkeni, model ortam değişkeni, varsayılan model, istek aralığı sn, max_tokens, ek alanlar)
 _SPECS = [
-    ("github-llama-3.3-70b", _GH, "GITHUB_MODEL_1", "meta/Llama-3.3-70B-Instruct", 5.0, 4000),
-    ("github-llama-4-maverick", _GH, "GITHUB_MODEL_2", "meta/Llama-4-Maverick-17B-128E-Instruct-FP8", 5.0, 4000),
-    ("github-llama-4-scout", _GH, "GITHUB_MODEL_3", "meta/Llama-4-Scout-17B-16E-Instruct", 5.0, 4000),
+    ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY",
+     "GEMINI_MODEL", "gemini-flash-latest", 6.0, 8000, {"reasoning_effort": "low"}),
+    ("groq-llama-3.3-70b", "https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY",
+     "GROQ_MODEL", "llama-3.3-70b-versatile", 20.0, 4000, {}),
+    ("openrouter-llama-3.3-70b", "https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY",
+     "OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free", 15.0, 4000, {}),
 ]
 
 
 def build_providers(env=None):
     env = os.environ if env is None else env
-    key = (env.get("GITHUB_MODELS_TOKEN") or "").strip()
-    if not key:
-        return []
-    return [Provider(name, url, (env.get(model_env) or "").strip() or model, key, interval, max_tokens)
-            for name, url, model_env, model, interval, max_tokens in _SPECS]
+    out = []
+    for name, url, key_env, model_env, model, interval, max_tokens, extra in _SPECS:
+        key = (env.get(key_env) or "").strip()
+        if key:
+            out.append(Provider(name, url, (env.get(model_env) or "").strip() or model, key, interval,
+                                max_tokens, dict(extra)))
+    return out
 
 
 class LLMPool:
@@ -91,9 +97,8 @@ class LLMPool:
         print(f"::warning::{p.name} bu çalışma için devre dışı: {why}", flush=True)
 
     def _call(self, p, messages):
-        payload = {"model": p.model, "messages": messages, "temperature": 0.6, "max_tokens": p.max_tokens}
-        headers = {"Authorization": f"Bearer {p.key}", "Accept": "application/vnd.github+json",
-                   "X-GitHub-Api-Version": "2022-11-28"}  # GitHub Models belgelerindeki başlıklar
+        payload = {"model": p.model, "messages": messages, "temperature": 0.6, "max_tokens": p.max_tokens, **p.extra}
+        headers = {"Authorization": f"Bearer {p.key}"}
         last = "bilinmeyen hata"
         for attempt in range(3):
             self._count()

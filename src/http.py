@@ -13,7 +13,7 @@ UA = "WikipediaPremiumRSS/2.0 (https://github.com/%s; RSS uretim motoru)" % (_RE
 
 class _KeepMethodRedirect(urllib.request.HTTPRedirectHandler):
     """POST yönlendirmesinde yöntemi ve gövdeyi korur (curl -L gibi). Varsayılan davranış 301/302/303'te
-    POST'u gövdesiz GET'e çevirir; GitHub Models'te bu, 200 'OK' gövdeli sahte bir yanıta yol açıyordu."""
+    POST'u gövdesiz GET'e çevirir; Bazı servislerde bu, gövdesiz/yanlış bir yanıta yol açar."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if req.data is None or code not in (301, 302, 303, 307, 308):
