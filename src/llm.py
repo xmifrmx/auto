@@ -92,7 +92,8 @@ class LLMPool:
 
     def _call(self, p, messages):
         payload = {"model": p.model, "messages": messages, "temperature": 0.6, "max_tokens": p.max_tokens}
-        headers = {"Authorization": f"Bearer {p.key}"}
+        headers = {"Authorization": f"Bearer {p.key}", "Accept": "application/vnd.github+json",
+                   "X-GitHub-Api-Version": "2022-11-28"}  # GitHub Models belgelerindeki başlıklar
         last = "bilinmeyen hata"
         for attempt in range(3):
             self._count()

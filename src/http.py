@@ -1,4 +1,5 @@
 """Standart kütüphane ile küçük HTTP yardımcıları."""
+import gzip
 import json
 import os
 import time
@@ -59,11 +60,34 @@ def get_json(url, params=None, timeout=30, tries=3):
     raise last
 
 
+def _snippet(raw, limit=120):
+    return " ".join(raw[:limit].decode("utf-8", "replace").split())
+
+
+def parse_json_body(raw):
+    """Boş, BOM'lu, gzip'li ya da başında/sonunda ek metin olan gövdeleri de tolere eden JSON ayrıştırıcı."""
+    if raw[:2] == b"\x1f\x8b":
+        try:
+            raw = gzip.decompress(raw)
+        except OSError:
+            pass
+    text = raw.decode("utf-8-sig", "replace").strip()
+    if not text:
+        raise ValueError("boş yanıt gövdesi")
+    try:
+        return json.loads(text)
+    except ValueError:
+        start = text.find("{")
+        if start < 0:
+            raise
+        return json.JSONDecoder().raw_decode(text[start:])[0]
+
+
 def post_json(url, payload, headers, timeout=120):
     hdrs = {"Content-Type": "application/json", "Accept": "application/json"}
     hdrs.update(headers)
     raw = request(url, data=json.dumps(payload).encode("utf-8"), headers=hdrs, timeout=timeout)
     try:
-        return json.loads(raw.decode("utf-8"))
+        return parse_json_body(raw)
     except ValueError as e:
-        raise HttpError(-1, f"bozuk JSON: {e}")
+        raise HttpError(-1, f"bozuk JSON: {e}; {len(raw)} bayt: {_snippet(raw)!r}")
