@@ -7,15 +7,17 @@
     "contact_email": ""
   },
   "schedule": {
-    "daily_limit": 40,
-    "per_category_daily": 2,
-    "articles_per_run": 1,
-    "max_attempts_per_run": 4,
+    "daily_limit": 60,
+    "per_category_daily": 1,
+    "articles_per_run": 8,
+    "max_attempts_per_run": 32,
     "max_failures_per_topic": 2,
     "max_infra_errors": 3,
-    "feed_items": 1,
-    "content_keep_days": 0,
-    "update_scan_batch": 50
+    "feed_items": 5,
+    "content_keep_days": 14,
+    "update_scan_batch": 50,
+    "all_feed_slug": "tumu",
+    "all_feed_items": 96
   },
   "wikipedia": {
     "lang": "tr",
@@ -118,6 +120,6 @@
     "timeout": 25,
     "retries": 4,
     "pause": 0.15,
-    "max_requests_per_run": 600
+    "max_requests_per_run": 2500
   }
 }
