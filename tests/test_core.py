@@ -204,71 +204,92 @@ def resp(text, finish="stop"):
 
 
 class TestLLM(unittest.TestCase):
-    def pool(self, env, **kw):
-        return llm.LLMPool(llm.build_providers(env), sleep=lambda s: None, **kw)
+    ENV = {"GITHUB_MODELS_TOKEN": "t"}
 
-    def test_no_keys(self):
-        pool = self.pool({"GEMINI_API_KEY": "  ", "GROQ_API_KEY": ""})
-        self.assertEqual(pool.providers, [])
+    def pool(self, env=None, **kw):
+        return llm.LLMPool(llm.build_providers(self.ENV if env is None else env), sleep=lambda s: None, **kw)
+
+    def test_no_token_and_no_external_keys(self):
+        self.assertEqual(self.pool({"GITHUB_MODELS_TOKEN": "  "}).providers, [])
+        self.assertEqual(self.pool({"GEMINI_API_KEY": "x", "GROQ_API_KEY": "y"}).providers, [])
         with self.assertRaises(llm.LLMUnavailable):
-            pool.complete([])
+            self.pool({}).complete([])
+        for path in ("src", ".github", "README.md"):
+            for f in (ROOT / path).rglob("*") if (ROOT / path).is_dir() else [ROOT / path]:
+                if f.is_file() and f.suffix in (".py", ".yml", ".md"):
+                    txt = f.read_text(encoding="utf-8")
+                    for name in ("GEMINI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY"):
+                        self.assertNotIn(name, txt, f"{f} içinde {name}")
+
+    def test_three_models_in_order(self):
+        self.assertEqual([p.name for p in self.pool().providers],
+                         ["github-llama-3.3-70b", "github-llama-4-maverick", "github-llama-4-scout"])
 
     def test_failover_on_quota_and_disable(self):
-        pool = self.pool({"GEMINI_API_KEY": "a", "GROQ_API_KEY": "b"})
+        pool = self.pool()
         calls = []
 
         def fake(url, payload, headers, timeout=0):
-            calls.append(url)
-            if "generativelanguage" in url:
+            calls.append(payload["model"])
+            if "3.3" in payload["model"]:
                 raise http.HttpError(429, "quota", 1)
             return resp("merhaba")
 
         with mock.patch.object(http, "post_json", fake):
-            self.assertEqual(pool.complete([]), ("merhaba", "groq"))
+            self.assertEqual(pool.complete([]), ("merhaba", "github-llama-4-maverick"))
             first = len(calls)
-            self.assertEqual(first, 4)  # gemini 3 deneme + groq 1
-            self.assertEqual(pool.complete([]), ("merhaba", "groq"))
-            self.assertEqual(len(calls), first + 1)  # gemini artık atlanıyor
+            self.assertEqual(first, 4)  # ilk model 3 deneme + ikinci model 1
+            pool.complete([])
+            self.assertEqual(len(calls), first + 1)  # ilk model artık atlanıyor
         self.assertTrue(pool.providers[0].disabled)
 
     def test_auth_error_disables_immediately(self):
-        pool = self.pool({"GEMINI_API_KEY": "a", "GROQ_API_KEY": "b"})
+        pool = self.pool()
 
         def fake(url, payload, headers, timeout=0):
-            if "generativelanguage" in url:
-                raise http.HttpError(401, "bad key")
+            if "3.3" in payload["model"]:
+                raise http.HttpError(401, "bad")
             return resp("tamam")
 
         with mock.patch.object(http, "post_json", fake):
-            self.assertEqual(pool.complete([])[1], "groq")
+            self.assertEqual(pool.complete([])[1], "github-llama-4-maverick")
         self.assertIn("401", pool.providers[0].disabled)
 
     def test_truncated_invalid_and_timeout_fall_through(self):
-        pool = self.pool({"GEMINI_API_KEY": "a", "GITHUB_MODELS_TOKEN": "t", "GROQ_API_KEY": "b", "OPENROUTER_API_KEY": "c"})
+        pool = self.pool()
 
         def fake(url, payload, headers, timeout=0):
-            if "generativelanguage" in url:
+            if "3.3" in payload["model"]:
                 return resp("yarım", finish="length")
-            if "models.github" in url:
+            if "Maverick" in payload["model"]:
                 return {"unexpected": 1}
-            if "groq" in url:
-                raise http.HttpError(-1, "timeout")
             return resp("<think>iç ses</think>sonuç")
 
         with mock.patch.object(http, "post_json", fake):
-            self.assertEqual(pool.complete([]), ("sonuç", "openrouter"))
-        self.assertFalse(pool.providers[0].disabled)  # içerik hatası servisi kapatmaz
+            self.assertEqual(pool.complete([]), ("sonuç", "github-llama-4-scout"))
+        self.assertFalse(pool.providers[0].disabled)  # içerik hatası modeli kapatmaz
+
+    def test_timeout_then_next(self):
+        pool = self.pool()
+
+        def fake(url, payload, headers, timeout=0):
+            if "3.3" in payload["model"]:
+                raise http.HttpError(-1, "timeout")
+            return resp("ok")
+
+        with mock.patch.object(http, "post_json", fake):
+            self.assertEqual(pool.complete([])[1], "github-llama-4-maverick")
 
     def test_avoid_order_and_call_cap(self):
-        pool = self.pool({"GEMINI_API_KEY": "a", "GROQ_API_KEY": "b"}, max_calls=2)
+        pool = self.pool(max_calls=2)
         with mock.patch.object(http, "post_json", lambda *a, **k: resp("x")):
-            self.assertEqual(pool.complete([], avoid={"gemini"})[1], "groq")
+            self.assertEqual(pool.complete([], avoid={"github-llama-3.3-70b"})[1], "github-llama-4-maverick")
             pool.complete([])
             with self.assertRaises(llm.LLMUnavailable):
                 pool.complete([])
 
     def test_all_fail_raises(self):
-        pool = self.pool({"GROQ_API_KEY": "b"})
+        pool = self.pool()
         with mock.patch.object(http, "post_json", mock.Mock(side_effect=http.HttpError(503, "down"))):
             with self.assertRaises(llm.LLMError):
                 pool.complete([])
