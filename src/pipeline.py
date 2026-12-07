@@ -320,7 +320,7 @@ class Pipeline:
                     continue
                 self.log(f"== {cat['label']} ({cat['slug']}) bugün {today_cnt[cat['slug']]}/{per_cat or '-'}")
                 try:
-                    cands = topic_discovery.discover(self.wiki, cat, self.s, self.known(), rng, self.log)
+                    cands = topic_discovery.discover(self.wiki, cat, self.s, self.known(), rng, self.log, now=self.now)
                 except (WikiError, HttpError) as e:
                     self.log(f"::warning::konu keşfi başarısız: {e}")
                     streak += 1

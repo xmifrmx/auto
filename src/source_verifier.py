@@ -211,7 +211,7 @@ def verify(dossier: dict, category: dict, http: HttpClient, settings: dict, log=
         if key not in seen:
             seen.add(key)
             unique.append(e)
-    need = int(cfg["min_independent_sources"])
+    need = int(category.get("min_independent_sources", cfg["min_independent_sources"]))
     ok = len(unique) >= need
     return {
         "independent": unique[:10], "crosschecks": crosschecks, "conflicts": conflicts, "queries": queries,

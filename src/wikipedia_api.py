@@ -97,6 +97,15 @@ class WikipediaClient:
             offset = nxt
         return out[:limit]
 
+    def page_links(self, title: str, max_total: int = 800) -> list[dict]:
+        """Bir sayfanın (ör. "6 Aralık") ana ad alanındaki bağlantıları. -> [{'title': ...}]"""
+        acc = self.query_all({"action": "query", "prop": "links", "titles": title, "plnamespace": "0",
+                              "pllimit": "max", "redirects": "1"})
+        out: list[dict] = []
+        for page in acc.values():
+            out += [{"title": l["title"]} for l in page.get("links", []) if l.get("title")]
+        return out[:max_total]
+
     def category_members(self, category: str, max_total: int = 300) -> list[dict]:
         name = category if ":" in category else f"Kategori:{category}"
         out: list[dict] = []

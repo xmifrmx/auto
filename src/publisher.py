@@ -57,5 +57,35 @@ def publish_all(root: str, store: Store, articles: list[dict], categories: list[
             continue
         write_atomic(os.path.join(public, "makale", cat["slug"], "rss.xml"), xml)
         res["written"].append(cat["slug"])
-    res["problems"] += check_public_tree(public, {c["slug"] for c in categories})
+    allowed = {c["slug"] for c in categories}
+    all_slug = str(settings["schedule"].get("all_feed_slug") or "").strip()
+    n_all = int(settings["schedule"].get("all_feed_items") or 0)
+    if all_slug and n_all > 0:
+        allowed.add(all_slug)
+        _publish_all_in_one(public, store, articles, now, site_url, settings, all_slug, n_all, res, log)
+    res["problems"] += check_public_tree(public, allowed)
     return res
+
+
+def _publish_all_in_one(public, store, articles, now, site_url, settings, slug, n_all, res, log):
+    """Tüm kategorilerin en yeni makalelerini tek besleme adresinde toplar (Blogger'a tek RSS eklemek için)."""
+    items = []
+    for r in sorted(articles, key=lambda a: a["pub"], reverse=True):
+        if len(items) >= n_all:
+            break
+        body = store.read_content(r["guid"])
+        if body is not None:
+            items.append((r, body))
+    if not items:
+        res["skipped"].append(slug)
+        return
+    cat = {"slug": slug, "label": "Tüm Makaleler",
+           "description": "Tüm kategorilerdeki en yeni makaleler tek beslemede (kategori adı her öğenin ilk etiketidir)."}
+    xml = build_feed(cat, items, now, site_url, settings)
+    problems = validate_feed(xml, expect_items=len(items))
+    if problems:
+        res["problems"] += [f"{slug}: {p}" for p in problems[:5]]
+        log(f"::error::{slug} RSS doğrulanamadı; önceki sürüm korunuyor: {problems[0]}")
+        return
+    write_atomic(os.path.join(public, "makale", slug, "rss.xml"), xml)
+    res["written"].append(slug)

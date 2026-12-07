@@ -29,6 +29,8 @@ DEFAULTS: dict = {
         "feed_items": 50,              # her kategori RSS'inde en yeni kaç makale
         "content_keep_days": 120,      # makale HTML dosyaları bu kadar gün saklanır (kayıt kalır)
         "update_scan_batch": 50,       # güncelleme taramasında bir seferde kontrol edilecek makale
+        "all_feed_slug": "tumu",       # tüm kategorileri tek RSS'te toplayan besleme: makale/<slug>/rss.xml ("" = kapalı)
+        "all_feed_items": 96,          # birleşik beslemedeki en yeni makale sayısı
     },
     "wikipedia": {
         "lang": "tr",

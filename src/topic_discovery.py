@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import random
 import re
+from datetime import datetime, timezone
 
 from .http_client import HttpError
 from .text_utils import norm_title
@@ -19,11 +20,29 @@ EXCLUDE_TITLE = re.compile(
     r"^\d{1,4}( yılı)?$|^(mö|ms)\s?\d+|^\d+\.? yüzyıl|\(anlam ayrımı\)", re.I)
 
 
+MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+
+def _fmt(text: str, now: datetime) -> str:
+    """{gun} ve {ay} yer tutucularını bugünün tarihiyle doldurur (başka süslü parantezlere dokunmaz)."""
+    return text.replace("{gun}", str(now.day)).replace("{ay}", MONTHS_TR[now.month - 1])
+
+
 def discover(wiki: WikipediaClient, category: dict, settings: dict, known: dict, rng: random.Random,
-             log=print) -> list[dict]:
+             log=print, now: datetime | None = None) -> list[dict]:
     """-> sıralı aday listesi [{title, pageid, length, source}]. known: {'pageids', 'norms', 'blocked_pageids'}"""
     cfg = settings["wikipedia"]
     pool: dict[str, str] = {}   # başlık -> kaynak
+    now = now or datetime.now(timezone.utc)
+
+    # "Tarihte bugün" türü kategoriler: bugünün gün sayfası (ör. "6 Aralık") ve ona bağlanan maddeler
+    for tpl in category.get("day_pages", []):
+        page = _fmt(tpl, now)
+        try:
+            for m in wiki.page_links(page):
+                pool.setdefault(m["title"], f"gün:{page}")
+        except (WikiError, HttpError, AttributeError) as e:
+            log(f"::warning::gün sayfası alınamadı ({page}): {e}")
 
     for cat in category.get("seed_categories", []):
         try:
@@ -32,7 +51,7 @@ def discover(wiki: WikipediaClient, category: dict, settings: dict, known: dict,
         except (WikiError, HttpError) as e:
             log(f"::warning::seed kategori alınamadı ({cat}): {e}")
 
-    queries = list(category["search_queries"])
+    queries = [_fmt(q, now) for q in category["search_queries"]]
     rng.shuffle(queries)
     for q in queries[: int(cfg["searches_per_category"])]:
         try:
