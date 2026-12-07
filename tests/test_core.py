@@ -593,7 +593,7 @@ class TestOffline(unittest.TestCase):
     def test_pipeline_runs_without_any_llm(self):
         class W(FakeWiki):
             def fetch_source(self, pid, person=False):
-                return dict(TestOffline().src(), pageid=pid, title=f"{VOC[pid % 40]} {VOC[pid // 40 % 40]} {VOC[pid // 1600 % 40]}", url=f"https://tr.wikipedia.org/?curid={pid}")
+                return dict(TestOffline().src(), pageid=pid, title=f"{VOC[pid % len(VOC)]} {VOC[pid // len(VOC) % len(VOC)]} {VOC[pid // len(VOC) ** 2 % len(VOC)]} {pid}", url=f"https://tr.wikipedia.org/?curid={pid}")
 
         with tempfile.TemporaryDirectory() as tmp:
             run = Run(offline.OfflinePool(), now=TestPipeline.NOW, site=TestPipeline.SITE, load_previous=lambda c: [],
