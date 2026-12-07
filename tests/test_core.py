@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
-from src import article, config, feed, http, llm
+from src import article, config, feed, http, llm, offline
 from src.pipeline import Run
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -446,6 +446,167 @@ class TestPipeline(Base):
             _, (report, empty) = self.run_once(tmp, self.NOW, BadPool())
             self.assertEqual(len(empty), 13)
             self.assertEqual(list(Path(tmp).rglob("*.xml")), [])
+
+
+class TestOffline(unittest.TestCase):
+    """Yapay zekâsız yerel derleme."""
+
+    @staticmethod
+    def wiki_text(sections=5, per=3):
+        def para(h, i):
+            return (f"{h} konusunun {i}. yönü, uzun yıllar boyunca araştırmacıların ilgisini çekmiş ve çeşitli çalışmalara konu olmuştur. "
+                    f"Bu dönemde yapılan gözlemler, {i} numaralı bulguların beklenenden daha geniş bir etkisi olduğunu göstermiştir. "
+                    f"Kaynaklarda anlatıldığına göre gelişmeler adım adım ilerlemiş ve her aşamada yeni sorular ortaya çıkmıştır. "
+                    f"Sonraki kuşaklar ise bu birikimi düzenleyerek daha anlaşılır bir bütün hâline getirmiştir.")
+        out = ["Deneme Konusu (Arapça: مثال; d. 1850), farklı toplumların yaşamını etkilemiş önemli bir kavramdır. "
+               "Kavram hem günlük hayatta hem de bilimsel tartışmalarda sıkça anılır ve birçok alanla ilişkilidir.", ""]
+        for n in range(sections):
+            h = f"Bölüm {chr(65 + n)}"
+            out += [f"== {h} ==", ""]
+            for i in range(per):
+                out += [para(h, i + 1), "", "Kısa satır", ""]
+        out += ["== Kaynakça ==", "Bu kaynak satırı yeterince uzundur ama atlanmalıdır, çünkü kaynakça bölümüdür."]
+        return "\n".join(out)
+
+    CAT = config.CATEGORIES[0]
+
+    def src(self, **kw):
+        return dict({"title": "Deneme", "url": "https://tr.wikipedia.org/wiki/Deneme", "text": self.wiki_text()}, **kw)
+
+    @staticmethod
+    def build(lead, heads, per=4, kids=None):
+        def para(h, i):
+            return (f"{h} konusunda {i}. gelişme, uzun yıllar boyunca araştırmacıların ilgisini çekmiş ve çeşitli çalışmalara konu olmuştur. "
+                    f"Bu dönemde yapılan gözlemler, {i} numaralı bulguların beklenenden daha geniş bir etkisi olduğunu göstermiştir. "
+                    f"Kaynaklarda anlatıldığına göre gelişmeler adım adım ilerlemiş ve her aşamada yeni sorular ortaya çıkmıştır. "
+                    f"Sonraki kuşaklar ise bu birikimi düzenleyerek daha anlaşılır bir bütün hâline getirmiştir.")
+        out = [lead, ""]
+        for h in heads:
+            out += [f"== {h} ==", ""] + sum(([para(h, i + 1), ""] for i in range(per)), [])
+            for k in (kids or {}).get(h, []):
+                out += [f"=== {k} ===", ""] + sum(([para(k, i + 1), ""] for i in range(per)), [])
+        return "\n".join(out)
+
+    def assert_hierarchy(self, art, cat=None):
+        kinds = [b[0] for b in art["blocks"]]
+        self.assertEqual(kinds[0], "p")                                  # giriş başlıksız
+        self.assertFalse({"h1", "h4", "h5", "h6"} & set(kinds))         # H1 yalnızca makale başlığı
+        self.assertGreaterEqual(kinds.count("h2"), 3)
+        seen_h2, heads = False, []
+        for i, b in enumerate(art["blocks"]):
+            if b[0] == "h2":
+                seen_h2 = True
+            if b[0] == "h3":
+                self.assertTrue(seen_h2)                                 # H3, H2'den önce gelmez
+            if b[0] in ("h2", "h3"):
+                self.assertEqual(art["blocks"][i + 1][0], "p")           # her başlığın altında içerik var
+                self.assertLessEqual(len(b[1]), 60)
+                heads.append(article.tr_lower(b[1]))
+        self.assertEqual(len(heads), len(set(heads)))                    # başlıklar birbirinden farklı
+        for i, k in enumerate(kinds):                                    # tek başına H3 (gereksiz alt başlık) yok
+            if k == "h2":
+                j = i + 1
+                n = 0
+                while j < len(kinds) and kinds[j] != "h2":
+                    n += kinds[j] == "h3"
+                    j += 1
+                self.assertIn(n, (0, 2, 3, 4))
+        if cat:
+            self.assertNotIn(article.tr_lower(cat["name"]), article.tr_lower(art["title"]))
+
+    def test_seo_titles_follow_hierarchy_and_style(self):
+        cases = [
+            ("Nikola Tesla", "Nikola Tesla (d. 10 Temmuz 1856 – ö. 7 Ocak 1943), Sırp asıllı mucit ve mühendistir. "
+             "Nikola Tesla alternatif akım çalışmalarıyla tanınır.", ["Erken yaşamı", "İcatları", "Ölümü", "Mirası"],
+             "Nikola Tesla'nın Hayatı ve İcatları"),
+            ("Göbeklitepe", "Göbeklitepe, Şanlıurfa'da bulunan tarih öncesi bir tören yeridir. Göbeklitepe en eski anıtsal "
+             "yapılardan biri sayılır.", ["Tarihçe", "Arkeolojik önemi", "Yapılar", "Koruma"],
+             "Göbeklitepe'nin Tarihi ve Arkeolojik Önemi"),
+            ("Safran", "Safran, çiğdem bitkisinin kurutulmuş stigmalarından elde edilen bir baharattır. Safran en pahalı "
+             "baharatlar arasındadır; safran üretimi emek ister. Safran ürünleri geniş kullanılır.",
+             ["Yetiştiriciliği", "Ekonomik önemi", "Kullanım alanları", "Sağlık etkileri"],
+             "Safranın Yetiştiriciliği ve Ekonomik Önemi"),
+        ]
+        for title, lead, heads, expected in cases:
+            art = offline.compose(self.CAT, self.src(title=title, text=self.build(lead, heads)), [])
+            self.assertEqual(art["title"], expected)
+            self.assertIn(article.tr_lower(art["keywords"][0]), article.tr_lower(art["desc"]))
+            self.assert_hierarchy(art, self.CAT)
+
+    def test_heading_cleanup_merges_duplicates_and_lone_subheadings(self):
+        lead = "Örnek Şehir, bir ülkenin önemli kentlerinden biridir. Örnek Şehir pek çok ziyaretçi çeker."
+        text = self.build(lead, ["Tarihçe", "Tarihçe", "Yapılar", "Nüfus"],
+                          kids={"Yapılar": ["Tek alt başlık"], "Nüfus": ["Genç nüfus", "Yaşlı nüfus", "Genç nüfus"]})
+        art = offline.compose(self.CAT, self.src(title="Örnek Şehir", text=text), [])
+        heads = [b[1] for b in art["blocks"] if b[0] in ("h2", "h3")]
+        self.assertNotIn("Tek Alt Başlık", heads)       # kardeşsiz H3 kaldırıldı
+        self.assertEqual(heads.count("Tarihçe"), 1)      # tekrar eden başlık birleştirildi
+        self.assertEqual(heads.count("Genç Nüfus"), 1)
+        self.assert_hierarchy(art, self.CAT)
+
+    def test_title_has_no_category_or_artificial_prefix(self):
+        for cat in config.CATEGORIES:
+            art = offline.compose(cat, self.src(title="Kısa"), [])
+            for bad in ("Kimdir", "Temel Bilgiler", "Hakkında", cat["name"]):
+                self.assertNotIn(bad, art["title"])
+
+    def test_genitive_suffix_harmony(self):
+        g = offline._genitive
+        self.assertEqual(g("Nikola Tesla", True), "Nikola Tesla'nın")
+        self.assertEqual(g("Devlet Bahçeli", True), "Devlet Bahçeli'nin")
+        self.assertEqual(g("Mustafa Kemal Atatürk", True), "Mustafa Kemal Atatürk'ün")
+        self.assertEqual(g("Safran", False), "Safranın")
+        self.assertEqual(g("Yaprak", False), "Yaprağın")
+
+    def test_compose_structure_and_limits(self):
+        art = offline.compose(self.CAT, self.src(), [])
+        kinds = [b[0] for b in art["blocks"]]
+        self.assertEqual(kinds[0], "p")
+        self.assertEqual(kinds.count("h2"), 5)
+        self.assertTrue(100 <= len(art["desc"]) <= 165 and 15 <= len(art["title"]) <= 65)
+        self.assertNotIn("Kaynakça", [b[1] for b in art["blocks"]])
+        self.assertNotIn("مثال", " ".join(b[1] for b in art["blocks"] if b[0] == "p"))
+        self.assertNotIn("Kısa satır", " ".join(b[1] for b in art["blocks"]))
+        n = sum(len(article.words(b[1])) for b in art["blocks"] if b[0] == "p")
+        self.assertTrue(config.MIN_WORDS <= n <= config.MAX_WORDS)
+        self.assertEqual(len(art["keywords"]), 2)
+        for b in art["blocks"]:
+            if b[0] == "p":
+                self.assertLessEqual(len(article.words(b[1])), 120)
+
+    def test_too_short_or_few_sections_rejected(self):
+        with self.assertRaises(article.ArticleError):
+            offline.compose(self.CAT, self.src(text=self.wiki_text(sections=5, per=1)), [])
+        with self.assertRaises(article.ArticleError):
+            offline.compose(self.CAT, self.src(text=self.wiki_text(sections=2, per=8)), [])
+
+    def test_duplicate_title_and_today_intro(self):
+        with self.assertRaises(article.ArticleError):
+            offline.compose(self.CAT, self.src(), ["Deneme'nin Hayatı ve Katkıları"])
+        art = offline.compose(self.CAT, self.src(today="Bugün 7 Aralık. Yıldönümü olayı: 1941 – Örnek bir olay"), [])
+        self.assertTrue(art["blocks"][0][1].startswith("Bugün 7 Aralık. Tarihte bugün: 1941"))
+
+    def test_long_section_count_capped(self):
+        art = offline.compose(self.CAT, self.src(text=self.wiki_text(sections=10, per=2)), [])
+        self.assertLessEqual([b[0] for b in art["blocks"]].count("h2"), 7)
+
+    def test_pipeline_runs_without_any_llm(self):
+        class W(FakeWiki):
+            def fetch_source(self, pid, person=False):
+                return dict(TestOffline().src(), pageid=pid, title=f"{VOC[pid % 40]} {VOC[pid // 40 % 40]} {VOC[pid // 1600 % 40]}", url=f"https://tr.wikipedia.org/?curid={pid}")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Run(offline.OfflinePool(), now=TestPipeline.NOW, site=TestPipeline.SITE, load_previous=lambda c: [],
+                      wiki_api=W(), rng=random.Random(3), writer=offline.compose)
+            report, empty = run.run(tmp)
+            self.assertEqual(empty, [])
+            files = list(Path(tmp).rglob("rss.xml"))
+            self.assertEqual(len(files), 13)
+            self.assertIn("CC BY-SA 4.0", files[0].read_text(encoding="utf-8"))
+
+    def test_main_without_keys_uses_offline_mode(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(llm.build_providers(), [])
 
 
 if __name__ == "__main__":
