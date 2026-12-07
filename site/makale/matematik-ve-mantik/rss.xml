@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Matematik ve Mantık | Wikipedia Premium RSS</title>
+    <link>https://auto.mifrm.workers.dev/makale/matematik-ve-mantik/</link>
+    <description>Matematik, mantık ve hesaplama üzerine anlaşılır makaleler.</description>
+    <language>tr</language>
+    <copyright>Makaleler Türkçe Vikipedi içeriğinden derlenmiştir; kaynak madde bağlantısı her makalede verilir. Vikipedi metni CC BY-SA 4.0 lisanslıdır.</copyright>
+    <lastBuildDate>Mon, 07 Dec 2026 11:00:50 GMT</lastBuildDate>
+    <ttl>720</ttl>
+    <generator>wikipedia-premium-rss</generator>
+    <atom:link href="https://auto.mifrm.workers.dev/makale/matematik-ve-mantik/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Matrisin Tarihi ve Uygulamaları</title>
+      <link>https://tr.wikipedia.org/wiki/Matris_(matematik)</link>
+      <description>Matematikte matris veya dizey, dikdörtgen bir sayılar tablosu veya daha genel bir açıklamayla, toplanabilir veya çarpılabilir soyut miktarlar tablosudur.</description>
+      <pubDate>Mon, 07 Dec 2026 11:00:44 GMT</pubDate>
+      <guid isPermaLink="false">wpr-171222-202612071100</guid>
+      <category>Matematik ve Mantık</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>Matris, Matris tarihi</dc:subject>
+      <content:encoded><![CDATA[<p>Matematikte matris veya dizey, dikdörtgen bir sayılar tablosu veya daha genel bir açıklamayla, toplanabilir veya çarpılabilir soyut miktarlar tablosudur. Dizeyler daha çok doğrusal denklemleri tanımlamak, doğrusal dönüşümlerde (lineer transformasyon) çarpanların takibi ve iki parametreye bağlı verilerin kaydedilmesi amacıyla kullanılırlar. Dizeylerin toplanabilir, çıkartılabilir, çarpılabilir, bölünebilir ve ayrıştırılabilir olmaları, doğrusal cebir ve dizey kuramının temel kavramı olmalarını sağlamıştır.</p>
+<p>Bir matristeki düz yatay sıraya satır dikey sıraya sütun adı verilir. Bir matris içinde dizili gösterilen sayılar öğe veya eleman olarak adlandırılır. Matrisin büyüklüğü satır ve sütun sayılarıyla ifade edilir. Yukarıdaki matrisler 4x3 (yani 4 satırlı 3 sütunlu) matrislerdir.</p>
+<h2>Satır ve Sütun Matris</h2>
+<p>Sadece bir satırdan oluşan matrislere satır matris, sadece bir sütundan oluşan matrislere ise sütun matris denir.</p>
+<p>Eğer bir matrisin boyutlarından biri 1 ise (yani ya satır sayısı 1 veya sütun sayısı 1 ise yani satır matrisi veya sütun matrisi ise) bu matris, bir yöney veya vektör veya Euclid-tipi vektör olarak da tanımlanır.</p>
+<h2>Cebirsel İşlemler</h2>
+<p>Matrisler için sayıyla çarpma ve matris çarpımı farklı kavramlardır.</p>
+<p>İki matrisin toplanabilmesi için satır ve sütün sayılarının eşit olması gerekir.</p>
+<p>Bir matris, bir sayıyla çarpılırsa her bileşeni o sayıyla çarpılır.</p>
+<p>AT matrisi A&#x27;nın satırlarını sütun yaparak elde edilir. Transpoz işlemi, matrisin ifade ettiği dönüşümün yönünü tersine çevirir.</p>
+<p>Matris çarpımı ancak özel bir halde mümkündür ve genelde herhangi iki matris için matris çarpımı işlemi yapılamaz.</p>
+<p>A·B matris çarpımı için A ön-çarpan ve B art-çarpan, B·A matris çarpımı için B ön-çarpan ve A art-çarpan olur. İki matris çarpımı notasyonla belirtilmekle beraber ya &quot;A·B&quot; ya &quot;B·A&quot; ya da hem &quot;A·B&quot; hem &quot;B·A&quot; geçerli olmayabilir.</p>
+<p>Matris çarpımı ancak ön-çarpan sütun sayısı ile art-çarpan satır sayısı birbirine eşitse mümkündür. Yani (p * j) boyutlu A matrisi ile (k * l) boyutlu B matrisinin çarpımı ancak &quot;j = k&quot; ise mümkün olur; yoksa geçerli değildir. Eğer matris çarpımı geçerli ise, ortaya çıkartılacak çarpım matrisi, ön-çarpan satır sayısı ve art-çarpan matris sütun sayısı boyutludur Yani eğer &quot;j = k&quot; ise, matris çarpımı sonucu matrisi (p * l) boyutludur.</p>
+<p>Sayısal bir örnek olarak, A matrisi (2 * 3) boyutlu ise ve B (3 * 4) boyutlu ise matris çarpımı (A·B), &quot;j = k&quot; (3 = 3) olduğu için geçerlidir ve matris çarpımı işlemi sonuç matrisi (2 * 4) boyutludur; ama B·A matris çarpımı işlemi geçerli değildir; çünkü &quot;j ≠ k&quot; (4 ≠ 2).</p>
+<p>Matris çarpımının algoritması şu şekildedir: İlk öğenin i&#x27;nci satırının bileşenleriyle, ikinci öğenin j&#x27;nci sütununun bileşenleri karşılıklı olarak çarpılıp toplanır ve sonuç dizeyin bileşeni olarak yazılır.</p>
+<p>biçimini alır. Bu şekilde düşünmek kâğıt üzerinde dizeyleri çarparken işe yarayabilir ve zaman kazandırır.</p>
+<p>burada sonuç dizeyin boyutları, toplanan dizeylerin doğrudan boyutları toplamı kadardır.</p>
+<p>Bu çarpım ilk öğenin her bileşenini ikinci öğeyle doğrudan çarpmayla tanımlanır.</p>
+<p>a11x1+a12x2+a13x3+a14x4=b1a21x1+a22x2+a23x3+a24x4=b2a31x1+a32x2+a33x3+a34x4=b3a41x1+a42x2+a43x3+a44x4=b4 .</p>
+<h2>Matematiksel Matris Kavramının Tarihsel Kaynağı</h2>
+<p>Doğrusal denklemler sistemlerinin çözülmesi için matris kavramlarının kullanılmasının çok uzun bir tarihi bulunmaktadır. Doğrusal denklemler sistemlerin ilk matris kullanarak açıklanıp çözülmesi, özellikle kare matrislerle ifade edilip determinant kullanımı dahil, MÖ.300 ile MS.200 arasında yazılmış olan Jiu Zhang Suan Shu (Matematik Sanatinda Dokuz Bölüm) adlı eserde bulunduğu anlaşılmıştır. Bu eserden Batı Avrupa matematikçileri hiç haberdar olmamışlardır.</p>
+<p>Bundan sonra matris kavramı 2000 yıl kadar sonra 1683&#x27;te &quot;Seki Kowa&quot; adlı Japon matematikçisi ve Batı Avrupa&#x27;da ilk defa 1693de Alman matematikçisi Leibniz tarafından ortaya atılmış ve ilk determinant kullanarak pratik çözüm olarak Cramer&#x27;in kuralı 1750&#x27;de Gabriel Cramer tarafından gösterilmiştir.</p>
+<p>Memoir on the theory of matrices (Matris teorisi hakkında bir not) adında eserle başlamıştır. Matris terimi isim olarak ilk defa J.J.Syvester adlı İngiliz matematikçisi tarafından kullanılmıştır. Bu matematikçi determinantları açıp sayısal değerlerini bulmak için sütun ve satırları silip gittikçe daha küçük determinant (minor) elde ederek bu sonuca bulma üzerinde uğraşı göstermiş ve sanki bir ana determinanttan gittikçe küçülen &quot;çocuk&quot; determinantların bulunmasından ilham alarak şimdi matris olarak adlandırdığımız kavrama Latince kökten mater (anne) sözcüğünden çıkardığı matrix adını vermiştir.</p>
+<h2>Uygulamalar</h2>
+<p>Hem matematikte hem de diğer bilimlerde matrislerin çok sayıda uygulaması vardır. Bazıları yalnızca bir matristeki bir dizi sayının kompakt temsilinden yararlanır. Örneğin, oyun teorisi ve ekonomi&#x27;de ödeme matrisi, oyuncuların belirli (sonlu) alternatifler arasından hangisini seçtiğine bağlı olarak iki oyuncu için getiriyi kodlar. Metin madenciliği ve otomatikleştirilmiş Tesarus derlemesi, çeşitli belgelerdeki belirli kelimelerin sıklıklarını izlemek için örneğin tf-idf gibi belge-terim matrislerini kullanır.</p>
+<p>aracılığıyla belirli gerçek 2&#x27;ye 2 matrislerle temsil edilebilir.</p>
+<p>Örneğin 2&#x27;ye 2 döndürme matrisleri, yukarıda gibi bazı mutlak değer 1 karmaşık sayısıyla çarpmayı gösterir. Genel olarak dördeyler ve Clifford cebirleri için de benzer bir yorum mümkündür.</p>
+<p>Hill cipher gibi eski şifreleme teknikleri de matrisleri kullandı. Ancak matrislerin doğrusal doğası nedeniyle bu kodların kırılması nispeten kolaydır.</p>
+<p>Bilgisayar grafikleri teorik kamera gözlemine karşılık gelen, üç boyutlu bir nesneyi iki boyutlu bir ekrana yansıtmak gibi görevleri gerçekleştirmede afin dönüş matrislerini kullanarak nesnelerin dönüşümlerini hesaplamada ve keskinleştirme, bulanıklaştırma, kenar algılama vb görüntü kıvrımlarını uygulamada nesneleri temsil için matrisleri kullanır. Polinom halkası üzerindeki matrisler, kontrol teorisi çalışmasında önemlidir.</p>
+<p>Kimya&#x27;da özellikle kuantum teorisi moleküler bağı ve spektroskopiyi anlatmak için kullanıldığından beri matrisler çeşitli şekillerde kullanılmaktadır. Hartree–Fock yönteminin moleküler orbital&#x27;lerini elde etmek için Roothaan denklemlerini çözmek için kullanılan örtüşme matrisi ve Fock matrisi kimyadaki bazı kullanım örnekleridir.</p>
+<h3>Grafik Teorisi</h3>
+<p>Bir sonlu grafiğin bitişik matrisi, grafik teorisi&#x27;nin temel kavramıdır. Grafiğin hangi köşelerinin bir kenarla bağlandığını kaydeder. Yalnızca iki farklı değer içeren matrislere (1 ve 0 sırasıyla &quot;evet&quot; ve &quot;hayır&quot; anlamına gelir) mantıksal matrisler denir.</p>
+<p>Mesafe matrisi kenarların mesafeleri hakkında bilgi içerir. Bu kavramlar, hiperlinkler ile bağlanan web sitelerine veya karayolu vb. ile bağlanan şehirlere uygulanabilir bu durumda (bağlantı ağı aşırı derecede yoğun olmadığı sürece) matrisler seyrek olma eğilimindedir yani sıfır olmayan birkaç giriş içerir. Bu nedenle özel uyarlanmış matris algoritmaları ağ teorisinde kullanılabilir.</p>
+<h3>Analiz ve Geometri</h3>
+<p>Fonksiyonun yerel büyüme davranışı hakkındaki bilgileri kodlar: x = (x1, ..., xn), kritik noktası verildiğinde, yani ƒ&#x27;in birinci kısmi türevlerinin ∂f/∂xi sıfır olduğu noktada Hesse matrisi pozitif tanımlıysa, fonksiyonun yerel bir minimumu vardır. İkinci dereceden programlama, matrislere bağlı olanlarla yakından ilişkili ikinci dereceden fonksiyonların global minimum veya maksimumlarını bulmak için kullanılabilir. (bkz. yukarıda)</p>
+<p>n &gt; m ise ve Jacobi matrisinin rankı maksimum değeri mye ulaşıyorsa, f bu noktada örtük fonksiyon teoremi ile yerel olarak tersinebilir.</p>
+<p>Kısmi diferansiyel denklemler, denklemin en yüksek mertebeden diferansiyel operatörlerinin katsayı matrisi dikkate alınarak sınıflandırılabilir. Eliptik kısmi diferansiyel denklemler için bu matris pozitif tanımlıdır ve söz konusu denklemin olası çözüm kümesi üzerinde belirleyici bir etkiye sahiptir.</p>
+<p>Sonlu elemanlar yöntemi, karmaşık fiziksel sistemleri simüle etmede yaygın olarak uygulanan, kısmi diferansiyel denklemleri çözmek için önemli bir sayısal yöntemdir. Parçaların yeterince ince bir ızgaraya göre seçildiği ve bunun da bir matris denklemi olarak yeniden şekillendirilebildiği parçalı lineer fonksiyonlarla bazı denklemlerin çözümüne yaklaşmaya çalışır.</p>
+<p><em>Bu yazı, Vikipedi’deki “Matris (matematik)” maddesinden derlenmiştir. Kaynak: <a href="https://tr.wikipedia.org/wiki/Matris_(matematik)">https://tr.wikipedia.org/wiki/Matris_(matematik)</a> (CC BY-SA 4.0 lisansıyla)</em></p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>
