@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Matematik ve Mantık | Wikipedia Premium RSS</title>
+    <link>https://auto.mifrm.workers.dev/makale/matematik-ve-mantik/</link>
+    <description>Matematik, mantık ve hesaplama üzerine anlaşılır makaleler.</description>
+    <language>tr</language>
+    <copyright>Makaleler Türkçe Vikipedi içeriğinden derlenmiştir; kaynak madde bağlantısı her makalede verilir. Vikipedi metni CC BY-SA 4.0 lisanslıdır.</copyright>
+    <lastBuildDate>Mon, 07 Dec 2026 11:41:01 GMT</lastBuildDate>
+    <ttl>720</ttl>
+    <generator>wikipedia-premium-rss</generator>
+    <atom:link href="https://auto.mifrm.workers.dev/makale/matematik-ve-mantik/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Matematiksel Mantığın Tarihi ve Önemi</title>
+      <link>https://tr.wikipedia.org/wiki/Matematiksel_mant%C4%B1k</link>
+      <description>Matematiksel mantık, biçimsel mantığın matematiğe uygulanmasıyla ilgilenen bir matematik dalıdır. Metamatematik, matematiğin temelleri ve kuramsal…</description>
+      <pubDate>Mon, 07 Dec 2026 11:40:55 GMT</pubDate>
+      <guid isPermaLink="false">wpr-6183-202612071141</guid>
+      <category>Matematik ve Mantık</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>Matematiksel Mantık, Matematiksel Mantık tarihi</dc:subject>
+      <content:encoded><![CDATA[<p>Matematiksel mantık, biçimsel mantığın matematiğe uygulanmasıyla ilgilenen bir matematik dalıdır. Metamatematik, matematiğin temelleri ve kuramsal bilgisayar bilimi alanlarıyla yakınlık gösterir. Matematiksel mantığın temel konuları biçimsel sistemlerin ifade gücünün ve biçimsel ispat sistemlerinin tümdengelim gücünün belirlenmesidir.</p>
+<div align="center" style="text-align:center;margin:1.5em 0"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Internet_map_1024.jpg?utm_source=tr.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Partial map of the Internet based on the January 15, 2005 data found on opte.org . Each line is drawn between two nodes, representing two…" width="1920" height="1920" loading="lazy" style="display:block;margin:0 auto;max-width:100%;height:auto"><small style="display:block;text-align:center">Partial map of the Internet based on the January 15, 2005 data found on opte.org . Each line is drawn between two nodes, representing two…<br>Görsel: <a href="https://commons.wikimedia.org/wiki/File:Internet_map_1024.jpg">The Opte Project / CC BY 2.5 / Vikimedya Commons</a></small></div>
+<p>Matematiksel mantık kümeler kuramı, model kuramı, hesaplanabilirlik kuramı ve tanıtlama kuramı alanlarına ayrılır. Bu alanlar mantığın, özellikle birinci dereceden mantık ve tanımlanabilir küme konularındaki, temel sonuçlarını paylaşır.</p>
+<h2>Tarihçe</h2>
+<p>Çağdaş mantığın ve çağdaş felsefenin kurucusu Alman mantıkçısı Gottlob Frege, &quot;Matematik mantığın uygulama alanıdır.&quot; görüşünden hareketle matematiğin, mantığın aksiyomatik sistemi üzerine kurulabileceğini düşünmüştür. Bu düşünceden hareket ederek aritmetiğin temelleri konusundaki felsefi çalışmaları için bir mantık sistemi geliştirmişti.</p>
+<p>Daha sonra, Frege&#x27;nin çalışmalarına dayanarak, Bertrand Russell ve Alfred North Whitehead 1910-1913 yılları arasında Principia Mathematica adını verdikleri eserde matematiği mantığa indirgeyerek formel bir sistem haline getirmeye çalıştılar. Fakat matematiğin formel hale getirilemeyeceğini Kurt Gödel 1933&#x27;te yayınladığı bir kitabındaki (Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme) meşhur teoremiyle gösterdi.</p>
+<p>John Alan Robinson, 1967&#x27;de çözülüm teorem ispatlama yöntemini geliştirdi. Bu yöntem 1972&#x27;de A. Colmaurer tarafından ilk mantık programlama dilinin (Prolog) geliştirilmesine yol açtı. Bu dil 1975&#x27;te D. Warren tarafından “Warren Abstract Machine” (WAM) olarak uygulandı. Kişisel bilgisayarlar üzerinde ilk uygulamalar 1980&#x27;lerde ortaya çıktı.</p>
+<h2>Önermeler Mantığı</h2>
+<p>Formel mantığın tanımlanmamış terimleri olarak, basit önerme (P) ve mantık bağlaçları (değil, ve, veya, eğer-ise, eğer ve ancak-ise) gösterilebilir.</p>
+<p>Tanımlanan terimlere örnek olarak bileşik önerme kavramını gösterilebilir. Aslında yukarıda verilen mantıksal bağlaçlar bir tek mantıksal bağlaç yardımıyla tanımlanabilir.</p>
+<p>Mantıksal bağlaçlar kullanarak basit önermelerden başka önermeler kurulabilir ki bunlara “bileşik önermeler” denir. Önerme matematikte kesin bir hüküm bildiren ifadelere denir.</p>
+<p>Bir önerme “değil” eki ile karşıt ifadeye çevrilebilir; buna olumsuzunu alma denir.</p>
+<p>Bir hafta 7 gün&#x27;dür. Bir hafta 7 gün değildir. Olumsuz olacak harfin önüne - ifadesi eklenir.</p>
+<p>İki veya daha fazla önermeden &quot;ve, veya, ise&quot; mantıksal bağlaçlarını kullanarak bileşik önermeler kurulabilir. Örnek olarak: “Bugün hava açık ve sıcak” cümlesini verebilir. Doğal dilde bazen “fakat” bağlacını da kullanıyoruz.</p>
+<p>&#x27;Örnek&#x27;: “bugün gemiler 9&#x27;da veya 10&#x27;da sefer yapacak.”</p>
+<p>İki veya daha fazla basit önermeden “veya” (ya da) mantıksal bağını kullanarak bileşik önermeler kurulabilir.</p>
+<p>Örnek: “Bugün Arçelik veya Tedaş&#x27;tan ziyaretçiler gelecek.”</p>
+<p>Aynı şekilde, iki veya daha fazla sayıda önermeden (eğer-ise) bağını kullanarak şartlı önermeler kurulabilir.</p>
+<p>Bazen “eğer-ise” bağı yerine doğal dilde “gerektirir” bağını da kullanabiliyoruz.</p>
+<p>Örnek: “Yağmurun yağıyor olması havanın bulutlu olmasını gerektirir.”</p>
+<h3>Ancak ve Ancak</h3>
+<p>Yine, “eğer ve ancak-ise” bağını kullanarak birden fazla önermeden çift şartlı önermeler kurulabilir. Bu tür önermeler doğal dilde daha az kullanılmasına rağmen, fizik ve matematikte sık sık kullanılmaktadır.</p>
+<p>Örnek: “Eğer ve ancak çalışanlar ücretlerde aşırı artış talep ederlerse enflasyon düşmez.”</p>
+<p>Aynı cümle şu şekilde de ifade edilebilir: “Eğer, çalışanlar ücretlerde aşırı artış talep ederlerse enflasyon düşmez ve eğer enflasyon düşmezse çalışanlar ücretlerde aşırı artış talep ederler.”</p>
+<p>Cebirde olduğu gibi, sembolik veya matematiksel mantıkta da, önermeler yerine önermesel değişkenler kullanılır (P, Q, R, S, T harfleri gibi).</p>
+<p>Örnek: &quot;Eğer sendika veya fabrika yöneticileri inada devam ederlerse, grev ancak ve ancak hükûmet bir kararname çıkarır ve fabrikaya polis göndermezse önlenir.&quot;</p>
+<p>=&gt; ise bu şekilde de gösterilir &lt;=&gt; ancak ve ancak bu şekilde de gösterilir.</p>
+<h3>Doğruluk Cetvelleri</h3>
+<p>Mantıkta önermeler doğru ya da yanlış olabilir, fakat hem doğru hem yanlış olamaz. Bir önermeye yüklenen bu doğru ve yanlış yüklemlerine onun doğruluk değeri denir.</p>
+<p>“Değil” sözcüğünün anlamından hareketle, eğer bir P önermesi doğru ise onun değillemesi, yani ¬P yanlıştır ve bunun tersi. Mesela, P önermesi “Ay dünyanın uydusudur” cümlesi yerine geçiyorsa, bunun değillemesi olan ¬P yanlıştır.</p>
+<p>Genel, kural olarak iki veya daha fazla önermenin birleşimi, ancak birleşen bütün önermelerin doğru olması halinde doğrudur. Mesela, “3 asal sayıdır ve 2+2=5&#x27;tir” yanlış bir bileşik önermedir.</p>
+<p>Yine kural olarak, ayrık önermelerin doğru olabilmesi için bileşenlerden birinin doğru olması yeterlidir. Ayrık önermeler ancak bunları meydana getiren bileşenlerin hepsinin birden yanlış olduğu halde yanlış sayılır.</p>
+<p>Bir önermesel formülün (veya bileşik önermenin) doğruluk cetvelindeki son değerlendirme sütunundaki bütün değerler “doğru” çıkıyorsa, bu önermesel formüle “totoloji” denir.</p>
+<p>Bir önermesel formülün (veya bileşik önermenin) doğruluk cetvelindeki son değerlendirme sütunundaki bütün değerler “yanlış” çıkıyorsa bu önermesel formüle “çelişki” denir.</p>
+<p>Bir önermesel formülün (veya bileşik önermenin) doğruluk cetvelindeki son değerlendirme sütunundaki değerlerden bazıları “doğru” bazıları “yanlış” çıkıyorsa bu önermesel formüle “bazen doğru” denir.</p>
+<p>Bir bileşik önermeye “ve” ekiyle başka bir önerme eklendiği zaman bir çelişki ortaya çıkmıyorsa, eklenen önerme öncekiyle tutarlıdır denir.</p>
+<p>Bir bileşik önermeyi yanlış yapan şartların sayısının bütün şartların sayısına oranı ne kadar büyükse, o önermenin mantıksal içeriği o kadar fazladır. Çelişkinin mantıksal içeriğinden bahsedilemez (çünkü yoktur.).(--&gt;bu durumda çelişki için mantıksal içerik 1/1 olması beklenir. buna göre ilk cümle ile bahsedilen tanım tersi olarak düşünülmesi gerekmektedir =&gt;düzeltmedir, şayet hata yok ise siliniz?)</p>
+<h2>Yüklemler Mantığı</h2>
+<p>Önermeler mantığının türetim kuralları matematik için yeterli olmadığı gibi gündelik dil için de yeterli değildir. Mesela, klasik mantıkta &quot;Her asal sayı bir doğal sayıdır&quot; ve &quot;3 asal sayıdır&quot; öncüllerinden, &quot;3 doğal sayıdır&quot; sonucunu çıkarabiliyoruz. Fakat bu akıl yürütmenin doğruluğu, önermeler mantığının kuralları çerçevesi içinde kanıtlanamaz. Bunun nedeni de şudur: Önermeler mantığı bileşik önermeler içindeki basit önermeler arasındaki mantıksal bağlaçlara ve basit önermelerin doğruluk değerlerine göre bileşik önermelerin doğruluklarını inceler. Diğer bir deyişle, önermeler mantığı bir önermeyi birçok maksat için yeterli ayrıntıda analiz etmez.</p>
+<p>İşte, terimler, yüklemler ve niceleyiciler diye isimlendireceğimiz mantıksal kavramlar yardımıyla gündelik dili ve matematiğin dilini büyük ölçüde sembolize edebiliriz.</p>
+<p>Yüklemler mantığında da aynı matematikte olduğu gibi, sabitler ve değişkenler kullanılır. Biraz önce bahsedilen &quot;terimleri&quot; iki sınıfa ayırabiliriz: Bireysel değişkenler, bireysel sabitler. Bireysel sabitlere örnek olarak birey olduğunu bildiğimiz varlıkları sayabiliriz: “Gökhan”, “Tekir”, “gül” gibi. Bunlar yerine de “insan”, “hayvan”, “bitki” kavramlarının çerçeveleri içinde olmak üzere x, y, z, değişken sembollerini kullanabiliyoruz.</p>
+<p>...cümleleri içinde &quot;7&quot;, &quot;Elma&quot;, &quot;Miranda&quot;, &quot;Neptün&quot; ve &quot;demir&quot; bireysel sabitler, “asal sayı, “meyve”, “uydu” ve “sert metal” de yüklemsel sabitlerdir.</p>
+<p>Yüklemsel ifadelerde yüklemler yukarıdaki örneklerde görüldüğü gibi bir veya iki terimli (veya argümanlı) olabildiği gibi, daha fazla sayıda argüman da içerebilirler. Mesela: “Beril, Akın ve Şebnem&#x27;nin önünde oturuyor” dediğimiz zaman, burada “önünde oturuyor” ifadesini yüklem olarak; Beril, Akın ve Şebnem isimlerini de bireysel sabitler olarak almış oluyoruz.</p>
+<p>c) Hiçbir şey A yüklemine (özelliğine) sahip değildir.</p>
+<p>d) Bazı şeyler A yüklemine (özelliğine) sahip değildir.</p>
+<p>Burada görüldüğü gibi, d, a&#x27;nın karşıtı (değillemesi), c de b&#x27;nin karşıtıdır. Şu halde, ∃xA(x) yerine ¬∀x¬A(x) kullanabiliriz, çünkü bunlar mantıksal olarak özdeştir, aynı şekilde ∀xA(x) yerine ¬∃x¬A(x) ifadesini kullanabiliriz.</p>
+<p>∀x¬asal(x) ise “hiçbir sayı asal değildir” anlamına gelir.</p>
+<h2>Çok Çözülüm Teorem İspatlama</h2>
+<p>Bu yöntemin kullanılabilmesi için, P1, ..., Pn önermelerinin, eşdeğerlik dönüşümleri kullanılarak “birleşimli normal biçim” denilen bir biçime getirilmesi gerekir. Bu biçim sadece “değil”, “ve” ve “veya” mantıksal bağlaçlarını içerir.</p>
+<p>Bu örnekte P→Q şartlı önermesi yerine, eşdeğeri ¬P∨Q konulmuştur ki bu, P→Q önermesinin normal biçimidir.</p>
+<p>Çözülüm teorem ispatlama yöntemi, yüklemler mantığının teorem ispatlama problemlerinde de uygulanmaktadır. Yüklemler mantığında teorem ispatı sırasında bireysel sabitlerin değişkenlerin yerine konulmasına “birleştirme” denilir.</p>
+<h2>Bulanık Mantık</h2>
+<p>Bulanık mantık 1960&#x27;ların ortalarında Lotfi Zadeh tarafından iki değerli mantık ve olasılık teorisine alternatif olarak geliştirilmiştir. Bulanık mantıkçılara göre iki değerli mantık ve kümeler teorisi daha genel çok değerli bir teorinin özel halidir. Zadeh (1965) bulanık kümeleri ve bulanık mantığı şu şekilde tanımlamaktadır: &quot;Bulanık sistemlerde temel düşünce bulanık mantıkta doğruluk değerleri (veya bulanık kümelerde üyelik değerleri) 0 ile 1 arasında değişen değerlerdir ki burada 0 mutlak yanlış, 1 de mutlak doğru olmaktadır.&quot;</p>
+<p>Doğal dilde kullandığımız birçok cümlede “az”, “çok”, “orta” gibi kalitatif niceleyiciler kullanıyoruz. Bu tür cümleleri bulanık mantığın gösterimi ile ifadelendirmek daha kolay olmaktadır. Bulanık mantıkta “Ahmet yaşlıdır” ve “Bugün hava sıcaktır” cümlelerindeki “yaşlı” ve “sıcak” ifadelerine iki değerli mantıktaki gibi “doğru” veya&quot; yanlış&quot; yerine 0 ile 1 arasında değer verilebilmektedir.</p>
+<p>X, elemanları x&#x27;ler olan bir nesneler kümesi olsun, yani X = (x). X&#x27;in içinde bir A bulanık kümesi bir üyelik fonksiyonu mA(x) ile karakterize edilir. Bu fonksiyon X içindeki her nesneyi, 0 ile 1 arasındaki bir reel sayıya [0,1] tekabül ettirir. Yukarıdaki örnekte A, yaşlı insanlar kümesi olabilir. Ahmet de X insanlar genel kümesinin bir üyesi olarak yaşlı insanlardan biri olabilir ki A&#x27;daki üyelik derecesine göre üyelik değeri [0,1] reel sayılar aralığında yer alır.</p>
+<p>Eğer X&#x27;in bütün x&#x27;leri için mC(x) = MAX[mA(x), mB(x)] ise, C, A ve B&#x27;nin birleşimidir.</p>
+<p>Eğer X&#x27;in bütün x&#x27;leri için mC(x) = MIN[mA(x), mB(x)] ise, C, A ve B&#x27;nin arakesitidir.</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>
