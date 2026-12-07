@@ -149,8 +149,15 @@ class Run:
                 if art:
                     with self.lock:
                         self.titles.append(art["title"])
+                    images = []
+                    fetch_images = getattr(self.wiki, "fetch_images", None)
+                    if fetch_images:  # görsel bulunamazsa ya da hata olursa makale görselsiz yayınlanır
+                        try:
+                            images = fetch_images(src["pageid"])
+                        except Exception as e:
+                            log(f"[{cat['slug']}] görseller alınamadı ({type(e).__name__}); görselsiz devam")
                     return {"title": art["title"], "link": src["url"], "desc": art["desc"],
-                            "html": article.to_html(art["blocks"], src, config.ATTRIBUTION),
+                            "html": article.to_html(art["blocks"], src, config.ATTRIBUTION, images),
                             "pub": self.now - timedelta(seconds=index),
                             "guid": f"wpr-{src['pageid']}-{self.now:%Y%m%d%H%M}",
                             "keywords": art["keywords"]}

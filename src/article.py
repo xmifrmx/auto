@@ -235,13 +235,45 @@ def validate(raw, src, existing_titles=()):
     return {"title": title, "desc": meta, "keywords": kws, "blocks": blocks}
 
 
-def to_html(blocks, src, attribution=True):
+def _figure(img, title):
+    alt = html.escape(img.get("desc") or title, quote=True)
+    cap = html.escape(img.get("desc") or title)
+    credit = " / ".join(x for x in (img.get("artist"), img.get("license"), "Vikimedya Commons") if x)
+    page = html.escape(img["page"], quote=True)
+    return ('<div align="center" style="text-align:center;margin:1.5em 0">'
+            f'<img src="{html.escape(img["url"], quote=True)}" alt="{alt}" width="{int(img["width"])}" '
+            f'height="{int(img["height"])}" loading="lazy" '
+            'style="display:block;margin:0 auto;max-width:100%;height:auto">'
+            f'<small style="display:block;text-align:center">{cap}<br>Görsel: '
+            f'<a href="{page}">{html.escape(credit)}</a></small></div>')
+
+
+def _place_images(blocks, images):
+    """Görselleri paragraflar arasına eşit aralıkla yerleştirir; ilki girişin hemen ardından gelir.
+    Döndürür: {blok_indeksi: [görsel, ...]} (görsel, o bloktan SONRA eklenir)."""
+    para_idx = [i for i, (k, _) in enumerate(blocks) if k == "p"]
+    if not images or not para_idx:
+        return {}
+    n = min(len(images), len(para_idx))
+    slots = {}
+    for j in range(n):
+        p = 0 if j == 0 else min(int((j + 0.5) * len(para_idx) / n), len(para_idx) - 1)
+        while p in slots and p < len(para_idx) - 1:
+            p += 1
+        slots[p] = images[j]
+    return {para_idx[p]: img for p, img in slots.items()}
+
+
+def to_html(blocks, src, attribution=True, images=None):
+    after = _place_images(blocks, images or [])
     out = []
-    for kind, val in blocks:
+    for idx, (kind, val) in enumerate(blocks):
         if kind == "ul":
             out.append("<ul>" + "".join(f"<li>{html.escape(i)}</li>" for i in val) + "</ul>")
         else:
             out.append(f"<{kind}>{html.escape(val)}</{kind}>")
+        if idx in after:
+            out.append(_figure(after[idx], src["title"]))
     if attribution:
         url = html.escape(src["url"], quote=True)
         out.append(f"<p><em>Bu yazı, Vikipedi’deki “{html.escape(src['title'])}” maddesinden derlenmiştir. "

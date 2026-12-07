@@ -1,4 +1,5 @@
 """Türkçe Vikipedi'den konu ve kaynak metin toplama (yalnızca okuma, hiçbir şey saklanmaz)."""
+import html
 import random
 import re
 
@@ -85,3 +86,76 @@ def today_events(date):
         if m:
             events.append((int(m.group(1)), m.group(2).strip()))
     return events
+
+
+# ---------- görseller ----------
+IMG_WIDTH = 1920          # istenen küçük resim genişliği (orijinal daha küçükse orijinali verilir)
+IMG_MAX = 8               # bir makaleye en çok bu kadar görsel
+IMG_MIN_W, IMG_MIN_H = 800, 500   # bundan küçük görseller (simge, logo, küçük resim) alınmaz
+_IMG_EXT = (".jpg", ".jpeg", ".png", ".webp")
+_IMG_BAD_NAME = re.compile(r"(flag|bayrak|logo|icon|simge|symbol|signature|imza|stub|ambox|question[_ ]book|"
+                           r"commons-|wiki(?:pedia|media|data)|edit-|crystal|nuvola|padlock|folder|"
+                           r"portal|increase|decrease|steady|red[_ ]pog|green[_ ]pog|disambig)", re.I)
+
+
+def _plain(s, limit=140):
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = html.unescape(re.sub(r"\s+", " ", s)).strip()
+    return (s[:limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:-") + "…") if len(s) > limit else s
+
+
+def pick_images(order, pages, limit=IMG_MAX):
+    """order: makaledeki görsel dosya adları (görünme sırasıyla); pages: API'nin 'pages' listesi.
+    Yalnızca özgür lisanslı, yeterince büyük ve makul oranlı JPEG/PNG/WebP görselleri sırayla döndürür."""
+    by_name = {}
+    for p in pages:
+        title = p.get("title", "")
+        if ":" in title:
+            by_name[title.split(":", 1)[1].replace(" ", "_")] = p
+    out = []
+    for name in order:
+        p = by_name.get(name.replace(" ", "_"))
+        ii = (p or {}).get("imageinfo") or []
+        if not ii:
+            continue
+        ii = ii[0]
+        meta = ii.get("extmetadata") or {}
+        val = lambda k: ((meta.get(k) or {}).get("value") or "")
+        lic = _plain(val("LicenseShortName"), 40)
+        if not lic or re.search(r"fair|non[- ]?free|copyright(?:ed)? (?:by|\()", lic, re.I):
+            continue
+        if val("NonFree").strip().lower() in ("true", "1", "yes"):
+            continue
+        w, h = ii.get("width") or 0, ii.get("height") or 0
+        if (ii.get("mime") or "") not in ("image/jpeg", "image/png", "image/webp"):
+            continue
+        if w < IMG_MIN_W or h < IMG_MIN_H or not 0.4 <= w / h <= 3.5:
+            continue
+        url = ii.get("thumburl") or ii.get("url") or ""
+        if not url.startswith("https://") or not ii.get("descriptionurl", "").startswith("https://"):
+            continue
+        tw, th = ii.get("thumbwidth") or w, ii.get("thumbheight") or h
+        out.append({"url": url, "width": tw, "height": th, "page": ii["descriptionurl"],
+                    "artist": _plain(val("Artist"), 60), "license": lic,
+                    "desc": _plain(val("ImageDescription"), 140)})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def fetch_images(pageid, limit=IMG_MAX):
+    """Maddedeki özgür görselleri makale sırasıyla getirir. Hata olursa çağıran taraf boş liste kullanır."""
+    data = _api({"action": "parse", "pageid": pageid, "prop": "images"})
+    seen, order = set(), []
+    for n in (data.get("parse") or {}).get("images", []):
+        if n in seen or "|" in n or not n.lower().endswith(_IMG_EXT) or _IMG_BAD_NAME.search(n):
+            continue
+        seen.add(n)
+        order.append(n)
+    order = order[:40]
+    if not order:
+        return []
+    info = _api({"action": "query", "titles": "|".join("File:" + n for n in order), "prop": "imageinfo",
+                 "iiprop": "url|size|mime|extmetadata", "iiurlwidth": IMG_WIDTH, "redirects": 1,
+                 "iiextmetadatafilter": "LicenseShortName|Artist|ImageDescription|NonFree"})
+    return pick_images(order, info.get("query", {}).get("pages", []), limit)
