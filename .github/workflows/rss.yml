@@ -9,7 +9,6 @@ permissions:
   contents: read
   pages: write        # GitHub Pages'e dağıtım
   id-token: write     # Pages dağıtım doğrulaması
-  models: read        # GitHub Models (ücretsiz) için yerleşik GITHUB_TOKEN yetkisi
   actions: write      # zamanlanmış çalışmanın 60 gün hareketsizlikte kapanmasını önleyen adım
 
 concurrency:
@@ -31,8 +30,10 @@ jobs:
 
       - name: Makaleleri üret ve RSS dosyalarını oluştur
         env:
-          # Harici anahtar gerekmez: yerleşik token ile GitHub Models (ücretsiz)
-          GITHUB_MODELS_TOKEN: ${{ github.token }}
+          # Settings → Secrets and variables → Actions → Secrets: en az GEMINI_API_KEY tanımlayın
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           SITE_URL: ${{ vars.SITE_URL }}   # isteğe bağlı: özel alan adı
         run: python3 -m src
 
