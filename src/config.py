@@ -12,16 +12,16 @@ LICENSE_TEXT = ("Makaleler Türkçe Vikipedi içeriğinden derlenmiştir; "
 
 # Üretim sınırları
 FEED_AGE_HOURS = 36        # yeni makale varsa bundan eski öğeler akıştan çıkar
-MIN_WORDS, MAX_WORDS = 700, 2200
+MIN_WORDS, MAX_WORDS = 1200, 10 ** 9   # üst sınır fiilen yok: madde ne kadar uzunsa makale de o kadar uzun olur
 SOURCE_CHARS = 9000        # modele verilen kaynak metin üst sınırı (ücretsiz TPM kotaları için)
 WORKERS = 3
 TOPIC_TRIES = 2            # bir makale için denenecek en çok konu
 OFFLINE_TOPIC_TRIES = 8    # yerel (LLM'siz) modda yetersiz maddeler elendiği için daha çok konu denenir
-OFFLINE_SOURCE_CHARS = 16000  # yerel modda alınacak en çok kaynak metin
+OFFLINE_SOURCE_CHARS = 10 ** 9  # yerel modda kaynak metin kırpılmaz (sınırsız)
 LLM_TRIES = 3              # bir konu için en çok üretim denemesi
 MAX_LLM_CALLS = 90         # tek çalışmadaki toplam model isteği üst sınırı
 RUN_DEADLINE_SECONDS = 20 * 60  # bu süreden sonra yeni üretim başlatılmaz
-ATTRIBUTION = False         # makale sonuna Vikipedi kaynak notu eklenir
+ATTRIBUTION = True         # makale sonuna Vikipedi kaynak notu eklenir
 
 _TR_MAP = str.maketrans("çğıöşüÇĞİÖŞÜâîûÂÎÛ", "cgiosuCGIOSUaiuAIU")
 

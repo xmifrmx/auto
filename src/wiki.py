@@ -21,7 +21,7 @@ def _api(params):
 def find_candidates(cat, rng=None, per_seed=20):
     """Kategorinin tohum sözcüklerinden 3'ünü rastgele aratır; uygun büyüklükteki maddeleri döndürür."""
     rng = rng or random
-    min_words = 800 if cat["person"] else 1200
+    min_words = 1500 if cat["person"] else 2000
     out, seen = [], set()
     for seed in rng.sample(cat["seeds"], k=min(3, len(cat["seeds"]))):
         data = _api({"action": "query", "list": "search", "srsearch": seed, "srnamespace": 0,
@@ -36,7 +36,7 @@ def find_candidates(cat, rng=None, per_seed=20):
     return out
 
 
-def search_pages(query, min_words=600, limit=5):
+def search_pages(query, min_words=1500, limit=5):
     data = _api({"action": "query", "list": "search", "srsearch": query, "srnamespace": 0,
                  "srlimit": limit, "srprop": "wordcount"})
     return [{"pageid": h["pageid"], "title": h["title"]} for h in data.get("query", {}).get("search", [])
@@ -57,7 +57,7 @@ def fetch_source(pageid, person=False):
     if m:
         text = text[:m.start()]
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
-    if len(text) < 3000:
+    if len(text) < 8000:
         return None
     if person and not _PERSON.search(text[:500]):
         return None

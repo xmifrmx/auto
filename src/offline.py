@@ -18,7 +18,7 @@ _PAREN = re.compile(r"\s*\([^()]*\)")
 _SENT_SPLIT = re.compile(r"(?<=[.!?…])\s+(?=[A-ZÇĞİÖŞÜ0-9\"“‘'])")
 _END = re.compile(r"[.!?…\"”’»)]$")
 MAX_PARA_WORDS = 80
-MAX_H2 = 7
+MAX_H2 = 10 ** 6  # bölüm sayısı sınırsız: maddenin tüm bölümleri korunur
 MAX_H3_PER_H2 = 4
 MIN_SECTION_WORDS = 40   # bundan kısa H2, öncekine katılır
 MIN_SUB_WORDS = 50       # bundan kısa H3 başlık almaz
