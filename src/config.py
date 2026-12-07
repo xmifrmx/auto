@@ -21,7 +21,7 @@ OFFLINE_SOURCE_CHARS = 16000  # yerel modda alınacak en çok kaynak metin
 LLM_TRIES = 3              # bir konu için en çok üretim denemesi
 MAX_LLM_CALLS = 90         # tek çalışmadaki toplam model isteği üst sınırı
 RUN_DEADLINE_SECONDS = 20 * 60  # bu süreden sonra yeni üretim başlatılmaz
-ATTRIBUTION = True         # makale sonuna Vikipedi kaynak notu eklenir
+ATTRIBUTION = False         # makale sonuna Vikipedi kaynak notu eklenir
 
 _TR_MAP = str.maketrans("çğıöşüÇĞİÖŞÜâîûÂÎÛ", "cgiosuCGIOSUaiuAIU")
 
