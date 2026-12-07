@@ -93,6 +93,7 @@ def settings(**over):
     s["wikipedia"]["min_source_chars"] = 1500
     s["wikipedia"]["min_page_bytes"] = 1000
     s["http"]["pause"] = 0
+    s["schedule"]["all_feed_slug"] = ""      # birleşik besleme yalnızca kendi testlerinde açılır
     for k, v in over.items():
         sec, key = k.split("__")
         s[sec][key] = v

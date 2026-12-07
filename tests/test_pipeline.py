@@ -96,8 +96,9 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(root.find("channel").find("{%s}link" % R.NS["atom"]).get("href"),
                          f"https://ahmet.github.io/film-rss/makale/{CAT}/rss.xml")
         self.assertEqual(root.find("channel/item/guid").text, a["guid"])
-        # diğer kategorilerde boş RSS yok; public içinde yalnızca RSS var
-        self.assertEqual(sorted(os.listdir(os.path.join(self.root, "public", "makale"))), [CAT])
+        # diğer kategorilerde boş RSS yok; public içinde yalnızca RSS var (kategori beslemesi + tüm kategorileri toplayan "tumu")
+        self.assertEqual(sorted(os.listdir(os.path.join(self.root, "public", "makale"))), sorted([CAT, "tumu"]))
+        self.assertEqual(R.validate_feed(read(os.path.join(self.root, "public", "makale", "tumu", "rss.xml")), expect_items=1), [])
         self.assertFalse(os.path.exists(os.path.join(self.root, "public", "index.html")))
         self.assertEqual(self.load("failed_jobs.json")["jobs"], [])
 
@@ -427,7 +428,11 @@ class ConfigTests(unittest.TestCase):
         required = """bilim teknoloji uzay-astronomi tarih antik-uygarliklar arkeoloji cografya doga hayvanlar insanlik-tarihi buluslar
                       muhendislik mimari kultur-sanat mitoloji biyografiler cografi-kesifler tarihi-yapilar dunya-mirasi bilimsel-kesifler
                       onemli-olaylar ilginc-tarihsel-gercekler ruya-tabirleri""".split()
-        self.assertEqual(sorted(slugs), sorted(required))
+        self.assertTrue(set(required) <= set(slugs))           # çekirdek 23 kategori korunur; yenileri eklenebilir
+        self.assertEqual(len(slugs), len(set(slugs)))
+        for must in ("tarihte-bugun", "tarihte-bugun-biyografi", "gunun-makalesi", "nostaljik-esyalar", "nostaljik-filmler",
+                     "eski-cag", "orta-cag", "yeni-cag", "yakin-cag"):
+            self.assertIn(must, slugs)
 
 
 if __name__ == "__main__":

@@ -34,13 +34,19 @@ class QuotaTests(unittest.TestCase):
         return p
 
     def test_two_per_category_per_day_with_enough_run_capacity(self):
-        p = self.run_quota({"AI_API_KEY": "k", "ARTICLES_PER_RUN": "100"})
+        p = self.run_quota({"AI_API_KEY": "k", "ARTICLES_PER_RUN": "200", "DAILY_LIMIT": "1000", "PER_CATEGORY_DAILY": "2"})
         cnt = Counter(a["category"] for a in p.arts)
         self.assertEqual(len(cnt), len(p.cats))
         self.assertTrue(all(v == 2 for v in cnt.values()), cnt)
 
+    def test_one_per_category_per_day_covers_every_category(self):
+        p = self.run_quota({"AI_API_KEY": "k", "ARTICLES_PER_RUN": "1000", "PER_CATEGORY_DAILY": "1"})
+        cnt = Counter(a["category"] for a in p.arts)
+        self.assertEqual(len(cnt), len(p.cats))          # her kategori için en az bir makale
+        self.assertTrue(all(v == 1 for v in cnt.values()), cnt)
+
     def test_never_more_than_quota_per_category(self):
-        p = self.run_quota({"AI_API_KEY": "k", "ARTICLES_PER_RUN": "100", "DAILY_LIMIT": "1000"})
+        p = self.run_quota({"AI_API_KEY": "k", "ARTICLES_PER_RUN": "100", "DAILY_LIMIT": "1000", "PER_CATEGORY_DAILY": "2"})
         self.assertLessEqual(max(Counter(a["category"] for a in p.arts).values()), 2)
 
     def test_small_run_spreads_over_categories_first(self):
