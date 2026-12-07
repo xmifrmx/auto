@@ -38,11 +38,17 @@ class Run:
 
     # ---------- önceki akışlar ----------
     def _fetch_live(self, cat):
-        try:
-            return feed.parse(http.request(feed.feed_url(self.site, cat), timeout=20))
-        except http.HttpError as e:
-            log(f"[{cat['slug']}] önceki akış okunamadı ({e}); boş başlanıyor")
-            return []
+        e = None
+        for attempt in range(3):  # geçici ağ/sunucu hatasında geçmiş akışı yanlışlıkla sıfırlamamak için yeniden dene
+            try:
+                return feed.parse(http.request(feed.feed_url(self.site, cat), timeout=20))
+            except http.HttpError as err:
+                e = err
+                if err.status not in (-1, 429, 500, 502, 503, 504):
+                    break  # 404 gibi kesin yanıt: yeniden denemenin anlamı yok
+                time.sleep(2 * (attempt + 1))
+        log(f"[{cat['slug']}] önceki akış okunamadı ({e}); boş başlanıyor")
+        return []
 
     def load_all_previous(self):
         for cat in config.CATEGORIES:

@@ -1,5 +1,6 @@
 """Standart kütüphane ile küçük HTTP yardımcıları."""
 import gzip
+import http.client
 import json
 import os
 import time
@@ -56,7 +57,7 @@ def request(url, data=None, headers=None, timeout=30):
         except Exception:
             pass
         raise HttpError(e.code, body, ra)
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
         raise HttpError(-1, str(e))
 
 
