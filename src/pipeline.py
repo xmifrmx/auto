@@ -132,11 +132,16 @@ class Run:
                 if self.expired() or self.exhausted():
                     break
                 src = None
-                if kind == "today" and topic_try == 0:
-                    src = self.pick_today(cat)
-                    if not src:
-                        log(f"[{cat['slug']}] bugünün olayı için uygun madde yok; sıradan konuya geçiliyor")
-                src = src or self.pick_regular(cat)
+                try:
+                    if kind == "today" and topic_try == 0:
+                        src = self.pick_today(cat)
+                        if not src:
+                            log(f"[{cat['slug']}] bugünün olayı için uygun madde yok; sıradan konuya geçiliyor")
+                    src = src or self.pick_regular(cat)
+                except http.HttpError as e:  # geçici Vikipedi hatası (429/5xx) kategoriyi bırakmasın; sonraki denemeye geç
+                    log(f"::warning::[{cat['slug']}] Vikipedi isteği başarısız ({e.status}); yeniden deneniyor")
+                    time.sleep(5)
+                    continue
                 if not src:
                     log(f"[{cat['slug']}] uygun kaynak madde bulunamadı (deneme {topic_try + 1})")
                     continue
@@ -228,9 +233,11 @@ def main(argv=None):
     run = Run(pool, writer=writer)
     report, empty = run.run(os.environ.get("OUTPUT_DIR", "site"))
     summarize(report, empty, pool)
-    if empty:
+    if empty and len(empty) == len(config.CATEGORIES):  # hiçbir akış yok: gerçek hata
         log(f"::error::{len(empty)} akışta hiç makale yok: {', '.join(empty)}")
         return 1
+    if empty:  # birkaç akış bu turda boş kaldı: yayın sürer, sonraki turda dolar
+        log(f"::warning::{len(empty)} akışta henüz makale yok (sonraki çalışmada dolacak): {', '.join(empty)}")
     return 0
 
 

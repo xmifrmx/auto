@@ -61,11 +61,12 @@ def request(url, data=None, headers=None, timeout=30):
         raise HttpError(-1, str(e))
 
 
-def get_json(url, params=None, timeout=30, tries=3):
+def get_json(url, params=None, timeout=30, tries=6):
     if params:
         url += ("&" if "?" in url else "?") + urllib.parse.urlencode(params)
     last = None
     for attempt in range(tries):
+        wait = 1.5 * (attempt + 1)
         try:
             return json.loads(request(url, timeout=timeout).decode("utf-8"))
         except ValueError as e:
@@ -74,7 +75,10 @@ def get_json(url, params=None, timeout=30, tries=3):
             last = e
             if e.status not in (-1, 429, 500, 502, 503, 504):
                 break
-        time.sleep(1.5 * (attempt + 1))
+            if e.status == 429:  # Vikipedi hız sınırı: Retry-After'a uy, yoksa artan bekleme
+                wait = min(max(e.retry_after or 0, 3 * 2 ** attempt), 30)
+        if attempt < tries - 1:
+            time.sleep(wait)
     raise last
 
 
