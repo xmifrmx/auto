@@ -1,7 +1,7 @@
-"""Ücretsiz LLM servisleri için yedekli istemci (OpenAI uyumlu uç noktalar).
+"""Ücretsiz GitHub Models istemcisi (OpenAI uyumlu uç nokta), model bazında yedekli.
 
-Servis sırası: Gemini -> GitHub Models -> Groq -> OpenRouter. Anahtarı tanımlı olmayan servis atlanır.
-Bir servis hata verirse sıradakine geçilir; kimlik/kota hatasında servis o çalışma boyunca devre dışı kalır.
+Hiçbir harici API anahtarı gerekmez: yerleşik GITHUB_TOKEN kullanılır. Bir model hata verirse sıradaki
+modele geçilir; kimlik/kota hatasında o model çalışma boyunca devre dışı kalır.
 """
 import os
 import re
@@ -34,27 +34,22 @@ class Provider:
     lock: threading.Lock = field(default_factory=threading.Lock)
 
 
+_GH = "https://models.github.ai/inference/chat/completions"
+# Hepsi yerleşik GITHUB_TOKEN ile çalışır; ek anahtar gerekmez. Bir model hata verirse sıradakine geçilir.
 _SPECS = [
-    ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-     "GEMINI_MODEL", "gemini-2.5-flash", "GEMINI_API_KEY", 6.0, 8000),
-    ("github-models", "https://models.github.ai/inference/chat/completions",
-     "GITHUB_MODELS_MODEL", "meta/Llama-3.3-70B-Instruct", "GITHUB_MODELS_TOKEN", 5.0, 4000),
-    ("groq", "https://api.groq.com/openai/v1/chat/completions",
-     "GROQ_MODEL", "llama-3.3-70b-versatile", "GROQ_API_KEY", 12.0, 4500),
-    ("openrouter", "https://openrouter.ai/api/v1/chat/completions",
-     "OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free", "OPENROUTER_API_KEY", 8.0, 4500),
+    ("github-llama-3.3-70b", _GH, "GITHUB_MODEL_1", "meta/Llama-3.3-70B-Instruct", 5.0, 4000),
+    ("github-llama-4-maverick", _GH, "GITHUB_MODEL_2", "meta/Llama-4-Maverick-17B-128E-Instruct-FP8", 5.0, 4000),
+    ("github-llama-4-scout", _GH, "GITHUB_MODEL_3", "meta/Llama-4-Scout-17B-16E-Instruct", 5.0, 4000),
 ]
 
 
 def build_providers(env=None):
     env = os.environ if env is None else env
-    out = []
-    for name, url, model_env, model, key_env, interval, max_tokens in _SPECS:
-        key = (env.get(key_env) or "").strip()
-        if key:
-            out.append(Provider(name, url, (env.get(model_env) or "").strip() or model, key,
-                                interval, max_tokens))
-    return out
+    key = (env.get("GITHUB_MODELS_TOKEN") or "").strip()
+    if not key:
+        return []
+    return [Provider(name, url, (env.get(model_env) or "").strip() or model, key, interval, max_tokens)
+            for name, url, model_env, model, interval, max_tokens in _SPECS]
 
 
 class LLMPool:
