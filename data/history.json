@@ -27,10 +27,10 @@
   },
   "572287": {
    "title": "İnsanlık tarihi",
-   "attempts": 1,
+   "attempts": 2,
    "status": "failed",
-   "last": "2026-11-27T11:23:40Z",
-   "category": "arkeoloji",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "eski-cag",
    "stage": "kalite"
   },
   "38812": {
@@ -379,10 +379,10 @@
   },
   "482337": {
    "title": "Kutsal Roma İmparatorluğu",
-   "attempts": 1,
+   "attempts": 2,
    "status": "failed",
-   "last": "2026-12-03T07:36:59Z",
-   "category": "tarih",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "eski-cag",
    "stage": "kalite"
   },
   "42747": {
@@ -503,6 +503,182 @@
    "category": "bilim",
    "guid": "wpr-bilim-20430-c340bf98",
    "last": "2026-12-06T20:37:45Z",
+   "attempts": 0
+  },
+  "386689": {
+   "title": "Türkler",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "dil-ve-yazi",
+   "stage": "kalite"
+  },
+  "3496648": {
+   "title": "İletişim modelleri",
+   "status": "published",
+   "category": "dil-ve-yazi",
+   "guid": "wpr-dil-ve-yazi-3496648-80827126",
+   "last": "2026-12-07T07:33:54Z",
+   "attempts": 0
+  },
+  "95750": {
+   "title": "Tanzimat edebiyatı",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "edebiyat",
+   "stage": "görsel"
+  },
+  "388647": {
+   "title": "Cumhuriyet dönemi Türk edebiyatı",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "edebiyat",
+   "stage": "görsel"
+  },
+  "23119": {
+   "title": "Türk kültürü",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "edebiyat",
+   "stage": "görsel"
+  },
+  "21092": {
+   "title": "Divan edebiyatı",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "edebiyat",
+   "stage": "kalite"
+  },
+  "2217483": {
+   "title": "Türk edebiyatında hikâye",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "edebiyat",
+   "stage": "görsel"
+  },
+  "129774": {
+   "title": "Sezai Karakoç",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "edebiyat",
+   "stage": "kaynak"
+  },
+  "322362": {
+   "title": "Klasik Antik Çağ",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "edebiyat",
+   "stage": "kaynak"
+  },
+  "59": {
+   "title": "Edebiyat",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "edebiyat",
+   "stage": "kalite"
+  },
+  "48938": {
+   "title": "Tasavvuf edebiyatı",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "edebiyat",
+   "stage": "kaynak"
+  },
+  "1343905": {
+   "title": "Türk Hava Yolları",
+   "status": "published",
+   "category": "ekonomi",
+   "guid": "wpr-ekonomi-1343905-5763f11d",
+   "last": "2026-12-07T07:33:54Z",
+   "attempts": 0
+  },
+  "135759": {
+   "title": "İklim değişikliği",
+   "status": "published",
+   "category": "enerji-ve-cevre",
+   "guid": "wpr-enerji-ve-cevre-135759-eee2afa6",
+   "last": "2026-12-07T07:33:54Z",
+   "attempts": 0
+  },
+  "383078": {
+   "title": "Cavit Çağlar",
+   "status": "published",
+   "category": "eski-cag",
+   "guid": "wpr-eski-cag-383078-950c1d69",
+   "last": "2026-12-07T07:33:54Z",
+   "attempts": 0
+  },
+  "14311": {
+   "title": "Kuzey Kıbrıs Türk Cumhuriyeti",
+   "status": "published",
+   "category": "eski-diziler-televizyon",
+   "guid": "wpr-eski-diziler-televizyon-14311-aaa54a71",
+   "last": "2026-12-07T07:33:54Z",
+   "attempts": 0
+  },
+  "15769": {
+   "title": "Özbekistan",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "eski-markalar-reklamlar",
+   "stage": "kalite"
+  },
+  "322010": {
+   "title": "Beren Saat",
+   "status": "published",
+   "category": "eski-markalar-reklamlar",
+   "guid": "wpr-eski-markalar-reklamlar-322010-078e584f",
+   "last": "2026-12-07T07:33:54Z",
+   "attempts": 0
+  },
+  "958648": {
+   "title": "Otomobilin tarihi",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "eski-otomobiller",
+   "stage": "görsel"
+  },
+  "73071": {
+   "title": "Porsche 911",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "eski-otomobiller",
+   "stage": "kalite"
+  },
+  "279457": {
+   "title": "Ford Fiesta",
+   "status": "published",
+   "category": "eski-otomobiller",
+   "guid": "wpr-eski-otomobiller-279457-dacdfa70",
+   "last": "2026-12-07T07:33:54Z",
+   "attempts": 0
+  },
+  "1054216": {
+   "title": "Yedinci nesil video oyunu konsolları",
+   "attempts": 1,
+   "status": "failed",
+   "last": "2026-12-07T07:33:54Z",
+   "category": "eski-oyunlar-oyuncaklar",
+   "stage": "görsel"
+  },
+  "583373": {
+   "title": "Club Penguin",
+   "status": "published",
+   "category": "eski-oyunlar-oyuncaklar",
+   "guid": "wpr-eski-oyunlar-oyuncaklar-583373-dc6c4f1d",
+   "last": "2026-12-07T07:33:54Z",
    "attempts": 0
   }
  },
@@ -798,6 +974,102 @@
      "title": "Büyük Patlama: Ansiklopedik Bilgi ve Ayrıntılar",
      "pageid": 24852,
      "pub": "2026-12-05T07:56:13Z"
+    }
+   ]
+  },
+  "dil-ve-yazi": {
+   "count": 1,
+   "last_pub": "2026-12-07T07:33:54Z",
+   "items": [
+    {
+     "guid": "wpr-dil-ve-yazi-3496648-80827126",
+     "title": "İletişim modelleri: Ansiklopedik Bilgi ve Ayrıntılar",
+     "pageid": 3496648,
+     "pub": "2026-12-07T07:33:54Z"
+    }
+   ]
+  },
+  "ekonomi": {
+   "count": 1,
+   "last_pub": "2026-12-07T07:33:54Z",
+   "items": [
+    {
+     "guid": "wpr-ekonomi-1343905-5763f11d",
+     "title": "Türk Hava Yolları Hakkında Kapsamlı Bilgi",
+     "pageid": 1343905,
+     "pub": "2026-12-07T07:33:54Z"
+    }
+   ]
+  },
+  "enerji-ve-cevre": {
+   "count": 1,
+   "last_pub": "2026-12-07T07:33:54Z",
+   "items": [
+    {
+     "guid": "wpr-enerji-ve-cevre-135759-eee2afa6",
+     "title": "İklim değişikliği: Bilinmesi Gerekenler",
+     "pageid": 135759,
+     "pub": "2026-12-07T07:33:54Z"
+    }
+   ]
+  },
+  "eski-cag": {
+   "count": 1,
+   "last_pub": "2026-12-07T07:33:54Z",
+   "items": [
+    {
+     "guid": "wpr-eski-cag-383078-950c1d69",
+     "title": "Cavit Çağlar: Tarihçe, Özellikler ve Önemi",
+     "pageid": 383078,
+     "pub": "2026-12-07T07:33:54Z"
+    }
+   ]
+  },
+  "eski-diziler-televizyon": {
+   "count": 1,
+   "last_pub": "2026-12-07T07:33:54Z",
+   "items": [
+    {
+     "guid": "wpr-eski-diziler-televizyon-14311-aaa54a71",
+     "title": "Kuzey Kıbrıs Türk Cumhuriyeti",
+     "pageid": 14311,
+     "pub": "2026-12-07T07:33:54Z"
+    }
+   ]
+  },
+  "eski-markalar-reklamlar": {
+   "count": 1,
+   "last_pub": "2026-12-07T07:33:54Z",
+   "items": [
+    {
+     "guid": "wpr-eski-markalar-reklamlar-322010-078e584f",
+     "title": "Beren Saat: Tarihçe, Özellikler ve Önemi",
+     "pageid": 322010,
+     "pub": "2026-12-07T07:33:54Z"
+    }
+   ]
+  },
+  "eski-otomobiller": {
+   "count": 1,
+   "last_pub": "2026-12-07T07:33:54Z",
+   "items": [
+    {
+     "guid": "wpr-eski-otomobiller-279457-dacdfa70",
+     "title": "Ford Fiesta Hakkında Kapsamlı Bilgi",
+     "pageid": 279457,
+     "pub": "2026-12-07T07:33:54Z"
+    }
+   ]
+  },
+  "eski-oyunlar-oyuncaklar": {
+   "count": 1,
+   "last_pub": "2026-12-07T07:33:54Z",
+   "items": [
+    {
+     "guid": "wpr-eski-oyunlar-oyuncaklar-583373-dc6c4f1d",
+     "title": "Club Penguin Hakkında Kapsamlı Bilgi",
+     "pageid": 583373,
+     "pub": "2026-12-07T07:33:54Z"
     }
    ]
   }
