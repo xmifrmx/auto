@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write     # üretilen RSS dosyalarını depoya işlemek için (Cloudflare bunu otomatik yayınlar)
   actions: write      # zamanlanmış çalışmanın 60 gün hareketsizlikte kapanmasını önleyen adım
 
 concurrency:
@@ -29,14 +29,18 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}   # isteğe bağlı: özel alan adı
         run: python3 -m src   # yapay zekâ/API anahtarı gerekmez; Vikipedi metni yerel olarak derlenir
 
-      - name: Cloudflare Worker'a yayınla
-        id: deploy
+      - name: RSS dosyalarını depoya işle (Cloudflare otomatik yayınlar)
         if: ${{ !cancelled() && hashFiles('site/makale/*/rss.xml') != '' }}
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f site
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+          else
+            git commit -m "RSS akışları güncellendi"
+            git push
+          fi
 
       - name: Zamanlanmış çalışmayı canlı tut
         if: ${{ !cancelled() }}
