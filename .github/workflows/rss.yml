@@ -27,14 +27,15 @@ jobs:
       - name: Makaleleri üret ve RSS dosyalarını oluştur
         env:
           SITE_URL: ${{ vars.SITE_URL }}   # isteğe bağlı: özel alan adı
+          OUTPUT_DIR: public               # RSS'ler mevcut css/js/logo ile aynı klasörde yayınlanır
         run: python3 -m src   # yapay zekâ/API anahtarı gerekmez; Vikipedi metni yerel olarak derlenir
 
       - name: RSS dosyalarını depoya işle (Cloudflare otomatik yayınlar)
-        if: ${{ !cancelled() && hashFiles('site/makale/*/rss.xml') != '' }}
+        if: ${{ !cancelled() && hashFiles('public/makale/*/rss.xml') != '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f site
+          git add -f public/makale
           if git diff --cached --quiet; then
             echo "Değişiklik yok."
           else
