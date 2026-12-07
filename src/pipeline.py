@@ -1,0 +1,214 @@
+"""Üretim akışı: önceki akışları oku -> yeni makaleleri üret -> akışları kur, doğrula, yaz.
+
+Hiçbir makale/kayıt dosyası tutulmaz. Tek durum kaynağı, yayındaki önceki rss.xml dosyalarıdır:
+bunlar yalnızca (a) tekrar önleme ve (b) 36 saatlik kayan pencere için okunur, sonra yenisiyle değiştirilir.
+"""
+import os
+import random
+import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from . import article, config, feed, http, llm, wiki
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+class Run:
+    def __init__(self, pool, now=None, site=None, load_previous=None, wiki_api=wiki, rng=None, deadline=None):
+        self.pool = pool
+        self.now = now or datetime.now(timezone.utc)
+        self.today = self.now.astimezone(config.TR_TZ).date()
+        self.site = site or config.site_url()
+        self.load_previous = load_previous or self._fetch_live
+        self.wiki = wiki_api
+        self.rng = rng or random.Random()
+        self.deadline = deadline or (time.monotonic() + config.RUN_DEADLINE_SECONDS)
+        self.lock = threading.Lock()
+        self.used_ids = set()
+        self.titles = []
+        self.previous = {}
+
+    # ---------- önceki akışlar ----------
+    def _fetch_live(self, cat):
+        try:
+            return feed.parse(http.request(feed.feed_url(self.site, cat), timeout=20))
+        except http.HttpError as e:
+            log(f"[{cat['slug']}] önceki akış okunamadı ({e}); boş başlanıyor")
+            return []
+
+    def load_all_previous(self):
+        for cat in config.CATEGORIES:
+            items = self.load_previous(cat)
+            self.previous[cat["slug"]] = items
+            for it in items:
+                self.titles.append(it["title"])
+                parts = it["guid"].split("-")
+                if len(parts) > 1 and parts[0] == "wpr" and parts[1].isdigit():
+                    self.used_ids.add(int(parts[1]))
+
+    # ---------- konu ve makale ----------
+    def expired(self):
+        return time.monotonic() > self.deadline
+
+    def exhausted(self):
+        active = getattr(self.pool, "active", None)
+        return bool(active) and not active()
+
+    def claim(self, pageid):
+        with self.lock:
+            if pageid in self.used_ids:
+                return False
+            self.used_ids.add(pageid)
+            return True
+
+    def pick_today(self, cat):
+        events = self.wiki.today_events(self.today)
+        self.rng.shuffle(events)
+        label = f"{self.today.day} {wiki.MONTHS[self.today.month - 1]}"
+        for year, text in events[:6]:
+            query = " ".join(text.split()[:12])
+            for cand in self.wiki.search_pages(query):
+                if self.claim(cand["pageid"]):
+                    src = self.wiki.fetch_source(cand["pageid"])
+                    if src:
+                        src["today"] = f"Bugün {label}. Yıldönümü olayı: {year} – {text}"
+                        return src
+        return None
+
+    def pick_regular(self, cat):
+        for cand in self.wiki.find_candidates(cat, self.rng)[:8]:
+            if self.claim(cand["pageid"]):
+                src = self.wiki.fetch_source(cand["pageid"], cat["person"])
+                if src:
+                    return src
+        return None
+
+    def write_article(self, cat, src):
+        feedback, avoid = None, set()
+        for attempt in range(1, config.LLM_TRIES + 1):
+            if self.expired():
+                return None
+            with self.lock:
+                known = list(self.titles)
+            raw, provider = self.pool.complete(article.build_messages(cat, src, feedback), avoid)
+            try:
+                art = article.validate(raw, src, known)
+            except article.ArticleError as e:
+                feedback = e.problems
+                avoid.add(provider)
+                log(f"[{cat['slug']}] '{src['title']}' deneme {attempt} ({provider}) reddedildi: {e}")
+                continue
+            log(f"[{cat['slug']}] '{src['title']}' kabul edildi ({provider}, deneme {attempt})")
+            return art
+        return None
+
+    def produce(self, cat, kind, index):
+        try:
+            for topic_try in range(config.TOPIC_TRIES):
+                if self.expired() or self.exhausted():
+                    break
+                src = None
+                if kind == "today" and topic_try == 0:
+                    src = self.pick_today(cat)
+                    if not src:
+                        log(f"[{cat['slug']}] bugünün olayı için uygun madde yok; sıradan konuya geçiliyor")
+                src = src or self.pick_regular(cat)
+                if not src:
+                    log(f"[{cat['slug']}] uygun kaynak madde bulunamadı (deneme {topic_try + 1})")
+                    continue
+                art = self.write_article(cat, src)
+                if art:
+                    with self.lock:
+                        self.titles.append(art["title"])
+                    return {"title": art["title"], "link": src["url"], "desc": art["desc"],
+                            "html": article.to_html(art["blocks"], src, config.ATTRIBUTION),
+                            "pub": self.now - timedelta(seconds=index),
+                            "guid": f"wpr-{src['pageid']}-{self.now:%Y%m%d%H%M}",
+                            "keywords": art["keywords"]}
+        except llm.LLMError as e:
+            log(f"::warning::[{cat['slug']}] üretim durdu: {e}")
+        except Exception as e:  # bir kategorideki beklenmedik hata diğerlerini durdurmasın
+            log(f"::warning::[{cat['slug']}] beklenmedik hata: {type(e).__name__}: {e}")
+        return None
+
+    # ---------- akış kurma ----------
+    def merge(self, cat, new_items):
+        prev = sorted(self.previous.get(cat["slug"], []), key=lambda i: i["pub"], reverse=True)
+        if new_items:
+            cutoff = self.now - timedelta(hours=config.FEED_AGE_HOURS)
+            prev = [i for i in prev if i["pub"] >= cutoff]
+        merged = sorted(new_items, key=lambda i: i["pub"], reverse=True) + prev
+        return merged[:cat["feed_max"]]
+
+    def build_feed(self, cat, new_items):
+        for items in (self.merge(cat, new_items), self.merge(cat, [])):
+            xml = feed.render(cat, items, self.site, self.now)
+            try:
+                feed.validate(xml, cat["slug"])
+                return xml, items
+            except ValueError as e:
+                log(f"::error::[{cat['slug']}] XML doğrulaması başarısız: {e}")
+        return None, []
+
+    def run(self, out_dir):
+        self.load_all_previous()
+        tasks = []
+        for cat in config.CATEGORIES:
+            for i in range(cat["per_run"]):
+                kind = "today" if cat["slug"] == "tarih-ve-olaylar" and i == 0 else "regular"
+                tasks.append((cat, kind, len(tasks)))
+        new = {c["slug"]: [] for c in config.CATEGORIES}
+        with ThreadPoolExecutor(max_workers=config.WORKERS) as ex:
+            for (cat, _, _), item in zip(tasks, ex.map(lambda t: self.produce(*t), tasks)):
+                if item:
+                    new[cat["slug"]].append(item)
+        report, empty = [], []
+        for cat in config.CATEGORIES:
+            xml, items = self.build_feed(cat, new[cat["slug"]])
+            if xml and items:  # öğesiz akış yayınlanmaz: canlı akışı boşla ezmemek için
+                path = Path(out_dir) / "makale" / cat["slug"] / "rss.xml"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(xml, encoding="utf-8")
+            if not items:
+                empty.append(cat["name"])
+            report.append((cat["name"], len(new[cat["slug"]]), len(items)))
+        return report, empty
+
+
+def summarize(report, empty, pool):
+    lines = ["| Kategori | Yeni | Akıştaki |", "|---|---|---|"] + [f"| {n} | {a} | {b} |" for n, a, b in report]
+    lines.append(f"\nModel isteği: {pool.calls}/{pool.max_calls}. "
+                 f"Devre dışı kalan servisler: {[p.name + ' (' + p.disabled + ')' for p in pool.providers if p.disabled] or 'yok'}")
+    if empty:
+        lines.append(f"\n**Makalesiz kalan akışlar:** {', '.join(empty)}")
+    text = "\n".join(lines)
+    log(text)
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+
+
+def main(argv=None):
+    providers = llm.build_providers()
+    log("Etkin servisler: " + (", ".join(f"{p.name}={p.model}" for p in providers) or "YOK"))
+    if not providers:
+        log("::error::Hiç API anahtarı tanımlı değil (GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY / GitHub Models).")
+    pool = llm.LLMPool(providers)
+    run = Run(pool)
+    report, empty = run.run(os.environ.get("OUTPUT_DIR", "site"))
+    summarize(report, empty, pool)
+    if empty:
+        log(f"::error::{len(empty)} akışta hiç makale yok: {', '.join(empty)}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
