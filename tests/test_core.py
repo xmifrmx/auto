@@ -451,6 +451,18 @@ class TestPipeline(Base):
 class TestOffline(unittest.TestCase):
     """Yapay zekâsız yerel derleme."""
 
+    def setUp(self):  # test metinleri kısadır; gerçek (uzun) sınır ayrıca test_production_limits_are_long ile denetlenir
+        self._min = config.MIN_WORDS
+        config.MIN_WORDS = 700
+
+    def tearDown(self):
+        config.MIN_WORDS = self._min
+
+    def test_production_limits_are_long(self):
+        self.assertGreaterEqual(self._min, 1200)
+        self.assertGreaterEqual(config.MAX_WORDS, 6000)
+        self.assertGreaterEqual(config.OFFLINE_SOURCE_CHARS, 60000)
+
     @staticmethod
     def wiki_text(sections=5, per=3):
         def para(h, i):
@@ -587,8 +599,8 @@ class TestOffline(unittest.TestCase):
         self.assertTrue(art["blocks"][0][1].startswith("Bugün 7 Aralık. Tarihte bugün: 1941"))
 
     def test_long_section_count_capped(self):
-        art = offline.compose(self.CAT, self.src(text=self.wiki_text(sections=10, per=2)), [])
-        self.assertLessEqual([b[0] for b in art["blocks"]].count("h2"), 7)
+        art = offline.compose(self.CAT, self.src(text=self.wiki_text(sections=24, per=2)), [])
+        self.assertLessEqual([b[0] for b in art["blocks"]].count("h2"), offline.MAX_H2)
 
     def test_pipeline_runs_without_any_llm(self):
         class W(FakeWiki):
