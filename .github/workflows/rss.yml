@@ -30,12 +30,8 @@ jobs:
 
       - name: Makaleleri üret ve RSS dosyalarını oluştur
         env:
-          # Settings → Secrets and variables → Actions → Secrets: en az GEMINI_API_KEY tanımlayın
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           SITE_URL: ${{ vars.SITE_URL }}   # isteğe bağlı: özel alan adı
-        run: python3 -m src
+        run: python3 -m src   # yapay zekâ/API anahtarı gerekmez; Vikipedi metni yerel olarak derlenir
 
       - name: Pages paketini hazırla
         if: ${{ !cancelled() && hashFiles('site/makale/*/rss.xml') != '' }}
