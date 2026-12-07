@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write        # GitHub Pages'e dağıtım
-  id-token: write     # Pages dağıtım doğrulaması
   actions: write      # zamanlanmış çalışmanın 60 gün hareketsizlikte kapanmasını önleyen adım
 
 concurrency:
@@ -19,9 +17,6 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,16 +29,14 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}   # isteğe bağlı: özel alan adı
         run: python3 -m src   # yapay zekâ/API anahtarı gerekmez; Vikipedi metni yerel olarak derlenir
 
-      - name: Pages paketini hazırla
-        if: ${{ !cancelled() && hashFiles('site/makale/*/rss.xml') != '' }}
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-      - name: GitHub Pages'e yayınla
+      - name: Cloudflare Worker'a yayınla
         id: deploy
         if: ${{ !cancelled() && hashFiles('site/makale/*/rss.xml') != '' }}
-        uses: actions/deploy-pages@v4
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
 
       - name: Zamanlanmış çalışmayı canlı tut
         if: ${{ !cancelled() }}
