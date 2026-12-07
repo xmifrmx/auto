@@ -7,7 +7,7 @@ TR_TZ = timezone(timedelta(hours=3))  # Türkiye kalıcı olarak UTC+3
 SITE_TITLE = "Wikipedia Premium RSS"
 AUTHOR = "Editör Masası"
 LANG = "tr"
-LICENSE_TEXT = ("Makaleler Vikipedi içeriğinden esinlenilerek yeniden yazılmıştır; "
+LICENSE_TEXT = ("Makaleler Türkçe Vikipedi içeriğinden derlenmiştir; "
                 "kaynak madde bağlantısı her makalede verilir. Vikipedi metni CC BY-SA 4.0 lisanslıdır.")
 
 # Üretim sınırları
@@ -16,6 +16,8 @@ MIN_WORDS, MAX_WORDS = 700, 2200
 SOURCE_CHARS = 9000        # modele verilen kaynak metin üst sınırı (ücretsiz TPM kotaları için)
 WORKERS = 3
 TOPIC_TRIES = 2            # bir makale için denenecek en çok konu
+OFFLINE_TOPIC_TRIES = 8    # yerel (LLM'siz) modda yetersiz maddeler elendiği için daha çok konu denenir
+OFFLINE_SOURCE_CHARS = 16000  # yerel modda alınacak en çok kaynak metin
 LLM_TRIES = 3              # bir konu için en çok üretim denemesi
 MAX_LLM_CALLS = 90         # tek çalışmadaki toplam model isteği üst sınırı
 RUN_DEADLINE_SECONDS = 20 * 60  # bu süreden sonra yeni üretim başlatılmaz

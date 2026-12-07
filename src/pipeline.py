@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import article, config, feed, http, llm, wiki
+from . import article, config, feed, http, llm, offline, wiki
 
 
 def log(msg):
@@ -20,8 +20,10 @@ def log(msg):
 
 
 class Run:
-    def __init__(self, pool, now=None, site=None, load_previous=None, wiki_api=wiki, rng=None, deadline=None):
+    def __init__(self, pool, now=None, site=None, load_previous=None, wiki_api=wiki, rng=None, deadline=None, writer=None):
         self.pool = pool
+        self.writer = writer  # None: LLM havuzu; işlev: yapay zekâsız yerel derleme
+        self.topic_tries = config.OFFLINE_TOPIC_TRIES if writer else config.TOPIC_TRIES
         self.now = now or datetime.now(timezone.utc)
         self.today = self.now.astimezone(config.TR_TZ).date()
         self.site = site or config.site_url()
@@ -90,6 +92,16 @@ class Run:
         return None
 
     def write_article(self, cat, src):
+        if self.writer:
+            with self.lock:
+                known = list(self.titles)
+            try:
+                art = self.writer(cat, src, known)
+            except article.ArticleError as e:
+                log(f"[{cat['slug']}] '{src['title']}' uygun değil: {e}")
+                return None
+            log(f"[{cat['slug']}] '{src['title']}' derlendi (yerel)")
+            return art
         feedback, avoid = None, set()
         for attempt in range(1, config.LLM_TRIES + 1):
             if self.expired():
@@ -110,7 +122,7 @@ class Run:
 
     def produce(self, cat, kind, index):
         try:
-            for topic_try in range(config.TOPIC_TRIES):
+            for topic_try in range(self.topic_tries):
                 if self.expired() or self.exhausted():
                     break
                 src = None
@@ -183,8 +195,11 @@ class Run:
 
 def summarize(report, empty, pool):
     lines = ["| Kategori | Yeni | Akıştaki |", "|---|---|---|"] + [f"| {n} | {a} | {b} |" for n, a, b in report]
-    lines.append(f"\nModel isteği: {pool.calls}/{pool.max_calls}. "
-                 f"Devre dışı kalan servisler: {[p.name + ' (' + p.disabled + ')' for p in pool.providers if p.disabled] or 'yok'}")
+    if pool.max_calls:
+        lines.append(f"\nModel isteği: {pool.calls}/{pool.max_calls}. "
+                     f"Devre dışı kalan servisler: {[p.name + ' (' + p.disabled + ')' for p in pool.providers if p.disabled] or 'yok'}")
+    else:
+        lines.append("\nMod: yerel derleme (yapay zekâ kullanılmadı).")
     if empty:
         lines.append(f"\n**Makalesiz kalan akışlar:** {', '.join(empty)}")
     text = "\n".join(lines)
@@ -197,11 +212,14 @@ def summarize(report, empty, pool):
 
 def main(argv=None):
     providers = llm.build_providers()
-    log("Etkin servisler: " + (", ".join(f"{p.name}={p.model}" for p in providers) or "YOK"))
-    if not providers:
-        log("::error::Hiçbir yapay zekâ anahtarı tanımlı değil; depo Secrets bölümüne GEMINI_API_KEY (ve isteğe bağlı GROQ_API_KEY, OPENROUTER_API_KEY) ekleyin.")
-    pool = llm.LLMPool(providers)
-    run = Run(pool)
+    if providers:
+        log("Etkin servisler: " + ", ".join(f"{p.name}={p.model}" for p in providers))
+        pool, writer = llm.LLMPool(providers), None
+    else:
+        log("Yapay zekâ anahtarı yok: yapay zekâsız yerel derleme modu kullanılıyor.")
+        config.SOURCE_CHARS = config.OFFLINE_SOURCE_CHARS  # derleme için kaynak metin kırpılmaz
+        pool, writer = offline.OfflinePool(), offline.compose
+    run = Run(pool, writer=writer)
     report, empty = run.run(os.environ.get("OUTPUT_DIR", "site"))
     summarize(report, empty, pool)
     if empty:

@@ -244,6 +244,6 @@ def to_html(blocks, src, attribution=True):
             out.append(f"<{kind}>{html.escape(val)}</{kind}>")
     if attribution:
         url = html.escape(src["url"], quote=True)
-        out.append(f"<p><em>Bu yazı, Vikipedi’deki “{html.escape(src['title'])}” maddesinden yararlanılarak "
-                   f"yeniden kaleme alınmıştır. Kaynak: <a href=\"{url}\">{url}</a> (CC BY-SA 4.0)</em></p>")
+        out.append(f"<p><em>Bu yazı, Vikipedi’deki “{html.escape(src['title'])}” maddesinden derlenmiştir. "
+                   f"Kaynak: <a href=\"{url}\">{url}</a> (CC BY-SA 4.0 lisansıyla)</em></p>")
     return "\n".join(out)
