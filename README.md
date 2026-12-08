@@ -1,6 +1,6 @@
 # Wikipedia Premium RSS
 
-Türkçe Vikipedi'den yararlanarak 13 kategoride Vikipedi metninden Türkçe makale derleyen ve her kategori için ayrı RSS 2.0 akışı yayınlayan, 12 saatte bir çalışan sistem. Hiçbir makale arşivi, veritabanı ya da `data/` klasörü yoktur; çıktı yalnızca GitHub Pages'e dağıtılan `rss.xml` dosyalarıdır.
+Türkçe Vikipedi'den yararlanarak 21 kategoride (13 genel + 7 teknoloji + Tarihte Bugün) Vikipedi metninden Türkçe makale derleyen ve her kategori için ayrı RSS 2.0 akışı yayınlayan, 12 saatte bir çalışan sistem. Hiçbir makale arşivi, veritabanı ya da `data/` klasörü yoktur; çıktı yalnızca GitHub Pages'e dağıtılan `rss.xml` dosyalarıdır.
 
 ## Kurulum
 1. **Settings → Pages → Source: GitHub Actions** seçin.
@@ -11,7 +11,7 @@ Türkçe Vikipedi'den yararlanarak 13 kategoride Vikipedi metninden Türkçe mak
 Akış adresleri: `<SITE_URL>/makale/<kategori-slug>/rss.xml`
 
 ## Yapı
-- `src/config.py` – 13 kategori ve sabit ayarlar
+- `src/config.py` – 21 kategori ve sabit ayarlar
 - `src/wiki.py` – Vikipedi'den konu ve kaynak metin okuma
 - `src/offline.py` – yapay zekâsız makale derleyici (Vikipedi bölümlerinden giriş + H2/H3 yapısı)
 - `src/llm.py` – isteğe bağlı LLM istemcisi (yalnızca `GEMINI_API_KEY`/`GROQ_API_KEY`/`OPENROUTER_API_KEY` tanımlıysa kullanılır; varsayılan akışta kullanılmaz)
@@ -21,3 +21,27 @@ Akış adresleri: `<SITE_URL>/makale/<kategori-slug>/rss.xml`
 - `tests/` – çevrimdışı testler
 
 Model adları ortam değişkenleriyle değiştirilebilir: `GEMINI_MODEL`, `GROQ_MODEL`, `OPENROUTER_MODEL`.
+
+## Teknoloji kategorileri
+`teknoloji`, `yapay-zeka`, `sosyal-medya`, `siber-guvenlik`, `yazilim-ve-programlama`, `donanim-ve-mobil`, `internet-ve-web`
+(`/makale/<slug>/rss.xml`). Her çalışmada kategori başına 2 makale üretilir, akışta en çok 10 öğe tutulur
+(`feed_max`), 36 saatten eski öğeler yeni makale varsa akıştan çıkar.
+
+## Tarihte Bugün
+`/makale/tarihte-bugun/rss.xml`: her çalışmada bugünün tarihindeki olaylardan 3 makale üretilir, akışta en çok 10 öğe
+bulunur ve 24 saatten eski öğeler çıkar (akış her gün yenilenir). Bugünün olayına uygun madde bulunamazsa konu
+uydurulmaz, o tur atlanır.
+
+## Yoast SEO kuralları (tüm 21 kategori)
+- Başlık 50-60 karakter (`SEO_TITLE_MIN/MAX`, hedef 55), odak anahtar kelime başta. Yerel modda başlık makalenin gerçek
+  bölüm adlarından kurulur; 50-60 aralığına getirilemezse konu elenir ve başka konu denenir. Yapay zekâ modunda aynı
+  kural istemde ve doğrulayıcıda uygulanır.
+- Meta açıklama 120-155 karakter (`META_MIN/MAX`), odak anahtar kelimeyi içerir.
+- Görsel alt metni konu adını içerir; görseller ortalanmış ve en çok 1920 px genişliktedir.
+- Makale içinde bağlantı yoktur. CC BY-SA gereği kaynak/lisans notu yalnızca metin olarak eklenir
+  (`ATTRIBUTION`, `ATTRIBUTION_LINK=False`). Bağlantılı kaynak notu isterseniz `ATTRIBUTION_LINK = True` yapın.
+
+## Bilinen sınırlar
+- Yerel mod Vikipedi bölümlerini derler, yeniden yazmaz. Özgün yeniden yazım için `GEMINI_API_KEY`, `GROQ_API_KEY`
+  veya `OPENROUTER_API_KEY` tanımlayın; bu modda uzunluk, modelin token sınırıyla (yaklaşık 1200-1400 sözcük) sınırlıdır.
+- Video gömme (iframe) yoktur: Vikipedi'den doğrulanmış video kaynağı alınamaz.
