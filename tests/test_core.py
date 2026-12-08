@@ -34,10 +34,21 @@ Bugün konu, hem eğitimde hem de gündelik tartışmalarda sık sık karşımı
 """
 
 
+def seo_title(w1, w2, w3):
+    rng = random.Random(w1 + w2 + w3)          # aynı girdiye aynı başlık; farklı girdilere farklı sözcükler
+    t = f"{w1} {w2} {w3}:"
+    while len(t) < 50:
+        t += " " + rng.choice(VOC).lower()
+    assert 50 <= len(t) <= 60, (len(t), t)
+    return t
+
+
 def make_raw(w1="Çınar", w2="Güneş", w3="Ördek", body=None):
-    return (f"BAŞLIK: {w1} {w2} {w3}\n"
-            f"AÇIKLAMA: {w1} ve {w2} hakkında sade ve okunabilir bir değerlendirme; {w3} bağlamında "
-            f"temel bilgileri ve önemli sonuçları bir araya getiriyoruz.\n"
+    meta = (f"{w1} ve {w2} hakkında sade ve okunabilir bir değerlendirme; {w3} bağlamında "
+            f"temel bilgileri ve önemli sonuçları bir araya getiriyoruz.")
+    assert 120 <= len(meta) <= 155, (len(meta), meta)
+    return (f"BAŞLIK: {seo_title(w1, w2, w3)}\n"
+            f"AÇIKLAMA: {meta}\n"
             f"ANAHTAR KELİME: {w1}, {w2}, {w3}\nMETİN:\n" + (body or BODY.format(w1=article.tr_lower(w1))))
 
 
@@ -55,17 +66,47 @@ class Base(unittest.TestCase):
 
 
 class TestConfig(unittest.TestCase):
-    def test_thirteen_categories_and_slugs(self):
+    def test_categories_and_slugs(self):
         slugs = [c["slug"] for c in config.CATEGORIES]
-        self.assertEqual(len(slugs), 13)
-        self.assertEqual(len(set(slugs)), 13)
-        for forbidden in ("nostalji", "tarihte-bugun", "tumu"):
+        self.assertEqual(len(slugs), 21)          # 13 genel + 7 teknoloji + Tarihte Bugün
+        self.assertEqual(len(set(slugs)), 21)
+        for forbidden in ("nostalji", "tumu"):
             self.assertNotIn(forbidden, slugs)
         self.assertIn("teknoloji-ve-uygulamali-bilimler", slugs)
         self.assertIn("saglik-ve-tip", slugs)
         for c in config.CATEGORIES:
             self.assertRegex(c["slug"], r"^[a-z0-9]+(-[a-z0-9]+)*$")
             self.assertGreaterEqual(len(c["seeds"]), 10)
+
+    def test_original_thirteen_categories_untouched(self):
+        orig = config.CATEGORIES[:13]
+        self.assertEqual(len(orig), 13)
+        self.assertEqual(orig[0]["slug"], "bilim-ve-doga")
+        self.assertTrue(all(not c["today"] for c in orig))
+
+    def test_all_categories_share_same_settings(self):
+        regular = [c for c in config.CATEGORIES if not c["today"]]
+        self.assertEqual(len(regular), 20)
+        for key in ("per_run", "feed_max", "seo_title", "age_hours"):
+            self.assertEqual(len({repr(c[key]) for c in regular}), 1, key)
+        self.assertEqual((regular[0]["per_run"], regular[0]["feed_max"]), (2, 10))
+
+    def test_technology_categories(self):
+        tech = config.CATEGORIES[13:20]
+        slugs = {c["slug"] for c in tech}
+        self.assertEqual(len(slugs), 7)
+        for need in ("teknoloji", "yapay-zeka", "sosyal-medya"):
+            self.assertIn(need, slugs)
+        for c in tech:
+            self.assertTrue(1 <= c["per_run"] <= c["feed_max"] <= 10)   # akışta en az 1, en çok 10 öğe
+            self.assertGreaterEqual(len(c["seeds"]), 10)
+        self.assertEqual((config.SEO_TITLE_MIN, config.SEO_TITLE_MAX, config.SEO_TITLE_TARGET), (50, 60, 55))
+        self.assertTrue(all(c["seo_title"] for c in config.CATEGORIES))  # Yoast sınırları tüm kategorilerde geçerli
+
+    def test_tarihte_bugun_category(self):
+        c = next(c for c in config.CATEGORIES if c["slug"] == "tarihte-bugun")
+        self.assertTrue(c["today"] and c["seo_title"] and c["age_hours"] == 24)
+        self.assertTrue(1 <= c["per_run"] <= c["feed_max"] <= 10)
 
     def test_slugify_turkish(self):
         self.assertEqual(config.slugify("Çığ İşÖğÜ ŞAŞKIN"), "cig-isogu-saskin")
@@ -139,7 +180,12 @@ class TestArticle(Base):
         html = article.to_html(art["blocks"], SRC)
         self.assertIn("<h2>Temel fikir</h2>", html)
         self.assertIn("<h3>Öne çıkan ayrıntılar</h3>", html)
-        self.assertIn("x=1&amp;y=2", html)  # kaçışlı bağlantı
+        self.assertNotIn("<a ", html)                    # varsayılan: makale içinde hiçbir bağlantı yok
+        self.assertNotIn("http", html)
+        self.assertIn("Vikipedi", html)                  # ama CC BY-SA kaynak/lisans notu metin olarak var
+        self.assertIn("CC BY-SA 4.0", html)
+        with mock.patch.object(config, "ATTRIBUTION_LINK", True):
+            self.assertIn("x=1&amp;y=2", article.to_html(art["blocks"], SRC))  # bağlantı açılırsa kaçışlı
         self.assertNotIn("<script", html)
 
     def test_html_is_escaped(self):
@@ -188,7 +234,7 @@ class TestArticle(Base):
 
     def test_duplicate_title_rejected(self):
         with self.assertRaises(article.ArticleError):
-            self.check(make_raw(), titles=["Çınar Güneş Ördek"])
+            self.check(make_raw(), titles=[seo_title("Çınar", "Güneş", "Ördek")])
 
     def test_markdown_noise_stripped(self):
         art = self.check(make_raw(body=BODY.format(w1="çınar").replace("basit", "**basit**")))
@@ -359,7 +405,7 @@ class TestPipeline(Base):
                 self.assertEqual(empty, [])
                 self.assertEqual(os.listdir("."), ["site"])  # data/ vb. oluşmaz
                 files = sorted(str(p.relative_to("site")) for p in Path("site").rglob("*") if p.is_file())
-                self.assertEqual(len(files), 13)
+                self.assertEqual(len(files), len(config.CATEGORIES))
                 self.assertTrue(all(f.endswith("rss.xml") for f in files))
                 for cat in config.CATEGORIES:
                     xml = Path("site/makale", cat["slug"], "rss.xml").read_text(encoding="utf-8")
@@ -379,18 +425,18 @@ class TestPipeline(Base):
             run3, _ = self.run_once(tmp, self.NOW + timedelta(hours=24), previous=self.reader(tmp))
             cat = config.CATEGORIES[0]
             items = feed.parse(Path(tmp, "makale", cat["slug"], "rss.xml").read_text(encoding="utf-8"))
-            self.assertEqual(len(items), 3)
+            self.assertEqual(len(items), 6)   # 3 çalışma x 2 makale
             self.assertEqual([i["pub"] for i in items], sorted((i["pub"] for i in items), reverse=True))
             pids = [i["guid"].split("-")[1] for i in items]
-            self.assertEqual(len(set(pids)), 3)
+            self.assertEqual(len(set(pids)), 6)
             tarih = feed.parse(Path(tmp, "makale/tarih-ve-olaylar/rss.xml").read_text(encoding="utf-8"))
-            self.assertEqual(len(tarih), 4)
-            # 4. çalışma 48 saat sonra: 36 saatten eski öğeler çıkar
-            self.run_once(tmp, self.NOW + timedelta(hours=48), previous=self.reader(tmp))
+            self.assertEqual(len(tarih), 6)
+            # 4. çalışma 47 saat sonra (pencere sınırından uzak): 36 saatten eski öğeler çıkar
+            self.run_once(tmp, self.NOW + timedelta(hours=47), previous=self.reader(tmp))
             items = feed.parse(Path(tmp, "makale", cat["slug"], "rss.xml").read_text(encoding="utf-8"))
-            cutoff = self.NOW + timedelta(hours=48) - timedelta(hours=config.FEED_AGE_HOURS)
+            cutoff = self.NOW + timedelta(hours=47) - timedelta(hours=config.FEED_AGE_HOURS)
             self.assertTrue(all(i["pub"] >= cutoff for i in items))
-            self.assertEqual(len(items), 3)  # 36 saatlik pencerede 3 çalışma (+12, +24 ve +48'in yenisi hariç) kalır
+            self.assertEqual(len(items), 6)  # 36 saatlik pencerede +12 ve +24 çalışmaları (4 öğe) + 47. saatin 2 yeni öğesi
 
     def test_previously_used_page_ids_are_not_reused(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -405,6 +451,22 @@ class TestPipeline(Base):
                         if i["guid"].startswith("wpr-1001-"))
             self.assertEqual(count, 1)          # ikinci çalışmada yeniden üretilmedi
 
+    def test_tarihte_bugun_only_todays_events_and_24h_window(self):
+        cat = next(c for c in config.CATEGORIES if c["slug"] == "tarihte-bugun")
+        with tempfile.TemporaryDirectory() as tmp:
+            pool = FakePool()
+            run, _ = self.run_once(tmp, self.NOW, pool=pool)
+            items = self.reader(tmp)(cat)
+            self.assertTrue(1 <= len(items) <= 10)
+            prompts = [m for m in pool.seen if "Kategori: Tarihte Bugün" in m]
+            self.assertEqual(len(prompts), cat["per_run"])
+            self.assertTrue(all("Yıldönümü olayı" in m for m in prompts))   # her makale bugünün olayından kurulur
+            run2, _ = self.run_once(tmp, self.NOW + timedelta(hours=12), previous=self.reader(tmp))
+            run3, _ = self.run_once(tmp, self.NOW + timedelta(hours=30), previous=self.reader(tmp))
+            old = {i["guid"] for i in items}
+            now_items = self.reader(tmp)(cat)
+            self.assertFalse(old & {i["guid"] for i in now_items})       # 24 saatten eski öğeler kalmadı
+
     def test_failure_keeps_previous_items_and_isolated(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.run_once(tmp, self.NOW)
@@ -414,12 +476,12 @@ class TestPipeline(Base):
             cat = config.CATEGORIES[0]
             xml = Path(tmp, "makale", cat["slug"], "rss.xml").read_text(encoding="utf-8")
             feed.validate(xml)
-            self.assertEqual(len(feed.parse(xml)), 1)  # yeni yok -> eski öğe yaşına bakılmadan korunur
+            self.assertEqual(len(feed.parse(xml)), 2)  # yeni yok -> eski öğe yaşına bakılmadan korunur
 
     def test_failure_without_previous_writes_nothing(self):
         with tempfile.TemporaryDirectory() as tmp:
             _, (report, empty) = self.run_once(tmp, self.NOW, FakePool(fail=True))
-            self.assertEqual(len(empty), 13)
+            self.assertEqual(len(empty), len(config.CATEGORIES))
             self.assertEqual(list(Path(tmp).rglob("*.xml")), [])  # öğesiz akış yazılmaz
 
     def test_one_category_failure_does_not_stop_others(self):
@@ -435,7 +497,7 @@ class TestPipeline(Base):
         with tempfile.TemporaryDirectory() as tmp:
             _, (report, empty) = self.run_once(tmp, self.NOW, pool)
             self.assertEqual(empty, ["Din ve İnanç"])
-            self.assertEqual(sum(1 for _, new, _ in report if new), 12)
+            self.assertEqual(sum(1 for _, new, _ in report if new), len(config.CATEGORIES) - 1)
 
     def test_invalid_output_never_written(self):
         class BadPool(FakePool):
@@ -444,7 +506,7 @@ class TestPipeline(Base):
 
         with tempfile.TemporaryDirectory() as tmp:
             _, (report, empty) = self.run_once(tmp, self.NOW, BadPool())
-            self.assertEqual(len(empty), 13)
+            self.assertEqual(len(empty), len(config.CATEGORIES))
             self.assertEqual(list(Path(tmp).rglob("*.xml")), [])
 
 
@@ -473,7 +535,7 @@ class TestOffline(unittest.TestCase):
         out = ["Deneme Konusu (Arapça: مثال; d. 1850), farklı toplumların yaşamını etkilemiş önemli bir kavramdır. "
                "Kavram hem günlük hayatta hem de bilimsel tartışmalarda sıkça anılır ve birçok alanla ilişkilidir.", ""]
         for n in range(sections):
-            h = f"Bölüm {chr(65 + n)}"
+            h = f"Bölüm {chr(65 + n)} Ayrıntıları"
             out += [f"== {h} ==", ""]
             for i in range(per):
                 out += [para(h, i + 1), "", "Kısa satır", ""]
@@ -529,20 +591,19 @@ class TestOffline(unittest.TestCase):
     def test_seo_titles_follow_hierarchy_and_style(self):
         cases = [
             ("Nikola Tesla", "Nikola Tesla (d. 10 Temmuz 1856 – ö. 7 Ocak 1943), Sırp asıllı mucit ve mühendistir. "
-             "Nikola Tesla alternatif akım çalışmalarıyla tanınır.", ["Erken yaşamı", "İcatları", "Ölümü", "Mirası"],
-             "Nikola Tesla'nın Hayatı ve İcatları"),
+             "Nikola Tesla alternatif akım çalışmalarıyla tanınır.", ["Erken yaşamı", "İcatları", "Ölümü", "Mirası"]),
             ("Göbeklitepe", "Göbeklitepe, Şanlıurfa'da bulunan tarih öncesi bir tören yeridir. Göbeklitepe en eski anıtsal "
-             "yapılardan biri sayılır.", ["Tarihçe", "Arkeolojik önemi", "Yapılar", "Koruma"],
-             "Göbeklitepe'nin Tarihi ve Arkeolojik Önemi"),
+             "yapılardan biri sayılır.", ["Tarihçe", "Arkeolojik önemi", "Yapılar", "Koruma", "Keşfi"]),
             ("Safran", "Safran, çiğdem bitkisinin kurutulmuş stigmalarından elde edilen bir baharattır. Safran en pahalı "
              "baharatlar arasındadır; safran üretimi emek ister. Safran ürünleri geniş kullanılır.",
-             ["Yetiştiriciliği", "Ekonomik önemi", "Kullanım alanları", "Sağlık etkileri"],
-             "Safranın Yetiştiriciliği ve Ekonomik Önemi"),
+             ["Yetiştiriciliği", "Ekonomik önemi", "Kullanım alanları", "Sağlık etkileri", "Tarihçe"]),
         ]
-        for title, lead, heads, expected in cases:
+        for title, lead, heads in cases:
             art = offline.compose(self.CAT, self.src(title=title, text=self.build(lead, heads)), [])
-            self.assertEqual(art["title"], expected)
+            self.assertTrue(config.SEO_TITLE_MIN <= len(art["title"]) <= config.SEO_TITLE_MAX, art["title"])
+            self.assertTrue(art["title"].startswith(title[:5]), art["title"])    # odak anahtar kelime başta
             self.assertIn(article.tr_lower(art["keywords"][0]), article.tr_lower(art["desc"]))
+            self.assertTrue(config.META_MIN <= len(art["desc"]) <= config.META_MAX)
             self.assert_hierarchy(art, self.CAT)
 
     def test_heading_cleanup_merges_duplicates_and_lone_subheadings(self):
@@ -558,9 +619,29 @@ class TestOffline(unittest.TestCase):
 
     def test_title_has_no_category_or_artificial_prefix(self):
         for cat in config.CATEGORIES:
-            art = offline.compose(cat, self.src(title="Kısa"), [])
+            art = offline.compose(cat, self.src(title="Kısa Konu"), [])
             for bad in ("Kimdir", "Temel Bilgiler", "Hakkında", cat["name"]):
                 self.assertNotIn(bad, art["title"])
+
+    TECH = next(c for c in config.CATEGORIES if c["slug"] == "yapay-zeka")
+
+    def test_tech_titles_are_50_to_60_chars_and_start_with_keyword(self):
+        lead = ("Python, genel amaçlı ve yüksek düzeyli bir programlama dilidir. Python okunabilir sözdizimiyle tanınır "
+                "ve yazılım dünyasında geniş biçimde kullanılır.")
+        heads = ["Tarihçe", "Sözdizimi ve anlambilim", "Kütüphaneler", "Sürümler", "Kullanım alanları"]
+        seen = set()
+        for pid in range(40):
+            art = offline.compose(self.TECH, self.src(title="Python", pageid=pid, text=self.build(lead, heads)), [])
+            self.assertTrue(config.SEO_TITLE_MIN <= len(art["title"]) <= config.SEO_TITLE_MAX, art["title"])
+            self.assertTrue(art["title"].startswith("Python"), art["title"])
+            self.assertEqual(art["title"].count(" ve "), 1, art["title"])   # "ve ... ve" çifti yok
+            seen.add("Üzerine" in art["title"])
+        self.assertGreater(len(seen), 1)   # tek bir başlık kalıbı tekrarlanmıyor
+
+    def test_tech_title_rejected_when_it_cannot_reach_50(self):
+        lead = "Kısa, bir örnek maddedir. Kısa maddesi sınama içindir."
+        with self.assertRaises(article.ArticleError):
+            offline.compose(self.TECH, self.src(title="Kısa", text=self.build(lead, ["A", "B", "C"])), [])
 
     def test_genitive_suffix_harmony(self):
         g = offline._genitive
@@ -575,7 +656,8 @@ class TestOffline(unittest.TestCase):
         kinds = [b[0] for b in art["blocks"]]
         self.assertEqual(kinds[0], "p")
         self.assertEqual(kinds.count("h2"), 5)
-        self.assertTrue(100 <= len(art["desc"]) <= 165 and 15 <= len(art["title"]) <= 65)
+        self.assertTrue(config.META_MIN <= len(art["desc"]) <= config.META_MAX)
+        self.assertTrue(config.SEO_TITLE_MIN <= len(art["title"]) <= config.SEO_TITLE_MAX)
         self.assertNotIn("Kaynakça", [b[1] for b in art["blocks"]])
         self.assertNotIn("مثال", " ".join(b[1] for b in art["blocks"] if b[0] == "p"))
         self.assertNotIn("Kısa satır", " ".join(b[1] for b in art["blocks"]))
@@ -613,7 +695,7 @@ class TestOffline(unittest.TestCase):
             report, empty = run.run(tmp)
             self.assertEqual(empty, [])
             files = list(Path(tmp).rglob("rss.xml"))
-            self.assertEqual(len(files), 13)
+            self.assertEqual(len(files), len(config.CATEGORIES))
             self.assertIn("CC BY-SA 4.0", files[0].read_text(encoding="utf-8"))
 
     def test_main_without_keys_uses_offline_mode(self):
