@@ -6,10 +6,75 @@
     <description>Spor dalları, turnuvalar, geleneksel oyunlar ve video oyunları.</description>
     <language>tr</language>
     <copyright>Makaleler Türkçe Vikipedi içeriğinden derlenmiştir; kaynak madde bağlantısı her makalede verilir. Vikipedi metni CC BY-SA 4.0 lisanslıdır.</copyright>
-    <lastBuildDate>Mon, 07 Dec 2026 11:41:01 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 05:15:31 GMT</lastBuildDate>
     <ttl>720</ttl>
     <generator>wikipedia-premium-rss</generator>
     <atom:link href="https://auto.mifrm.workers.dev/makale/spor-ve-oyunlar/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Eğitici Video Oyununun Tanısı ve Tarihi</title>
+      <link>https://tr.wikipedia.org/wiki/E%C4%9Fitici_video_oyunu</link>
+      <description>Eğitici Video Oyunu: Eğitici video oyunları, oyunculara öğrenme veya beceri geliştirme değeri sunmayı amaçlayan dijital oyunlardır.</description>
+      <pubDate>Tue, 08 Dec 2026 05:15:23 GMT</pubDate>
+      <guid isPermaLink="false">wpr-3325676-202612080515</guid>
+      <category>Spor ve Oyunlar</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>Eğitici Video Oyunu, Eğitici Video Oyunu tanısı</dc:subject>
+      <content:encoded><![CDATA[<p>Eğitici video oyunları, oyunculara öğrenme veya beceri geliştirme değeri sunmayı amaçlayan dijital oyunlardır. Bu tür oyunlar, bilgi aktarımının yanı sıra bilişsel, duyuşsal ve psikomotor becerilerin gelişimini destekleyici niteliktedir. Eğitici oyunlar genellikle eğitsel yazılım ile video oyunu kavramlarının birleşiminden doğmuş olup, edutainment (eğlence + eğitim = eğitlence) kavramı çerçevesinde tanımlanır. Bu kapsamda, eğitici oyunlar bir yandan eğlenceli bir deneyim sunarken diğer yandan öğrenme sürecine katkıda bulunur.</p>
+<p>Bazı eğitici oyunlar doğrudan müfredat temelli ve uzman danışmanların katkısıyla geliştirilirken, bazıları daha çok eğlence odaklı olup dolaylı yoldan eğitsel içerikler barındırır. Özellikle çocuklara yönelik olan bu oyunlar, aynı zamanda gençler ve yetişkinler için de tasarlanabilmektedir.</p>
+<p>Eğitici video oyunları, öğretmenlerin ders içeriklerini zenginleştirmek, okuma, matematik, bilim, dil öğrenimi gibi temel becerileri kazandırmak ve yeni yetkinlikler geliştirmek için kullandığı araçlardan biridir. Eğitimde oyunlaştırma, öğrencilerin öğrenme sürecinde daha aktif roller üstlenmesini sağlar ve onların dijital okuryazarlık gibi 21. yüzyıl becerilerini geliştirmelerine katkı sunar.</p>
+<p>Son yıllarda yapılan çalışmalar, video oyunlarının –içerikleri şiddet içerse bile– çocukların bilişsel ve duygusal gelişimlerini destekleyebileceğini ortaya koymuştur. Bu bulgular, dünya genelinde birçok eğitimcinin eğitici video oyunlarının öğrenme sürecine katkısını fark etmesine ve bu oyunları sınıf içi etkinliklere entegre etmesine neden olmuştur.</p>
+<h2>Tanım</h2>
+<p>Eğitici video oyunları, oyunlaştırma unsurlarını kullanarak öğrenme hedeflerine ulaşmayı amaçlayan dijital uygulamalardır. Bu oyunlar okul öncesinden yetişkin eğitimine kadar birçok seviyede kullanılabilir. Genellikle matematik, dil öğrenimi, tarih, fen bilimleri, coğrafya ve problem çözme gibi akademik ya da bilişsel becerileri geliştirmeyi hedeflerler.</p>
+<p>Edutainment (eğlendirici öğretim) oyunları: Bu tür oyunlar, genellikle konu tekrarı (drill) esasına dayanır ve öğrenilecek içeriği doğrusal bir biçimde sunarken eğlenceli ögelerle süslenir.</p>
+<p>Etkileşim odaklı eğitici oyunlar: Bu oyunlar, yaratıcı düşünmeyi teşvik eder ve kullanıcının karar alma süreçlerine daha aktif biçimde katılmasını sağlar. Genellikle doğrusal olmayan yapıdadırlar ve problemi çözmeye yönelik senaryolar barındırırlar.</p>
+<p>Eğitici oyunların çoğu doğrudan sınıf ortamında veya evde kullanılmak üzere geliştirilse de, bazı ticari oyunlar da eğitsel potansiyele sahiptir. Age of Empires, Civilization veya Total War gibi tarih temelli strateji oyunları, içerdiği tarihi bilgiler ve oyun içi ansiklopediler aracılığıyla öğrenmeye katkı sunabilir. Bu tür oyunlar doğrudan eğitsel amaçlarla geliştirilmemiş olsa da kullanıcıya sosyal, tarihsel ve ekonomik süreçleri keşfetme imkânı verir.</p>
+<p>SimCity ve Caesar serisi: Şehir yönetimi üzerinden toplumsal, ekonomik ve pratik süreçleri öğretir.</p>
+<p>Civilization ve Europa Universalis serisi: Tarih, siyaset, ekonomi ve askeri yapıların evrimini modelleyerek tarihsel düşünme becerilerini geliştirir.</p>
+<p>Railroad Tycoon ve Rails Across America: Demiryolu mühendisliği, lojistik ve ticaret tarihine dair içgörüler sunar.</p>
+<p>GeoGuessr ve PlaceSpotting: Coğrafi yer belirleme ve harita okuryazarlığı becerileri kazandırır.</p>
+<p>Quantum Moves ve A Slower Speed of Light: Kuantum mekaniği ve özel görelilik gibi ileri düzey fizik kavramlarını oyun yoluyla sezdirir.</p>
+<p>HyperRogue ve Hyperbolica: Öklid dışı geometriye dair kavramların sezgisel anlaşılmasını hedefler.</p>
+<p>The Patrician: Ticaret, kaynak yönetimi ve ekonomik dengeyi öğreten ticaret simülasyonları içerir.</p>
+<p>Bot Colony (2013): İngilizce pratik yapmayı amaçlayan, yapay zekâ destekli bir macera oyunu olup, oyuncuların robotlarla doğal dil diyaloğu kurmasını sağlar.</p>
+<p>Bu tür oyunlar akademik literatürde de yer almakta ve bazı eğitimciler tarafından ders materyali olarak benimsenmektedir.</p>
+<h2>Tasarım</h2>
+<p>1990&#x27;lı yılların ortalarından itibaren geliştirilen birçok eğitici oyun, özellikle çocuklara yönelik evde öğrenme deneyimlerine hitap edecek şekilde tasarlanmıştır. Zamanla bu oyunların bazıları okul müfredatlarıyla ilişkilendirilmiş, örneğin İngiltere’nin National Curriculum (Ulusal Müfredat) programına uygun hale getirilmiştir.</p>
+<p>Disney Interactive Learning – Winnie the Pooh, Aladdin, Mickey Mouse gibi karakterler aracılığıyla öğrenmeyi eğlenceyle bütünleştirir.</p>
+<p>GCompris – Bilgisayar okuryazarlığından fen bilimlerine kadar çok sayıda etkinlik sunan özgür ve açık kaynaklı bir eğitim yazılımıdır.</p>
+<p>JumpStart ve Blaster Learning System – Knowledge Adventure tarafından geliştirilen, yaşa göre yapılandırılmış dijital öğrenme sistemleri.</p>
+<p>Reader Rabbit, The ClueFinders ve Zoombinis – The Learning Company tarafından üretilen; eleştirel düşünme, okuma ve matematik becerilerini destekleyen oyun serileri.</p>
+<p>Son dönemde çocukların ince motor becerilerini ve yaratıcılığını geliştiren çevrim içi boyama kitapları ve interaktif sanat araçları da eğitici oyun tasarımı kategorisine dahil edilmektedir. Bu tür platformlar çocukların rahatlamasını sağlarken aynı zamanda sanat yoluyla öğrenmelerini teşvik eder.</p>
+<p>Araştırmalar, oyun temelli öğrenmenin çocukların düşünme, problem çözme ve yaratıcılık becerilerini geliştirdiğini ortaya koymaktadır. Çocuk psikolojisi ve eğitim alanında tanınan araştırmacılardan biri olan Kathy Hirsh-Pasek, oyunla öğrenmenin öğretim programlarına entegre edilmesi gerektiğini savunmakta ve çocukların etkileşimli ve eğlenceli etkinlikler sırasında daha derin ve kalıcı öğrendiklerini vurgulamaktadır.</p>
+<h2>Tarihçe</h2>
+<p>Eğitici video oyunlarının kökeni, 1960’lı yıllara kadar uzanır. İlk örneklerden biri olarak kabul edilen The Sumerian Game (1964), kaynak yönetimi üzerine kurulu olup ilköğretim öğrencileri için tasarlanmış ilk bilgisayar oyunudur. Bu dönemde eğitimde simülasyonlara ve oyunlaştırmaya ilgi duyan akademisyen Clark C. Abt, 1970 yılında yayımladığı Serious Games adlı kitabında, yaşamı simüle eden oyunların eğitsel potansiyelini teorik çerçeveye oturtmuştur.</p>
+<p>1980’li yılların başında, eğitici oyunlar farklı sebeplerle daha yaygın hâle gelmeye başladı. 1983 yılında yaşanan büyük video oyunu sektörü krizi (video game crash), Atari 2600 gibi konsolların yazılım pazarında büyük bir çöküşe neden olurken, ev tipi bilgisayarların yükselişiyle birlikte eğitici içerikli yazılımlar öne çıktı. Aynı yıllarda arcade salonlarına yönelik artan toplumsal kaygılar (şiddet, bağımlılık vb.) sonucu, ailelerin eğitsel ve güvenli görülen ev tabanlı oyunlara yönelmesi de bu gelişimi destekledi.</p>
+<p>1983 yılında İngiltere&#x27;de, Oric 1 ve Spectrum mikro bilgisayarları için geliştirilen ve arcade edutainment olarak tanımlanan yazılım paketleri, &quot;edutainment&quot; teriminin ticari anlamda ilk kullanımlarından biri olarak kayda geçti. Bu paket, İngiliz hükûmeti destekli bir eğitim programı olan Telford ITEC tarafından sunuldu ve isminin yaratıcısı Chris Harvey oldu.</p>
+<p>1980&#x27;lerin ikinci yarısından itibaren, The Oregon Trail (1971), Reader Rabbit (1983), Math Blaster (1983) ve Seven Cities of Gold (1984) gibi oyunlar büyük başarı elde etti. Bu oyunlar, hem eğitici yazılımların eğlenceli hâle gelmesini sağladı hem de &quot;edutainment&quot; kavramını yaygınlaştırdı.</p>
+<p>2000’li yıllarda internetin yaygınlaşmasıyla birlikte çevrim içi eğitim platformları, eğitici oyunlarla bütünleşti. Flash tabanlı oyun siteleri, okul müfredatlarına paralel içeriklerle öğrenciler için yeni öğrenme kanalları sundu. Bu dönemde Kahoot!, BrainPOP, Duolingo gibi platformlar yükselişe geçti. Mobil teknolojilerle birlikte öğrenme, taşıması kolay bir deneyime dönüştü.</p>
+<p>Günümüzde eğitici oyunlar; artırılmış gerçeklik (AR), sanal gerçeklik (VR), yapay zekâ (AI) ve bireyselleştirilmiş öğrenme algoritmalarıyla desteklenmektedir. Öte yandan, bu tür oyunların ne derece eğitici olduğu konusu bazı araştırmacılar tarafından eleştiriye tabi tutulmuştur.</p>
+<p>Örneğin, oyunların eğitsel etkisi üzerine araştırmalar yapan psikolog Simon Egenfeldt-Nielsen, eğitici bilgisayar oyunlarını bilişsel yöntemlerine göre üç temel kategoriye ayırmakta ve bu alandaki akademik çalışmaların metodolojik açıdan eksiklik taşıdığını savunmaktadır.</p>
+<h2>Kullanım Alanları</h2>
+<p>Eğitici video oyunları, farklı yaş gruplarına ve eğitim düzeylerine hitap eden çok çeşitli alanlarda kullanılmaktadır. Bu oyunlar, geleneksel öğretim yöntemlerine alternatif sunarak öğrenmeyi daha etkileşimli, kişiselleştirilmiş ve motive edici hâle getirme potansiyeline sahiptir.</p>
+<h3>Erken Çocukluk ve Okul Öncesi Eğitim</h3>
+<p>Okul öncesi dönemde eğitici oyunlar genellikle temel bilişsel becerileri (renkler, şekiller, sayılar), motor koordinasyon yetilerini ve dil gelişimini desteklemek amacıyla kullanılır. GCompris gibi açık kaynaklı yazılımlar, bu yaş grubuna uygun birçok etkinlik sunar. Ayrıca Disney Interactive ve The Learning Company tarafından geliştirilen çizgi film temelli oyunlar, eğlence yoluyla öğrenmeyi destekler.</p>
+<h3>İlköğretim ve Ortaöğretim</h3>
+<p>İlkokul ve ortaokul düzeyinde, eğitici video oyunları fen bilimleri, matematik, tarih, coğrafya ve okuryazarlık gibi derslerde kullanılabilir. Minecraft: Education Edition gibi platformlar, öğrencilerin problem çözme, iş birliği ve yaratıcılık gibi becerilerini geliştirirken aynı zamanda ders içeriğiyle uyumlu etkinlikler sunar. Kahoot!, Quizlet ve Wordwall gibi araçlar, sınıf içi etkileşimi artıran oyun tabanlı sınavlar ve etkinliklerle yaygın olarak kullanılmaktadır.</p>
+<p>Yetişkinler için tasarlanmış eğitici oyunlar, özellikle mesleki eğitim, yabancı dil öğrenimi ve teknik beceri geliştirme alanlarında tercih edilir. Havacılık, sağlık, savunma ve mühendislik gibi yüksek riskli sektörlerde kullanılan simülasyon oyunları, bireylerin mesleki deneyim kazanmasını sağlar. Duolingo gibi dil öğrenme platformları ise oyunlaştırılmış yapısıyla her yaş grubundan kullanıcıya hitap etmektedir.</p>
+<h3>Yabancı Dil Eğitimi</h3>
+<p>Eğitici oyunlar, dil öğrenme sürecini destekleyen en etkili araçlardan biri hâline gelmiştir. Duolingo, Memrise, Babbel gibi platformlar kullanıcıya seviye bazlı ilerleme, görsel destek, günlük görevler ve rozet sistemi sunarak motivasyonu yüksek tutar. Ayrıca oyun içi diyaloglarla dil girdisi ve çıktısı sağlayan simülasyon temelli oyunlar da yabancı dil pratiği için kullanılmaktadır.</p>
+<h3>Özel Eğitim</h3>
+<p>Bireysel öğrenme gereksinimi duyan öğrenciler için uyarlanmış eğitici video oyunları, özel eğitim alanında güçlü bir destekleyici araçtır. Otizm spektrum bozukluğu, dikkat eksikliği, disleksi gibi durumlarda kullanılan oyunlar, öğrencinin dikkatini toplamasına, yeni beceriler edinmesine ve özgüven kazanmasına yardımcı olabilir. Bu tür oyunlar genellikle kişiselleştirilmiş öğrenme hızı ve çoklu duyusal girdiler üzerine kuruludur.</p>
+<p>COVID-19 pandemisi sonrasında eğitici oyunlar, uzaktan eğitim süreçlerinde önemli bir rol oynamaya başlamıştır. Öğrencilerin çevrimiçi ortamda etkileşimini sürdürmek, ekran başında dikkatlerini korumak ve öğrenme çıktısını artırmak amacıyla pek çok okul, oyunlaştırılmış uygulamalara yönelmiştir.</p>
+<h2>Eleştiriler ve Tartışmalar</h2>
+<p>Aşırı ekran süresi: Eğitici içerikler barındırsa bile uzun süreli ekran maruziyeti, özellikle çocuklarda göz yorgunluğu, dikkat dağınıklığı ve fiziksel hareketsizlik gibi sağlık sorunlarına neden olabilir.</p>
+<p>Eğlencenin öğrenme hedeflerinin önüne geçmesi: Bazı oyunlarda görsellik, animasyon ve ödül sistemleri, öğrenme içeriğinin önüne geçebilir. Bu durumda öğrenciler bilgiyi değil, sadece oyunu &quot;kazanma&quot; motivasyonuyla hareket eder.</p>
+<p>Dışsal motivasyona aşırı bağımlılık: Rozet, puan, seviye atlama gibi ödül mekanizmaları, öğrencilerin içsel öğrenme isteğini köreltebilir. Oyunsuz ortamda öğrenmeye yönelik isteksizlik oluşabilir (extrinsic vs. intrinsic motivation tartışması).</p>
+<p>Sosyoekonomik eşitsizlikler ve erişim: Eğitici oyunlara erişim, dijital cihazlara, hızlı internete ve teknik bilgiye bağlıdır. Bu durum, düşük gelirli öğrencilerin kaliteli eğitsel oyunlara ulaşmasını zorlaştırabilir ve fırsat eşitsizliğini artırabilir.</p>
+<p>Pedagojik geçerlilik sorunları: Bazı eğitici oyunlar, pedagojik temele dayanmadan yalnızca &quot;öğretiyor gibi&quot; görünmektedir. Uzman danışmanlık alınmadan geliştirilen bu oyunlar, öğrencide yanlış kavram gelişimine ya da yüzeysel öğrenmeye yol açabilir.</p>
+<p>Ayrımcılık ve içerik sorunları: Bazı ticari eğitici oyunlar, cinsiyet kalıpları, kültürel önyargılar veya sömürgeci tarih anlatıları içerebilir. Bu durum, özellikle tarih veya coğrafya temelli oyunlarda eleştiri konusu olmaktadır.</p>
+<p>Bağımlılık riski ve denetimsiz kullanım: Öğrencilerin oyunlara karşı aşırı bağlılık geliştirmesi, zaman yönetimi sorunları doğurabilir. Eğitici bile olsa, oyunların bağımlılık yapıcı tasarım unsurları taşıması etik açıdan tartışmalıdır.</p>
+<p>Bu eleştiriler doğrultusunda birçok eğitimci ve araştırmacı, eğitici oyunların pedagojik danışmanlık eşliğinde, dengeli ve ölçülü biçimde eğitim ortamlarına entegre edilmesi gerektiğini savunmaktadır.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Paletli Yüzmenin Kuralları ve Tarihi</title>
       <link>https://tr.wikipedia.org/wiki/Paletli_y%C3%BCzme</link>
