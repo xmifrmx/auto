@@ -22,7 +22,7 @@ LLM_TRIES = 3              # bir konu için en çok üretim denemesi
 MAX_LLM_CALLS = 90         # tek çalışmadaki toplam model isteği üst sınırı
 RUN_DEADLINE_SECONDS = 20 * 60  # bu süreden sonra yeni üretim başlatılmaz
 SEO_TITLE_MIN, SEO_TITLE_MAX, SEO_TITLE_TARGET = 50, 60, 55  # Yoast başlık sınırları (seo_title=True kategoriler)
-ATTRIBUTION = True          # makale sonuna Vikipedi kaynak/lisans notu eklenir (yalnızca metin; bağlantı yok)
+ATTRIBUTION = False          # makale sonuna Vikipedi kaynak/lisans notu eklenir (yalnızca metin; bağlantı yok)
 ATTRIBUTION_LINK = False    # True: kaynak notuna Vikipedi bağlantısı da eklenir (makale içinde dış bağlantı istenmiyorsa False)
 META_MIN, META_MAX = 120, 155   # Yoast meta açıklama sınırları (yeşil aralık 120-156)
 
