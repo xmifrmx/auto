@@ -1,4 +1,4 @@
-"""Sabit ayarlar ve 13 kategorinin tanımı. Başka kategori eklenmez."""
+"""Sabit ayarlar ve kategori tanımları: 13 genel + 7 teknoloji + Tarihte Bugün (toplam 21); hepsinde Yoast başlık/açıklama sınırları geçerli."""
 import os
 import re
 from datetime import timedelta, timezone
@@ -21,7 +21,10 @@ OFFLINE_SOURCE_CHARS = 10 ** 9  # yerel modda kaynak metin kırpılmaz (sınırs
 LLM_TRIES = 3              # bir konu için en çok üretim denemesi
 MAX_LLM_CALLS = 90         # tek çalışmadaki toplam model isteği üst sınırı
 RUN_DEADLINE_SECONDS = 20 * 60  # bu süreden sonra yeni üretim başlatılmaz
-ATTRIBUTION = False         # makale sonuna Vikipedi kaynak notu eklenir
+SEO_TITLE_MIN, SEO_TITLE_MAX, SEO_TITLE_TARGET = 50, 60, 55  # Yoast başlık sınırları (seo_title=True kategoriler)
+ATTRIBUTION = True          # makale sonuna Vikipedi kaynak/lisans notu eklenir (yalnızca metin; bağlantı yok)
+ATTRIBUTION_LINK = False    # True: kaynak notuna Vikipedi bağlantısı da eklenir (makale içinde dış bağlantı istenmiyorsa False)
+META_MIN, META_MAX = 120, 155   # Yoast meta açıklama sınırları (yeşil aralık 120-156)
 
 _TR_MAP = str.maketrans("çğıöşüÇĞİÖŞÜâîûÂÎÛ", "cgiosuCGIOSUaiuAIU")
 
@@ -43,9 +46,15 @@ def site_url() -> str:
     return "http://localhost:8000"
 
 
-def _cat(name, desc, seeds, style, person=False, per_run=1, feed_max=3):
+def _cat(name, desc, seeds, style, person=False, per_run=2, feed_max=10, seo_title=True, today=False, age_hours=None):
     return {"name": name, "slug": slugify(name), "desc": desc, "seeds": seeds, "style": style,
-            "person": person, "per_run": per_run, "feed_max": feed_max}
+            "person": person, "per_run": per_run, "feed_max": feed_max, "seo_title": seo_title,
+            "today": today, "age_hours": age_hours}
+
+
+def _tech(name, desc, seeds, style):
+    """Teknoloji kategorisi: varsayılan ayarlarla (çalışma başına 2 makale, akışta en çok 10 öğe) aynıdır."""
+    return _cat(name, desc, seeds, style)
 
 
 CATEGORIES = [
@@ -90,7 +99,7 @@ CATEGORIES = [
          ["savaş", "devrim", "antlaşma", "imparatorluk", "medeniyet", "isyan", "keşifler", "Osmanlı",
           "Roma", "Orta Çağ", "Soğuk Savaş", "arkeoloji", "krallık", "tarihî olay"],
          "Olayı nedenleri, akışı ve sonuçlarıyla kronolojik anlat; yorumları olgulardan ayır.",
-         per_run=2, feed_max=4),
+         ),
     _cat("Teknoloji ve Uygulamalı Bilimler", "Mühendislik, bilişim, enerji ve icatlar üzerine makaleler.",
          ["bilgisayar", "yapay zekâ", "mühendislik", "enerji", "internet", "uzay araştırmaları", "robotik",
           "telekomünikasyon", "malzeme bilimi", "otomobil", "havacılık", "yenilenebilir enerji",
@@ -108,4 +117,44 @@ CATEGORIES = [
           "Arap hekim", "Türk bilim insanı", "Polonyalı astronom", "Osmanlı sultanı"],
          "Kişinin yaşamını ve katkısını kronolojik, abartısız ve tarafsız biçimde anlat.",
          person=True),
+    # ---- Teknoloji kategorileri (mevcut 13 kategoriye dokunmadan eklenmiştir) ----
+    _tech("Teknoloji", "Güncel teknolojiler, dijital dönüşüm, akıllı cihazlar ve yeni nesil çözümler üzerine makaleler.",
+          ["teknoloji şirketi", "akıllı telefon", "dijital dönüşüm", "bulut bilişim", "nesnelerin interneti", "5G",
+           "elektrikli araç", "sanal gerçeklik", "artırılmış gerçeklik", "blok zinciri", "kuantum bilgisayar",
+           "giyilebilir teknoloji", "akıllı ev", "yarı iletken üretimi"],
+          "Teknolojinin neyi mümkün kıldığını somut bir kullanım örneğiyle anlat; işleyişi ve etkisini sade bir dille aç."),
+    _tech("Yapay Zekâ", "Yapay zekâ, makine öğrenimi, dil modelleri ve akıllı sistemler üzerine makaleler.",
+          ["yapay zekâ", "makine öğrenimi", "derin öğrenme", "büyük dil modeli", "sinir ağı", "doğal dil işleme",
+           "bilgisayarla görme", "üretken yapay zekâ", "ChatGPT", "pekiştirmeli öğrenme", "yapay zekâ etiği",
+           "konuşma tanıma", "öneri sistemi", "yapay genel zekâ"],
+          "Kavramı gündelik bir örnekle tanıt; çalışma mantığını, sınırlarını ve tartışma noktalarını dengeli anlat."),
+    _tech("Sosyal Medya", "Sosyal ağlar, içerik üreticiliği ve dijital iletişim platformları üzerine makaleler.",
+          ["sosyal medya", "sosyal ağ", "Instagram", "TikTok", "YouTube", "Facebook", "Twitter", "Telegram",
+           "WhatsApp", "LinkedIn", "Reddit", "Discord", "içerik üreticisi", "influencer"],
+          "Platformun ortaya çıkışını, kullanım biçimini ve topluma etkisini kronolojik ve tarafsız anlat."),
+    _tech("Siber Güvenlik", "Bilgi güvenliği, siber saldırılar, şifreleme ve dijital korunma yöntemleri.",
+          ["bilgi güvenliği", "siber saldırı", "kötü amaçlı yazılım", "fidye yazılımı", "şifreleme", "güvenlik duvarı",
+           "kimlik avı", "sızma testi", "açık anahtarlı şifreleme", "sıfır gün açığı", "VPN", "kimlik doğrulama",
+           "botnet", "veri ihlali"],
+          "Tehdidi ve korunma ilkelerini anlat; saldırı yöntemlerini adım adım uygulanabilir bir kılavuza dönüştürme."),
+    _tech("Yazılım ve Programlama", "Programlama dilleri, yazılım geliştirme yöntemleri ve açık kaynak dünyası.",
+          ["programlama dili", "yazılım mühendisliği", "algoritma", "Python", "JavaScript", "açık kaynak",
+           "işletim sistemi", "veri tabanı", "web geliştirme", "sürüm kontrol sistemi",
+           "nesne yönelimli programlama", "yazılım mimarisi", "Linux", "uygulama programlama arayüzü"],
+          "Aracın hangi sorunu çözdüğünü, nasıl çalıştığını ve nerede kullanıldığını bir geliştiricinin gözünden anlat."),
+    _tech("Donanım ve Mobil", "İşlemciler, mobil cihazlar, bellek ve bilgisayar donanımı üzerine makaleler.",
+          ["mikroişlemci", "grafik işlem birimi", "tablet bilgisayar", "bilgisayar belleği", "anakart", "ekran teknolojisi",
+           "kablosuz iletişim", "bilgisayar donanımı", "pil teknolojisi", "Android", "iOS", "işlemci mimarisi",
+           "sabit disk", "akıllı saat"],
+          "Donanımın iç yapısını ve performansa etkisini sade anlat; teknik terimleri ilk geçtiği yerde açıkla."),
+    _tech("İnternet ve Web", "İnternetin altyapısı, web teknolojileri, arama motorları ve dijital hizmetler.",
+          ["internet", "web tarayıcısı", "arama motoru", "e-ticaret", "bulut depolama", "alan adı", "web sitesi",
+           "dijital medya", "akış hizmeti", "e-posta", "internet protokolü", "içerik yönetim sistemi",
+           "dijital pazarlama", "çevrimiçi hizmet"],
+          "Hizmetin ya da altyapının arka planını, tarihçesini ve günlük kullanımdaki yerini anlaşılır biçimde anlat."),
+    # ---- Tarihte Bugün: yalnızca bugünün yıldönümü olaylarından; akış 24 saatte yenilenir ----
+    _cat("Tarihte Bugün", "Bugünün tarihinde yaşanmış olaylar, doğumlar ve dönüm noktaları üzerine makaleler.",
+         ["savaş", "devrim", "antlaşma", "imparatorluk", "keşif", "isyan", "Osmanlı", "arkeoloji", "krallık", "tarihî olay"],
+         "Olayı nedenleri, akışı ve sonuçlarıyla kronolojik anlat; bugünün tarihini girişte an, yorumları olgulardan ayır.",
+         per_run=3, feed_max=10, seo_title=True, today=True, age_hours=24),
 ]

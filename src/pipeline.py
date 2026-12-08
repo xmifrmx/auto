@@ -116,7 +116,7 @@ class Run:
                 known = list(self.titles)
             raw, provider = self.pool.complete(article.build_messages(cat, src, feedback), avoid)
             try:
-                art = article.validate(raw, src, known)
+                art = article.validate(raw, src, known, cat)
             except article.ArticleError as e:
                 feedback = e.problems
                 avoid.add(provider)
@@ -133,11 +133,11 @@ class Run:
                     break
                 src = None
                 try:
-                    if kind == "today" and topic_try == 0:
+                    if kind == "today" and (topic_try == 0 or cat.get("today")):
                         src = self.pick_today(cat)
                         if not src:
                             log(f"[{cat['slug']}] bugünün olayı için uygun madde yok; sıradan konuya geçiliyor")
-                    src = src or self.pick_regular(cat)
+                    src = src or (None if cat.get("today") else self.pick_regular(cat))  # Tarihte Bugün: bugünün olayı yoksa konu uydurulmaz
                 except http.HttpError as e:  # geçici Vikipedi hatası (429/5xx) kategoriyi bırakmasın; sonraki denemeye geç
                     log(f"::warning::[{cat['slug']}] Vikipedi isteği başarısız ({e.status}); yeniden deneniyor")
                     time.sleep(5)
@@ -171,7 +171,7 @@ class Run:
     def merge(self, cat, new_items):
         prev = sorted(self.previous.get(cat["slug"], []), key=lambda i: i["pub"], reverse=True)
         if new_items:
-            cutoff = self.now - timedelta(hours=config.FEED_AGE_HOURS)
+            cutoff = self.now - timedelta(hours=cat.get("age_hours") or config.FEED_AGE_HOURS)
             prev = [i for i in prev if i["pub"] >= cutoff]
         merged = sorted(new_items, key=lambda i: i["pub"], reverse=True) + prev
         return merged[:cat["feed_max"]]
@@ -191,7 +191,7 @@ class Run:
         tasks = []
         for cat in config.CATEGORIES:
             for i in range(cat["per_run"]):
-                kind = "today" if cat["slug"] == "tarih-ve-olaylar" and i == 0 else "regular"
+                kind = "today" if cat.get("today") or (cat["slug"] == "tarih-ve-olaylar" and i == 0) else "regular"
                 tasks.append((cat, kind, len(tasks)))
         new = {c["slug"]: [] for c in config.CATEGORIES}
         with ThreadPoolExecutor(max_workers=config.WORKERS) as ex:

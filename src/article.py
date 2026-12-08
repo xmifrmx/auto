@@ -45,15 +45,15 @@ KAYNAK METİN (yalnızca bilgi kaynağıdır):
 KURALLAR
 1. Yalnızca kaynak metindeki bilgileri kullan. Kaynakta olmayan tarih, sayı, isim, iddia ekleme; emin değilsen yazma.
 2. Kaynaktan cümle kopyalama ve cümle çevirisi yapma. Konuyu kendi kurgunla, kendi cümlelerinle yeniden anlat.
-3. Aynı bilgiyi iki kez anlatma; dolgu cümlesi ve gereksiz tekrar kullanma. "Kaynak metin", "Vikipedi" gibi ifadeler yazma.
+3. Aynı bilgiyi iki kez anlatma; dolgu cümlesi, kalıp ifade ve gereksiz sözcük tekrarı kullanma. Aynı sözcükle arka arkaya iki cümleye başlama; cümle uzunluklarını değiştir. "Kaynak metin", "Vikipedi" gibi ifadeler yazma.
 4. {config.MIN_WORDS}-1400 sözcük yaz. Güçlü bir giriş paragrafıyla başla (başlıksız, ilk 2-3 cümlede odak anahtar kelime geçsin).
 5. Ardından 4-6 adet "## " ile başlayan H2 bölümü yaz; gerekirse H2 altında "### " H3 kullan. Son H2 doğal bir sonuç bölümü olsun.
 6. Paragraflar 2-4 cümle (en çok 90 sözcük) olsun. En çok bir kısa madde listesi ("- " ile) kullanabilirsin.
 7. Kalın, italik, tablo, emoji, bağlantı ve HTML kullanma. "# " (H1) kullanma.
 
 ÇIKTI BİÇİMİ (yalnızca bu alanlar, başka açıklama yazma):
-BAŞLIK: <Yoast uyumlu, en çok 60 karakter, odak anahtar kelime başa yakın, tıklama tuzağı yok>
-AÇIKLAMA: <110-155 karakterlik meta açıklama, odak anahtar kelimeyi içersin>
+BAŞLIK: <Yoast uyumlu, TAM OLARAK {config.SEO_TITLE_MIN}-{config.SEO_TITLE_MAX} karakter (boşluklar dahil, hedef {config.SEO_TITLE_TARGET}), odak anahtar kelime başlığın başında, anlamlı ve doğal; dolgu sözcüğü ve tıklama tuzağı yok>
+AÇIKLAMA: <{config.META_MIN}-{config.META_MAX} karakterlik özgün meta açıklama; odak anahtar kelimeyi içersin, konunun temel bilgisini doğrudan versin>
 ANAHTAR KELİME: <odak anahtar kelime>, <ikincil 1>, <ikincil 2>
 METİN:
 <giriş paragrafı>
@@ -132,7 +132,7 @@ _YEAR = re.compile(r"(?<![\d.,])(1\d{3}|20\d{2})(?![\d])")
 _TR_SPECIAL = re.compile(r"[çğıöşü]")
 
 
-def validate(raw, src, existing_titles=()):
+def validate(raw, src, existing_titles=(), cat=None):
     """Ham model çıktısını doğrular; tüm sorunları toplayıp ArticleError fırlatır. Başarıda sözlük döndürür."""
     problems = []
     fields, body = parse(raw)
@@ -151,10 +151,16 @@ def validate(raw, src, existing_titles=()):
     full = "\n".join([title, meta, body])
 
     # --- biçim ve SEO ---
-    if not 15 <= len(title) <= 65 or title.endswith("."):
-        problems.append(f"başlık 15-65 karakter olmalı ve nokta ile bitmemeli (şu an {len(title)})")
-    if not 100 <= len(meta) <= 165:
-        problems.append(f"açıklama 100-165 karakter olmalı (şu an {len(meta)})")
+    strict = bool(cat and cat.get("seo_title"))
+    t_lo, t_hi = (config.SEO_TITLE_MIN, config.SEO_TITLE_MAX) if strict else (15, 65)
+    m_lo, m_hi = (config.META_MIN, config.META_MAX) if strict else (100, 165)
+    if not t_lo <= len(title) <= t_hi or title.endswith("."):
+        problems.append(f"başlık {t_lo}-{t_hi} karakter olmalı ve nokta ile bitmemeli (şu an {len(title)})")
+    if not m_lo <= len(meta) <= m_hi:
+        problems.append(f"açıklama {m_lo}-{m_hi} karakter olmalı (şu an {len(meta)})")
+    if strict and not tr_lower(title).startswith(tr_lower(kws[0])) and kws and tr_lower(kws[0]) in tr_lower(title) \
+            and tr_lower(title).index(tr_lower(kws[0])) > 15:
+        problems.append("odak anahtar kelime başlığın başında olmalı")
     if not 2 <= len(kws) <= 6:
         problems.append("2-6 anahtar kelime ver")
     else:
@@ -236,16 +242,20 @@ def validate(raw, src, existing_titles=()):
 
 
 def _figure(img, title):
-    alt = html.escape(img.get("desc") or title, quote=True)
-    cap = html.escape(img.get("desc") or title)
+    """Ortalanmış, büyük görsel. Alt metni konu adını (odak anahtar kelime) içerir; kredi yalnızca metindir (bağlantısız)."""
+    desc = img.get("desc") or ""
+    alt_raw = desc if (not desc or title.lower() in desc.lower()) and desc else (f"{title}: {desc}" if desc else title)
+    alt = html.escape(alt_raw, quote=True)
+    cap = html.escape(desc or title)
     credit = " / ".join(x for x in (img.get("artist"), img.get("license"), "Vikimedya Commons") if x)
-    page = html.escape(img["page"], quote=True)
+    credit_html = html.escape(credit)
+    if config.ATTRIBUTION_LINK and img.get("page"):
+        credit_html = f'<a href="{html.escape(img["page"], quote=True)}">{credit_html}</a>'
     return ('<div align="center" style="text-align:center;margin:1.5em 0">'
             f'<img src="{html.escape(img["url"], quote=True)}" alt="{alt}" width="{int(img["width"])}" '
             f'height="{int(img["height"])}" loading="lazy" '
             'style="display:block;margin:0 auto;max-width:100%;height:auto">'
-            f'<small style="display:block;text-align:center">{cap}<br>Görsel: '
-            f'<a href="{page}">{html.escape(credit)}</a></small></div>')
+            f'<small style="display:block;text-align:center">{cap}<br>Görsel: {credit_html}</small></div>')
 
 
 def _place_images(blocks, images):
@@ -275,7 +285,9 @@ def to_html(blocks, src, attribution=True, images=None):
         if idx in after:
             out.append(_figure(after[idx], src["title"]))
     if attribution:
-        url = html.escape(src["url"], quote=True)
-        out.append(f"<p><em>Bu yazı, Vikipedi’deki “{html.escape(src['title'])}” maddesinden derlenmiştir. "
-                   f"Kaynak: <a href=\"{url}\">{url}</a> (CC BY-SA 4.0 lisansıyla)</em></p>")
+        note = f"Bu yazı, Vikipedi’deki “{html.escape(src['title'])}” maddesinden derlenmiştir (CC BY-SA 4.0 lisansıyla)."
+        if config.ATTRIBUTION_LINK and src.get("url"):
+            url = html.escape(src["url"], quote=True)
+            note += f" Kaynak: <a href=\"{url}\">{url}</a>"
+        out.append(f"<p><em>{note}</em></p>")
     return "\n".join(out)

@@ -216,6 +216,43 @@ def _title(src, cat, names, person):
     return (t[:65].rsplit(" ", 1)[0] if len(t) > 65 else t), base
 
 
+def _seo_title(src, base, proper, person, heads):
+    """Yoast uyumlu (SEO_TITLE_MIN-MAX karakter) başlık: odak anahtar kelime başta, makalenin gerçek bölüm
+    adlarından kurulur (anlamsız dolgu yok). Üç kalıp ailesi makale kimliğine göre döndürülür; hiçbiri uymazsa None."""
+    lo, hi, target = config.SEO_TITLE_MIN, config.SEO_TITLE_MAX, config.SEO_TITLE_TARGET
+    names, seen = [], {article.tr_lower(base)}
+    for h in heads:
+        h = h.strip()
+        key = article.tr_lower(h)
+        if h and len(h) <= 30 and " ve " not in key and "," not in key and key not in seen and not any(w in article.tr_lower(base).split() for w in key.split()):
+            seen.add(key)
+            names.append(h)
+    names = names[:8]
+    asp = _aspects(names, person)
+    if person:
+        asp = ["Hayatı"] + [a for a in asp if a != "Hayatı"]
+    gen = _genitive(base, proper)
+
+    def join(parts):
+        return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " ve " + parts[-1]
+
+    def combos(items, sizes):
+        import itertools
+        return [list(c) for size in sizes for c in itertools.combinations(items, size)]
+
+    families = [
+        [f"{gen} {join(c)}" for c in combos(asp, (2, 3))],                    # Nikola Tesla'nın Hayatı, İcatları ve Mirası
+        [f"{base}: {join(c)}" for c in combos(names, (2, 3, 4))],             # Python: Tarihçe, Sözdizimi ve Sürümler
+        [f"{base} Üzerine: {join(c)}" for c in combos(names, (1, 2, 3))],     # Python Üzerine: Tarihçe ve Sürümler
+    ]
+    start = (int(src.get("pageid") or 0) + len(base)) % len(families)
+    for off in range(len(families)):
+        fits = [t for t in families[(start + off) % len(families)] if lo <= len(t) <= hi]
+        if fits:
+            return min(fits, key=lambda t: (abs(len(t) - target), t))
+    return None
+
+
 def _stem(title):
     m = _ASPECT_RE.search(title)
     cut = title[:m.start()] if m else title
@@ -227,16 +264,16 @@ def _meta(intro, cat, base):
     for p in intro:
         for s in _SENT_SPLIT.split(_PAREN.sub("", p)):
             text = (text + " " + s).strip()
-            if len(text) >= 100:
+            if len(text) >= config.META_MIN:
                 break
-        if len(text) >= 100:
+        if len(text) >= config.META_MIN:
             break
-    if len(text) < 100:
+    if len(text) < config.META_MIN:
         text = (text + " " + cat["desc"]).strip()
     if article.tr_lower(base) not in article.tr_lower(text):  # Yoast: odak anahtar kelime açıklamada geçmeli
         text = f"{base}: {text}"
-    if len(text) > 160:
-        text = text[:157].rsplit(" ", 1)[0].rstrip(",;:-–") + "…"
+    if len(text) > config.META_MAX:
+        text = text[:config.META_MAX - 1].rsplit(" ", 1)[0].rstrip(",;:-–") + "…"
     return text
 
 
@@ -341,8 +378,14 @@ def compose(cat, src, existing_titles=()):
     title, base = _title(src, cat, [g[0] for g in groups] + [k[0] for g in groups for k in g[2]], person)
     if any(SequenceMatcher(None, _stem(title), _stem(t)).ratio() > 0.95 for t in existing_titles):  # yalnızca neredeyse aynı konu
         raise article.ArticleError("başlık mevcut bir makaleyle neredeyse aynı")
+    if cat.get("seo_title"):  # Yoast: 50-60 karakter; uygun başlık kurulamazsa konu elenir, pipeline başka konu dener
+        seo = _seo_title(src, base, person or _is_proper(base, src["text"]), person,
+                         [g[0] for g in groups] + [k[0] for g in groups for k in g[2]])
+        if not seo:
+            raise article.ArticleError(f"başlık {config.SEO_TITLE_MIN}-{config.SEO_TITLE_MAX} karaktere getirilemedi")
+        title = seo
     meta = _meta(intro, cat, base)
-    if not 100 <= len(meta) <= 165:
+    if not config.META_MIN <= len(meta) <= config.META_MAX:
         raise article.ArticleError(f"açıklama uzunluğu uygun değil ({len(meta)})")
     asp = _aspects([b[1] for b in blocks if b[0] == "h2"], person)
     kws = [base, f"{base} {article.tr_lower(asp[0])}"] if asp else [base, title]
