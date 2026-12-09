@@ -6,10 +6,134 @@
     <description>Matematik, mantık ve hesaplama üzerine anlaşılır makaleler.</description>
     <language>tr</language>
     <copyright>Makaleler Türkçe Vikipedi içeriğinden derlenmiştir; kaynak madde bağlantısı her makalede verilir. Vikipedi metni CC BY-SA 4.0 lisanslıdır.</copyright>
-    <lastBuildDate>Tue, 08 Dec 2026 09:13:47 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 01:58:07 GMT</lastBuildDate>
     <ttl>720</ttl>
     <generator>wikipedia-premium-rss</generator>
     <atom:link href="https://auto.mifrm.workers.dev/makale/matematik-ve-mantik/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ölçü: Tanım, Sigma-sonlu Ölçüler, Tamlık ve Genellemeler</title>
+      <link>https://tr.wikipedia.org/wiki/%C3%96l%C3%A7%C3%BC_(matematik)</link>
+      <description>Matematiğin bir alt dalı olana analizde ölçü bir kümeye ve bu kümenin uygun altkümelerine negatif olmayan bir genişletilmiş sayı atayan bir fonksiyondur.</description>
+      <pubDate>Wed, 09 Dec 2026 01:57:55 GMT</pubDate>
+      <guid isPermaLink="false">wpr-2881908-202612090158</guid>
+      <category>Matematik ve Mantık</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>Ölçü, Ölçü tanısı</dc:subject>
+      <content:encoded><![CDATA[<p>Matematiğin bir alt dalı olana analizde ölçü bir kümeye ve bu kümenin uygun altkümelerine negatif olmayan bir genişletilmiş sayı atayan bir fonksiyondur. Ölçü kavramı, uzunluk, alan ve hacim kavramlarının sistemli bir genellemesidir. Önemli ölçü örneklerinden birisi n-boyutlu Öklid uzayı Rn&#x27;nin uygun alt kümelerine Öklid geometrisindeki geleneksel uzunluk, alan ve hacim gibi kavramlarına karşılık gelen sayıları atayan Lebesgue ölçüsüdür. Örneğin, gerçek sayılardaki [0, 1] aralığının Lebesgue ölçüsü, kelimenin günlük anlamındaki uzunluğudur; diğer deyişle, [0, 1] aralığının ölçüsü 1&#x27;dir.</p>
+<p>Ölçülerin fonksiyonların integrallerinin alınması ile yakından ilgisi vardır ve Lebesgue integrali gibi modern integral kavramlarının temelini oluştururlar.</p>
+<p>Ölçülerin oluşturulması, özellikleri ve ölçülere göre integral almayı konu edinen matematik kuramına ölçü kuramı veya ölçü teorisi denir.</p>
+<p>Teknik olarak, ölçü, bir X kümesinin (belirli) alt kümelerine negatif olmayan bir gerçel sayı veya +∞ atayan bir fonksiyondur (aşağıdaki Tanıma bakınız). Ayrıca sayılabilir şekilde toplanır olmalıdır: Sonlu (veya sayılabilir olarak sonsuz) sayıda &quot;daha küçük&quot; ayrık alt kümelere ayrıştırılabilen &quot;büyük&quot; bir alt kümenin ölçüsü, bu &quot;daha küçük&quot; alt kümelerin ölçülerinin toplamına eşittir. Genel olarak, bir ölçünün diğer aksiyomlarını yerine getirirken belirli bir kümenin her bir alt kümesiyle tutarlı bir boyutu ilişkilendirilmek istenirse, yalnızca sayma ölçüsü gibi önemsiz örnekler bulunur.</p>
+<p>Bu problem, ölçüsü bir σ-cebir oluşturmak için gerekli olan ölçülebilir alt kümeler olarak adlandırılan, yalnızca tüm alt kümelerin bir alt koleksiyonu üzerinde tanımlayarak çözüldü. Bu, sayılabilir birliklerin, sayılabilir kesişimlerin ve ölçülebilir alt kümelerin tamamlayıcılarının ölçülebilir olduğu anlamına gelir. Üzerinde Lebesgue ölçüsünün tutarlı bir şekilde tanımlanamadığı bir Öklid uzayındaki ölçülemeyen kümeler, tamamlayıcıları ile kötü bir şekilde karıştırılma anlamında zorunlu olarak karmaşıktır. Aslında onların varlığı, seçim aksiyomunun en az bir değişkeni sıfırdan farklı olan (non-trivial) bir sonucudur.</p>
+<p>Ölçüm teorisi, 19. yüzyılın sonları ve 20. yüzyılın başlarında diğerlerinin yanı sıra Émile Borel, Henri Lebesgue, Johann Radon ve Maurice Fréchet tarafından birbirini takip eden aşamalarda geliştirildi. Ölçülerin ana uygulamaları, Lebesgue integralinin temelleri içinde, Andrey Kolmogorov&#x27;un belitleştirilmesine ait olasılık teorisinde ve ergodik teoride yer almaktadır.</p>
+<p>Entegrasyon teorisinde, bir ölçü belirtmek, Öklid uzayının alt kümelerinden daha genel uzaylar üzerindeki integrallerin tanımlamasına izin verir; dahası, Öklid uzayları üzerine Lebesgue ölçümü ile ilgili integral daha geneldir ve selefi Riemann integralinden daha zengin bir teoriye sahiptir. Olasılık teorisi, tüm kümeye 1 büyüklüğünü atayan ölçüleri dikkate alır ve ölçülebilir alt kümeleri olasılıkları ölçü tarafından verilen olaylar olarak kabul eder. Ergodik teori, bir dinamik sistem altında değişmeyen veya doğal olarak ortaya çıkan ölçüleri dikkate alır.</p>
+<h2>Tanım</h2>
+<p>Negatif olmama: Σ&#x27;daki tüm E&#x27;ler için, μ(E) ≥ 0&#x27;dir.</p>
+<p>Yukarıdaki ölçü tanımının yalnızca ikinci ve üçüncü koşulları karşılanırsa ve μ, ±∞ değerlerinden en fazla birini alırsa, μ işaretli ölçü olarak adlandırılır.</p>
+<p>(X, Σ) çifti, bir ölçülebilir uzay olarak adlandırılır, Σ&#x27;nın üyelerine ölçülebilir kümeler denir. Eğer (X,ΣX) ve (Y,ΣY) iki ölçülebilir uzay ise, eğer her Y-ölçülebilir küme B∈ΣY için, ters görüntü X ölçülebilir -yani: f(−1)(B)∈ΣX ise, ardından bir fonksiyon f:X→Y ölçülebilir olarak adlandırılır. Bu kurulumda, ölçülebilir fonksiyonların bileşimi ölçülebilirdir ve ölçülebilir uzaylar ile ölçülebilir fonksiyonlar, nesneler olarak ölçülebilir uzaylar ve oklar gibi ölçülebilir fonksiyonlar kümesini bir kategori haline getirir. Ayrıca başka bir kurulumla ilgili bkz. Ölçülebilir fonksiyon#Terim kullanım varyasyonları.</p>
+<p>Bir (X, Σ, μ) üçlüsü ölçü uzayı olarak adlandırılır. Bir olasılık ölçüsü, toplam ölçüsü bir olan bir ölçüdür - yani μ(X) = 1 . Olasılık uzayı, olasılık ölçüsüne sahip bir ölçü uzayıdır.</p>
+<p>Aynı zamanda topolojik uzay olan ölçü uzayları için, ölçü ve topoloji için çeşitli uyumluluk koşulları yerleştirilebilir. Pratikte analizde (ve çoğu durumda olasılık teorisinde de) karşılaşılan ölçülerin çoğu Radon ölçüleridir. Radon ölçüleri, kompakt destekli sürekli fonksiyonların yerel dışbükey uzayında doğrusal fonksiyonlar açısından alternatif bir tanıma sahiptir. Bu yaklaşım Bourbaki (2004) ve bir dizi başka kaynak tarafından alınmıştır. Daha fazla ayrıntı için Radon ölçüleri hakkındaki makaleye bakın.</p>
+<h2>Örnekler</h2>
+<p>Sayma ölçüsü μ(S) = S öğelerin sayısı ile tanımlanır.</p>
+<p>R üzerindeki Lebesgue ölçüsü, μ([0, 1]) = 1 R aralıkları içeren bir σ-cebirinde bir tam öteleme-değişmez ölçüdür; ve bu özelliklere sahip diğer her ölçü Lebesgue ölçüsünü genişletir.</p>
+<p>Dairesel açı ölçüsü, döndürme altında değişmez ve hiperbolik açı ölçüsü, sıkıştırma dönüşümü altında değişmez.</p>
+<p>Bir yerel tıkız topolojik grup için Haar ölçüsü, Lebesgue ölçüsünün (ve ayrıca sayma ölçüsü ve dairesel açı ölçüsünün) bir genellemesidir ve benzer benzersizlik özelliklerine sahiptir.</p>
+<p>Hausdorff ölçüsü, Lebesgue ölçüsünün tam sayı olmayan boyutlu kümelere, özellikle fraktal kümelere bir genellemesidir.</p>
+<p>Her olasılık uzayı, tüm uzayda 1 değerini alan (ve dolayısıyla tüm değerlerini [0, 1] birim aralığında alan) bir ölçüye yol açar. Böyle bir ölçüme olasılık ölçüsü denir. Olasılık aksiyomlarına bakın.</p>
+<p>Dirac ölçüsü δa (cf. Dirac delta fonksiyonu), χS S&#x27;nin gösterge fonksiyonu olmak üzere δa(S) = χS(a) ile verilir. Bir kümenin ölçüsü, eğer a noktasını içeriyorsa 1, aksi takdirde 0&#x27;dır.</p>
+<p>Çeşitli teorilerde kullanılan diğer &#x27;adlandırılmış&#x27; ölçüler şunları içerir: Borel ölçüsü, Jordan ölçüsü, ergodik ölçü, Euler ölçüsü, Gauss ölçüsü, Baire ölçüsü, Radon ölçüsü, Young ölçüsü ve Loeb ölçüsü.</p>
+<p>Fizikte bir ölçüye örnek olarak kütlenin uzamsal dağılımı (örneğin, yerçekimi potansiyeline bakınız) veya korunan başka bir negatif olmayan kapsamlı özellik gösterilebilir (bunların bir listesi için korunum yasasına bakınız). Negatif değerler, işaretli ölçümlere yol açar, aşağıdaki &quot;genellemeler&quot; bölümüne bakın.</p>
+<p>Semplektik bir manifolddaki doğal hacim formu olarak da bilinen Liouville ölçüsü, klasik istatistiksel ve Hamilton mekaniğinde faydalıdır.</p>
+<p>Gibbs ölçüsü, istatistiksel mekanikte, genellikle kanonik topluluk adı altında yaygın olarak kullanılmaktadır.</p>
+<p>Bu özellik, en az bir En&#x27;nin sonlu ölçüye sahip olduğu varsayımı olmaksızın yanlıştır. Örneğin, her n ∈ N, En = [n, ∞) ⊂ R, bunların hepsi sonsuz Lebesgue ölçüsüne sahiptir, ancak kesişim boştur.</p>
+<h2>Sigma-sonlu Ölçüler</h2>
+<p>μ(X) sonlu bir gerçek sayı ise (∞ yerine) bir (X, Σ, μ) ölçü uzayına sonlu denir. Sıfır olmayan sonlu ölçüler, herhangi bir sonlu ölçü μ, olasılık ölçüsü ile orantılıdır; 1μ(X)μ anlamında olasılık ölçüsüne benzer. μ ölçüsü, X ölçülebilir sonlu ölçü kümelerinin sayılabilir bir birleşimine ayrıştırılabiliyorsa, σ-sonlu olarak adlandırılır. Benzer şekilde, bir ölçü uzayındaki bir kümenin, sonlu ölçülü kümelerin sayılabilir bir birleşimi ise, bir σ-sonlu ölçüsü olduğu söylenir.</p>
+<p>Örneğin, standart Lebesgue ölçüsüne sahip reel sayılar σ-sonludur, ancak sonlu değildir. Tüm k tam sayıları için kapalı aralıkları [k, k+1] düşünün; sayılabilecek bu tür aralıklar vardır, her birinin ölçüsü 1&#x27;dir ve bunların birleşimi tüm gerçek doğrudur. Alternatif olarak, her sonlu gerçekler kümesine kümedeki nokta sayısını atayan sayma ölçüsü ile gerçek sayıları düşünün.</p>
+<p>Bu ölçü uzayı σ-sonlu değildir, çünkü sonlu ölçülü her küme yalnızca sonlu sayıda nokta içerir ve tüm gerçek doğruyu kaplamak için sayılamayacak kadar çok sayıda küme gerekir. Σ-sonlu ölçü uzaylarının bazı çok uygun özellikleri vardır; σ-sonluluğu bu bağlamda topolojik uzayların Lindelöf özelliği ile karşılaştırılabilir. Bir ölçü uzayının &#x27;sayılamayan ölçüye&#x27; sahip olabileceği fikrinin belirsiz bir genellemesi olarak da düşünülebilirler.</p>
+<p>Bir ölçü, sınırlı ölçülerin sayılabilir bir toplamı ise, s-sonlu olduğu söylenir. S-sonlu ölçüler sigma-sonlu ölçülerden daha geneldir ve stokastik süreçler teorisinde uygulamaları vardır.</p>
+<h2>Tamlık</h2>
+<p>Ölçülebilir X kümesi, μ(X) = 0 ise boş küme olarak adlandırılır. Boş kümenin bir alt kümesine ihmal edilebilir küme denir. İhmal edilebilir bir kümenin ölçülebilir olması gerekmez, ancak ölçülebilir her ihmal edilebilir küme otomatik olarak bir boş kümedir. Her ihmal edilebilir küme ölçülebilir ise bir ölçü eksiksiz olarak adlandırılır.</p>
+<p>Ölçülebilir bir X kümesinden ihmal edilebilir bir küme kadar farklılık gösteren Y alt kümelerinin σ-cebiri dikkate alınarak, yani X ve Y simetri farkı bir sıfır kümede yer alacak şekilde bir ölçü, tam bir ölçü olarak genişletilebilir. Bu, μ(Y)&#x27;yi μ(X)&#x27;e eşit olarak tanımlar.</p>
+<p>Yani, ri toplamını, sonlu birçoğunun tüm toplamlarının eküsü (supremum) olarak tanımlıyoruz.</p>
+<p>İkinci koşulun, boş kümelerin idealinin κ-tam olduğu ifadeye eşdeğer olduğuna dikkat edin.</p>
+<p>Seçim aksiyomunun doğru olduğu varsayılırsa, Öklid uzayının tüm alt kümelerinin Lebesgue ölçülebilir olmadığı kanıtlanabilir; Bu tür kümelerin örnekleri arasında Vitali kümesi ve Hausdorff paradoksu ve Banach-Tarski paradoksu tarafından öne sürülen ölçülemeyen kümeler bulunur.</p>
+<h2>Genellemeler</h2>
+<p>Belirli amaçlar için, değerleri negatif olmayan gerçeklerle veya sonsuzlukla sınırlı olmayan bir &quot;ölçüye&quot; sahip olmak yararlıdır. Örneğin, değerleri (işaretli) gerçek sayılarda olan sayılabilir bir toplanır küme fonksiyonuna işaretli ölçü, karmaşık sayılarda değerlere sahip böyle bir fonksiyona ise karmaşık ölçü denir. Banach uzaylarında değer alan ölçüler kapsamlı bir şekilde çalışılmıştır. Bir Hilbert uzayında kendine eşlenik izdüşümler kümesindeki değerleri alan bir ölçüye, izdüşüm değerli ölçü adı verilir; bunlar, spektral teorem için fonksiyonel analizde kullanılır.</p>
+<p>Negatif olmayan değerler alan olağan ölçüleri genellemelerden ayırmak gerektiğinde, pozitif ölçü terimi kullanılır. Pozitif ölçüler, konik kombinasyon altında kapatılır, ancak genel doğrusal kombinasyon değil, işaretli ölçüler pozitif ölçülerin doğrusal kapanmasıdır.</p>
+<p>Diğer bir genelleme, içerik olarak da bilinen sonlu toplanır ölçüdür. Bu, sayılabilir toplanırlığa ihtiyaç duymak yerine sadece sonlu toplanırlığa ihtiyacımız olması dışında bir ölçü ile aynıdır. Tarihsel olarak, bu tanım ilk önce kullanıldı. Genel olarak, sonlu toplanır ölçümlerin Banach limitleri, L∞ ikilisi ve Stone-Čech kompaktlaştırma gibi kavramlarla bağlantılı olduğu ortaya çıktı. Tüm bunlar bir şekilde seçim aksiyomuna bağlıdır. Geometrik ölçü teorisindeki bazı teknik problemlerde içerik yararlı olmaya devam etmektedir; bu Banach ölçülerinin teorisidir.</p>
+<p>Bir yük, her iki yöndeki bir genellemedir: Sonlu toplanırlığa sahip, işaretli bir ölçüdür.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Bayes teoremi: Farklı Yorumlar ve Birkaç Tarihsel Açıklama</title>
+      <link>https://tr.wikipedia.org/wiki/Bayes_teoremi</link>
+      <description>Bayes teoremi, olasılık kuramı içinde incelenen önemli bir konudur. Bu teorem bir rassal değişken için olasılık dağılımı içinde koşullu olasılıklar ile…</description>
+      <pubDate>Wed, 09 Dec 2026 01:57:54 GMT</pubDate>
+      <guid isPermaLink="false">wpr-553458-202612090158</guid>
+      <category>Matematik ve Mantık</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>Bayes teoremi, Bayes teoremi tarihi</dc:subject>
+      <content:encoded><![CDATA[<p>Bayes teoremi, olasılık kuramı içinde incelenen önemli bir konudur. Bu teorem bir rassal değişken için olasılık dağılımı içinde koşullu olasılıklar ile marjinal olasılıklar arasındaki ilişkiyi gösterir. Bu şekli ile Bayes teoremi bütün istatistikçiler için kabul edilir bir ilişkiyi açıklar. Bu kavram için Bayes kuralı veya Bayes savı veya Bayes kanunu adları da kullanılır.</p>
+<p>Olasılık teorisinde, B ön koşullu A olayı için olasılık değeri, A ön koşullu B olayı için olasılık değerinden farklıdır. Ancak bu olasılık arasında belirli bir ilişki vardır ve bu ilişkiye, ilk açıklayan istatistikçi İngiliz Thomas Bayes (1702–1761)&#x27;in adına atfen Bayes Teoremi denilmektedir.</p>
+<p>Bayes teoreminin birçok uygulaması vardır. Öncelikle açıklayıcı basit bir örnek ele alalım: eğer bir kişide belli bir sağlık sorununa rastlama olasılığı yaş ile artıyorsa, bir kişinin yaşını bilme koşuluyla onun sağlık durumunu değerlendirmek, bu yaş bilgisi olmadan aynı durumu değerlendirmeye kıyasla daha tutarlı sonuçlar verir. Bayes teoremi sayesinde, bu tür yaklaşımları temel oran safsatasına girmeden, daha tutarlı çıkarımlar yapılabilir.</p>
+<p>Bu teoremin daha teknik bir uygulaması, çıkarımsal istatiğin en temel yaklaşımlarından biri olan Bayes çıkarımıdır. Bu teknik, ele alınan bir sistemin gözlem modelinden (yani bir olabilirlik işlevi) ve önsel sistem durumu olasılığından (önsel olasılık) yola çıkarak, gözlemlerin olasılığının tersini alarak sistem modelinin durumunun sonsal olasılığını kestirmeyi sağlar.</p>
+<h2>Bayes Teoreminin İfade Edilişi</h2>
+<p>P(A) terimine A için marjinal olasılık adı verilir, ayrıca Bayes teoremi çerçevesinde önsel olasılık rolünü oynar. Bu önseldir, çünkü B olayı hakkında önceden herhangi bir bilgiyi içermemektedir.</p>
+<p>P(B|A) terimi, verilmiş A için B&#x27;nin koşullu olasılığıdır ve Bayes teoreminde bir olabilirlik işlevi rolü oynar.</p>
+<p>P(A|B) terimi, verilmiş B için A&#x27;nın koşullu olasılığıdır ve Bayes teoreminde bir sonsal olasılıkrolü oynar.</p>
+<p>P(B) terimi, B olayının marjinal olasılığıdır ve Bayes teoremindeki matematiksel rolü P(B|A)P(A)&#x27;yi A için normalize eden bir sabittir.</p>
+<p>Bu şekildeki Bayes teoremini, fazla matematiksel olmadan, sezgiye dayanarak şöyle açıklayabiliriz: Bayes teoremi eğer B gözlemlenmiş ise, A gözlemi hakkındaki inançların ne şekilde güncelleştirilebileceğini ortaya çıkartır.</p>
+<h2>Farklı Yorumlar</h2>
+<p>Formel bir teorem olarak Bayes teoremi, olasılık kavramını inceleyen tüm istatistikçi tarafından kabul edilir.</p>
+<p>Ancak olasılığı objektif bir değer olarak gören ve bağıl çoğulluk olarak tayin eden frekansçı (frequentist) ekolüne bağlı olan istatistikçiler ile sübjektivist (veya Bayes tipi) ekolüne bağlı olan istatistikçiler arasında bu teoremin pratikte nasıl kullanılabileceği hakkında büyük bir fikir ayrılığı bulunmaktadır. Frekansçı ekolüne dahil olanlar olasılık değerlerini rastgele olaylarda meydana çıkma çokluluğuna göre veya ana kütlenin alt kümelerinin tam ana kütleye orantısı olarak saptanması gerekeceğini kabul etmektedirler. Bunlara göre yeni kanıtlar karşısında olasılık değerinin değişme imkânı yoktur.</p>
+<p>Bu nedenle frekansçı ekolü için Bayes teoremi sadece koşulluluklar arasında ilişkiyi gösterir ve bunun pratikte kullanılma gücü küçüktür. Hâlbuki sübjektivist ekolüne göre olasılık gözlemcinin sübjektif belirsizlik ifadesidir. Bu nedenle olasılık değeri sübjektif olup, yeni kanıtlar geldikçe değiştirilebileceğine inanmakta ve böylece Bayes teoremini istatistik bir incelemenin temel taşı saymaktadırlar.</p>
+<p>Sonsal olasılık önsel olasılık ile olabilirlilik çarpımına orantılıdır.</p>
+<h2>Koşullu Olasılıklar Kullanılarak Matematiksel İspat</h2>
+<p>ifadesi bulunur. Bu lemma, bazen olasılıklar için çarpım kuralı olarak anılmaktadır.</p>
+<h3>Olasılık Yoğunluk Fonksiyonları ile Bayes Teoremi</h3>
+<p>Bayes teoreminin sürekli olasılık dağılımlarına uygun olan bir şekli de vardır. Olasılık yoğunluk fonksiyonları tıpatıp olasılık olmadıkları için bu şeklin ispatı biraz daha karmaşıktır. Bu şekilde Bayes teoremi bir limit işlemin geliştirilmesi sonucu ile ortaya çıkarlar.f(x|y)=f(x,y)f(y)=f(y|x)f(x)f(y)</p>
+<p>Dikkat edilirse burada biraz alışılmış notasyon karışıklığı kavramına kendimizi kaptırdık. Burada her bir terim için f notasyonu kullanıldı ama gerçekte bunların hepsi değişik birer fonksiyonlardır. Burada verilen hali ile fonksiyonların birbirinden değişik oldukları ancak içlerinde bulunan terimlerin farklı olmaları ile anlaşılabilmektedir.</p>
+<p>Bu formülasyon şekli Kalman filtreleme tekniğinde Zekai denklemleri bulmak için kullanılır. Bu şekil ayrıca finans matematiği içinde numeraire değişmesi tekniklerinde uygulanır.</p>
+<h3>Bayes Teoreminin Kapsamının Genişletilmesi</h3>
+<p>=P(C|A,B)P(A,B)P(B)P(C|B)=P(A)P(B|A)P(C|A,B)P(B)P(C|B).</p>
+<p>Bu çalışmalar için uygulanacak genel strateji ortak olasılık için parçalama ile çalışmaya başlayıp ilgimizi çekmek istemediğimiz değişkenleri entregrasyon ile marjinalize etmektir. Uygulanan parçalama şekline göre, bazı entegrallerin 1e eşit olup parçalama ifadesinden düşmeleri sağlanma imkânı bulunabilir; eğer bu özellik ve imkân kullanılabilirse gereken hesaplamalar çok önemli şekilde azaltılabilir. Örneğin, bir Bayes tipi şebeke için verilen spesifikasyon dolayısıyla, (geri kalan değişkenler verilmiş olurlarsa) herhangi bir değişken için koşullu olasılık, birkaç değişkenli ortak olasılık dağılımının faktorize edilmesi ile belirlenir ve bu nedenle sonucun özellikle basit bir form alması sağlanmış olur. (Markov battaniyesi maddesine bakınız.)</p>
+<h3>Örnek #1: Koşullu Olasılıklar</h3>
+<p>İki tabak dolusu bisküvi düşünülsün; tabak #1 içinde 10 tane çikolatalı bisküvi ve 30 tane sade bisküvi bulunduğu kabul edilsin. Tabak #2 içinde ise her iki tip bisküviden 20şer tane olduğu bilinsin. Evin küçük çocuğu bir tabağı rastgele seçip bu tabaktan rastgele bir bisküvi seçip alsın. Çocuğun bir tabağı diğerine ve bir tip bisküviyi diğerine tercih etmekte olduğuna dair elimizde hiçbir gösterge bulunmamaktadır. Çocuğun seçtiği bisküvinin sade olduğu görülsün. Çocuğun bu sade bisküviyi tabak #1 den seçmiş olmasının olasılığının ne olacağı problemi burada incelenmektedir.</p>
+<p>Sezgi ile, tabak #1de sade bisküvi sayısının çikolatalı bisküvi sayısına göre daha fazla olduğunu göz önüne alınırsak incelenen olasılığın %50&#x27;den daha fazla olacağı hemen algılanır. Bu soruya cevap Bayes teoremi kullanarak kesin olarak verilebilir.</p>
+<p>Önce soruyu değiştirip Bayes teoremi uygulanabilecek şekle sokmak gerekmektedir: Çocuğun bir sade bisküvi seçmiş olduğu bilinmektedir; o halde bu koşulla birlikte tabak #1den seçim yapması olasılığı ne olacaktır?</p>
+<p>İki tabak arasında tercih olmayıp seçimin eşit olasılığı olduğu kabul edilmektedir.</p>
+<p>Pr(B) veya hiçbir diğer bilgi olmadan çocuğun bir sade bisküvi seçmesi olasılığı: Diğer bir ifade ile, bu çocuğun her bir tabaktan bir sade bisküvi seçme olasılığıdır. Bu olasılık, önce her iki tabaktan ayrı ayrı olarak seçilen bir tabaktan bir sade bisküvi seçme olasılığı ile bu tabağı seçme olasılığının birbirine çarpılması ve sonra bu iki çarpımın toplanması suretiyle elde edilir.</p>
+<p>Tabaklarda olan sade bisküvinin sayısının toplama orantısından bilinmektedir ki tabak #1&#x27;den bir sade bisküvi seçme olasılığı (30/40=) 0,75; tabak #2&#x27;den sade bisküvi seçme olasılığı (20/40=) 0,5 olur. Her iki tabaktan seçme olasılığı ise her tabak aynı şekilde uygulama gördüğü için 0,50 olur. Böylece bu problemin tümü için bir sade bisküvi seçme olasılığı 0.75×0.5 + 0.5×0.5 = 0.625 olarak bulunur.</p>
+<p>Pr(B|A) veya çocuğun tabak #1&#x27;den seçim yaptığı bilirken bir sade bisküvi seçmesi.: Bu 0,75 olarak bilinmektedir çünkü tabak #1&#x27;deki toplam 40 bisküviden 30&#x27;u sade bisküvidir.</p>
+<p>Böylece çocuğun sade bisküvi seçimi bilindiğine göre tabak #1&#x27;den alma olasılığı %60&#x27;tır ve sezgimize göre seçtiğimiz %50&#x27;den daha büyüktür.</p>
+<p>Sağdaki tablo, sol taraftaki tablo içindeki her bir hücre elemanını toplam bisküvi sayısı (yani 80) ile bölerek elde edilmiştir.</p>
+<h3>Örnek #2: Yeni İlaç Sınamaları</h3>
+<p>Yeni bir uyuşturucu madde testinin değerlendirilmesinde de Bayes teoremi yardımcı olabilir. Bu testin bir uyuşturucu madde sınamasında %99 kesin sonuç verdiğini kabul edelim; yani bu test bir uyuşturucu madde kullanan için %99 defa doğru olarak pozitif sonuç verecek ve uyuşturucu madde kullanmayan için negatif sonucu da %99 defa verecektir. Bu olasılıkların yüksek oluşu bu testin nispeten hatasız olduğu sonuç çıkarabilir; ancak Bayes teoremini kullanırsak bu düşüncemizin pek doğru olmadığı ortaya çıkacaktır.</p>
+<p>Bir iş yeri çalışanlarını eroin kullanıp kullanmadıklarını sınamak istediğini ve çalışanlardan yüzde yarımının (%0,5) eroin kullandığını kabul edelim. Aradığımız netice, bir çalışan için bir test yapıldıktan ve pozitif sonuç alındıktan sonra bu çalışanın gerçekte eroin kullanıcısı olma olasılığının ne olduğunu bulmaktır.</p>
+<p>olsun; çalışanlardan yüzde yarımı (%0.5) eroin kullanıcısı olduğuna göre bu olasılık 0.005 olarak ifade edilebilir.</p>
+<p>Pr(N) çalışanın gerçekte eroin kullanıcı olmaması olasılığı olsun. Bu 1-Pr(E) veya 0.995 olur.</p>
+<p>Pr(+|E): Çalışanın bir eroin kullanıcısı olması bilindiği halde testin pozitif sonuç vermesinin olasılığı. Test %99 kesin sonuç verdiğine göre bu olasılık 0.99 olur.</p>
+<p>Pr(+): Diğer bilgi olmadan testin pozitif sonuç vermesi olasılığıdır. Bu sonuç bulmak için önce eroin kullanması halinde testin pozitif verme olasılığı (ki bu %99 x %0,5 = %0,495) artı eroin kullanıcısı olmama halinde testin hatalı pozitif sonuç vermesi olasılığı (0,01 x 0,995= %0.995); yani 0.0149 %1.49 olur.</p>
+<p>Test yüksek oranda &quot;+&quot; sonuç vermesine rağmen, genel olarak eroin kullanımı çok düşük olduğundan, pozitif testli bir çalışanın gerçekte eroin kullanıcısı olması olasılığı %33 olur. Test için konu alınan olay ne kadar nadir görülmekte ise testteki pozitif sonuçların hatalı pozitif olmaları olasılığı o kadar artacaktır. Bu uyuşturucu madde sınamasında testin tekrarlamanın neden gerektirdiğini de açıklamaktadır. Aynı örnek AIDS testi ve diğer testler için de geçerlidir.</p>
+<p>Bayes Teoreminin uygulanmaları için çok defa Bayesci olasılık konusunun altında bulunan felsefeyi, yani belirsizlik ve inançların dereceler ıskalası bulunduğu hakkındaki açıklamaları, kabul ederiz. Bu örneğinden başka işlemlere tabi tutulmuş örnekler Bayesci çıkarım analizinde de bulunabilir.</p>
+<p>Bir değişken olan A&#x27;nın marjinal olasılık dağılımını önsel olasılık dağılım veya daha basite önsel olarak tanımlayalım. B &quot;verisi&quot; verilmiş olduğu halde A için koşullu dağılıma sonsal olasılık dağılım veya sonsal adı veriyoruz.</p>
+<p>f(r|n=10,m=7)=f(m=7|r,n=10)f(r)∫01f(m=7|r,n=10)f(r)dr.</p>
+<p>Bundan görülür ki f(r) önsel olasılık dağılım fonksiyondan ve L(r) = f(m = 7|r, n=10) olabilirlilik fonksiyonundan f(r|n=10, m=7) sonsal olasılık fonksiyonunu hesaplayabiliriz.</p>
+<p>f(r) önsel olasılık dağılımı, hiçbir gözlem yapılmadığı veya bulunmadığı halde r nin dağılımı hakkında bilgilerimizi özetler. Geçici olarak, bu halde r için önsel dağılım fonksiyonunun [0,1] aralığında bulunan bir tekdüze dağılım olduğunu kabul edelim; yani f(r) = 1. Eğer arka planda bulunan diğer bilgileri daha önceden biliyorsak bu önseli bunlara dayanarak değiştirebiliriz ama şu ilk bakışta bütün sonuçların aynı olasılıkta olduğu geçici olarak kabul edilmektedir.</p>
+<p>burada r değerleri 0 ve 1 e de eşit olarak 0 ile 1 arasındadır.</p>
+<p>veya bu sonsal olasılık yaklaşık %89 olarak hesaplanır.</p>
+<p>Bir TV oyun programında üç tane (kırmızı, yeşil ve mavi boyalı) kapalı kapı gösterilmekte ve bu kapılardan birisinin arkasında bir armağan bulunmaktadır. Kırmızı kapıyı seçtiğimizi düşünelim; ama bu kapı program sunucunun bir faaliyet göstermesini bitirmeden açılmamaktadır. Program sunucusu hangi kapı arkasında armağan bulunduğunu bilmektedir; ama ona verilen direktife göre ne arkasında armağan bulunan kapıyı ne de seçtiğimiz kapıyı açabilir. Yeşil kapıyı açar ve arkasında bir armağan bulunmadığını gösterir ve şu soruyu yarışmacıya sorar: &quot;İlk tercihiniz olan kırmızı kapı hakkında fikrinizi değiştirmek ister misiniz?&quot; İncelenecek sorun şudur: &quot;Armağanın mavi veya kırmızı kapılar arkasında bulunma olasılıkları nedir?&quot;</p>
+<p>Yarışmanın ana sonuçları olan değişik renkli kapılar arkasında armağan bulunmasını şöyle ifade edelim: Ak, Ay ve Am. İlk olarak her bir kapı arkasında armağan bulunması birbirine eşit olasılık olduğu kabul edilir yani P(Ak)=P(Ay)=P(Am)=13 olur. Yine düşünelim kırmızı kapıyı yarışmacı seçmiş durumdadır. Sunucunun yeşil kapıyı açması olayına B olayı adını verelim. Arkasında armağan bulunan kapıyı bilmeseydi bu olay için olasılık %50 olacaktır.</p>
+<p>Eğer gerçekte armağan yeşil kapı arkasında ise, sunucu mavi kapıyı açacaktır. Yani P(B|Ay)=0.</p>
+<p>Eğer gerçekte armağan mavi kapı arkasında ise, sunucu yeşil kapıyı açacaktır. Yani P(B|Am)=1.</p>
+<p>Dikkatle incelenirse bunun P(B) değerine bağlı olduğu görülecektir. Bir an armağanın kırmızı kapı arkasında olmadığını farz edelim; o halde sunucunun yeşil kapıyı açma olasılığı çok yüksek olacaktır - diyelim %90. Bundan dolayı, eğer sunucu başka kapı açmaya zorlanmadıkça, yeşil kapıyı açmayı tercih edecektir. Böylece, B olayı olasılığı 1/3 * 1 + 1/3 * 0 + 1/3 * 9/10 = 19/30 olur.</p>
+<p>Bu nedenle sunucunun yeşil kapıyı açması bize çok az bilgi vermektedir - zaten bu seçimi yapmak zorundadır. Pr(Am) olasılığı 1/2&#x27;nin çok az üstündedir.</p>
+<p>Buna karşılık, armağanın kırmızı kapı arkasında olduğunu farz edersek; o halde sunucunun yeşil kapı açma olasılığı çok küçük olacaktır - diyelim %10. Bu demektir ki özellikle zorlanmadıkça sunucu nerede ise hiçbir halde yeşil kapıyı açmayacaktır.</p>
+<p>O halde B olasılığı 1/3 * 1 + 1/3 * 0 + 1/3 * 1/10 = 11/30 olur.</p>
+<p>Bu halde, gerçekte sunucunun yeşil kapıyı açması bize çok önemli bilgi vermektedir. Armağan nerede ise hiç şüphesiz olarak mavi kapı arkasında bulunmaktadır. Eğer mavi kapı arkasında değilse, sunucu çok muhtemelen mavi kapıyı açacaktı.</p>
+<h2>Birkaç Tarihsel Açıklama</h2>
+<p>Bayes Teoremi, (modern terimlerle) bir binom dağılımın parametresinin olasılık dağılımının hesaplanmasını incelemekte olan, İngiliz istatistikçi, felsefeci ve rahip Thomas Bayes (1702–1761) tarafından bulunmuştur. Bu çalışma Bayes yaşamakta iken yayınlanmamış; ancak Bayes&#x27;in ölümünden sonra 1763&#x27;te yakın arkadaşı olan &quot;Richard Price&quot; tarafından yayına hazırlanıp bastırılmıştır.</p>
+<p>Bayes&#x27;in çalışmalarından haberdar olmayan Fransız matematikçi Pierre-Simon Laplace aynı sonuçları aynen sırf kendi gayretiyle yeniden çıkartıp genişleterek 1774&#x27;te yazdığı bir makalede yayınlamıştır. Olasılıkların, Bayesci olasılık yorumunu temel olarak Laplace geliştirmiştir.</p>
+<p>Bir Amerikan istatistik profesörü (Stigler 1983), yaptığı bir araştırma sonucunda, Bayes Teoremi&#x27;nin, Bayes&#x27;ten bir süre önce Nicholas Saunderson tarafından bulunduğunu öne sürmüştür.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Matematik Üzerine: Matematiğin Alanları ve Sayı Teorisi</title>
       <link>https://tr.wikipedia.org/wiki/Matematik</link>
@@ -161,73 +285,6 @@
 <p>Ancak site sıralamasını etkileyen tek parametre PageRank değildir. Site sıralamasını esasen &quot;alakalılık&quot; ve &quot;önemlilik&quot; değerlerini kombine etmeye çalışan Google algoritması için de Topic Sensitive Page Rank olarak tartışılan kavramın etkili olduğu düşünülmektedir.</p>
 <h2>Güncellenmesi</h2>
 <p>Günümüzde PageRank, Google&#x27;ın arama sonuçlarını sıralamak için kullandığı çekirdek algoritmanın bir parçasıdır. Çekirdek algoritmadaki büyük değişiklikler yılda 1 veya 2 kez yapılıyor olsa da yüzlerce sıralama faktörünü içeren Google Arama sıralama sistemlerinde halka açık bilgilendirmeler eşliğinde sürekli güncellemeler yapılmaktadır.</p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Matematiksel Mantığın Tarihi ve Önemi</title>
-      <link>https://tr.wikipedia.org/wiki/Matematiksel_mant%C4%B1k</link>
-      <description>Matematiksel mantık, biçimsel mantığın matematiğe uygulanmasıyla ilgilenen bir matematik dalıdır. Metamatematik, matematiğin temelleri ve kuramsal…</description>
-      <pubDate>Mon, 07 Dec 2026 11:40:55 GMT</pubDate>
-      <guid isPermaLink="false">wpr-6183-202612071141</guid>
-      <category>Matematik ve Mantık</category>
-      <dc:creator>Editör Masası</dc:creator>
-      <dc:subject>Matematiksel Mantık, Matematiksel Mantık tarihi</dc:subject>
-      <content:encoded><![CDATA[<p>Matematiksel mantık, biçimsel mantığın matematiğe uygulanmasıyla ilgilenen bir matematik dalıdır. Metamatematik, matematiğin temelleri ve kuramsal bilgisayar bilimi alanlarıyla yakınlık gösterir. Matematiksel mantığın temel konuları biçimsel sistemlerin ifade gücünün ve biçimsel ispat sistemlerinin tümdengelim gücünün belirlenmesidir.</p>
-<div align="center" style="text-align:center;margin:1.5em 0"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Internet_map_1024.jpg?utm_source=tr.wikipedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" alt="Partial map of the Internet based on the January 15, 2005 data found on opte.org . Each line is drawn between two nodes, representing two…" width="1920" height="1920" loading="lazy" style="display:block;margin:0 auto;max-width:100%;height:auto"><small style="display:block;text-align:center">Partial map of the Internet based on the January 15, 2005 data found on opte.org . Each line is drawn between two nodes, representing two…<br>Görsel: <a href="https://commons.wikimedia.org/wiki/File:Internet_map_1024.jpg">The Opte Project / CC BY 2.5 / Vikimedya Commons</a></small></div>
-<p>Matematiksel mantık kümeler kuramı, model kuramı, hesaplanabilirlik kuramı ve tanıtlama kuramı alanlarına ayrılır. Bu alanlar mantığın, özellikle birinci dereceden mantık ve tanımlanabilir küme konularındaki, temel sonuçlarını paylaşır.</p>
-<h2>Tarihçe</h2>
-<p>Çağdaş mantığın ve çağdaş felsefenin kurucusu Alman mantıkçısı Gottlob Frege, &quot;Matematik mantığın uygulama alanıdır.&quot; görüşünden hareketle matematiğin, mantığın aksiyomatik sistemi üzerine kurulabileceğini düşünmüştür. Bu düşünceden hareket ederek aritmetiğin temelleri konusundaki felsefi çalışmaları için bir mantık sistemi geliştirmişti.</p>
-<p>Daha sonra, Frege&#x27;nin çalışmalarına dayanarak, Bertrand Russell ve Alfred North Whitehead 1910-1913 yılları arasında Principia Mathematica adını verdikleri eserde matematiği mantığa indirgeyerek formel bir sistem haline getirmeye çalıştılar. Fakat matematiğin formel hale getirilemeyeceğini Kurt Gödel 1933&#x27;te yayınladığı bir kitabındaki (Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme) meşhur teoremiyle gösterdi.</p>
-<p>John Alan Robinson, 1967&#x27;de çözülüm teorem ispatlama yöntemini geliştirdi. Bu yöntem 1972&#x27;de A. Colmaurer tarafından ilk mantık programlama dilinin (Prolog) geliştirilmesine yol açtı. Bu dil 1975&#x27;te D. Warren tarafından “Warren Abstract Machine” (WAM) olarak uygulandı. Kişisel bilgisayarlar üzerinde ilk uygulamalar 1980&#x27;lerde ortaya çıktı.</p>
-<h2>Önermeler Mantığı</h2>
-<p>Formel mantığın tanımlanmamış terimleri olarak, basit önerme (P) ve mantık bağlaçları (değil, ve, veya, eğer-ise, eğer ve ancak-ise) gösterilebilir.</p>
-<p>Tanımlanan terimlere örnek olarak bileşik önerme kavramını gösterilebilir. Aslında yukarıda verilen mantıksal bağlaçlar bir tek mantıksal bağlaç yardımıyla tanımlanabilir.</p>
-<p>Mantıksal bağlaçlar kullanarak basit önermelerden başka önermeler kurulabilir ki bunlara “bileşik önermeler” denir. Önerme matematikte kesin bir hüküm bildiren ifadelere denir.</p>
-<p>Bir önerme “değil” eki ile karşıt ifadeye çevrilebilir; buna olumsuzunu alma denir.</p>
-<p>Bir hafta 7 gün&#x27;dür. Bir hafta 7 gün değildir. Olumsuz olacak harfin önüne - ifadesi eklenir.</p>
-<p>İki veya daha fazla önermeden &quot;ve, veya, ise&quot; mantıksal bağlaçlarını kullanarak bileşik önermeler kurulabilir. Örnek olarak: “Bugün hava açık ve sıcak” cümlesini verebilir. Doğal dilde bazen “fakat” bağlacını da kullanıyoruz.</p>
-<p>&#x27;Örnek&#x27;: “bugün gemiler 9&#x27;da veya 10&#x27;da sefer yapacak.”</p>
-<p>İki veya daha fazla basit önermeden “veya” (ya da) mantıksal bağını kullanarak bileşik önermeler kurulabilir.</p>
-<p>Örnek: “Bugün Arçelik veya Tedaş&#x27;tan ziyaretçiler gelecek.”</p>
-<p>Aynı şekilde, iki veya daha fazla sayıda önermeden (eğer-ise) bağını kullanarak şartlı önermeler kurulabilir.</p>
-<p>Bazen “eğer-ise” bağı yerine doğal dilde “gerektirir” bağını da kullanabiliyoruz.</p>
-<p>Örnek: “Yağmurun yağıyor olması havanın bulutlu olmasını gerektirir.”</p>
-<h3>Ancak ve Ancak</h3>
-<p>Yine, “eğer ve ancak-ise” bağını kullanarak birden fazla önermeden çift şartlı önermeler kurulabilir. Bu tür önermeler doğal dilde daha az kullanılmasına rağmen, fizik ve matematikte sık sık kullanılmaktadır.</p>
-<p>Örnek: “Eğer ve ancak çalışanlar ücretlerde aşırı artış talep ederlerse enflasyon düşmez.”</p>
-<p>Aynı cümle şu şekilde de ifade edilebilir: “Eğer, çalışanlar ücretlerde aşırı artış talep ederlerse enflasyon düşmez ve eğer enflasyon düşmezse çalışanlar ücretlerde aşırı artış talep ederler.”</p>
-<p>Cebirde olduğu gibi, sembolik veya matematiksel mantıkta da, önermeler yerine önermesel değişkenler kullanılır (P, Q, R, S, T harfleri gibi).</p>
-<p>Örnek: &quot;Eğer sendika veya fabrika yöneticileri inada devam ederlerse, grev ancak ve ancak hükûmet bir kararname çıkarır ve fabrikaya polis göndermezse önlenir.&quot;</p>
-<p>=&gt; ise bu şekilde de gösterilir &lt;=&gt; ancak ve ancak bu şekilde de gösterilir.</p>
-<h3>Doğruluk Cetvelleri</h3>
-<p>Mantıkta önermeler doğru ya da yanlış olabilir, fakat hem doğru hem yanlış olamaz. Bir önermeye yüklenen bu doğru ve yanlış yüklemlerine onun doğruluk değeri denir.</p>
-<p>“Değil” sözcüğünün anlamından hareketle, eğer bir P önermesi doğru ise onun değillemesi, yani ¬P yanlıştır ve bunun tersi. Mesela, P önermesi “Ay dünyanın uydusudur” cümlesi yerine geçiyorsa, bunun değillemesi olan ¬P yanlıştır.</p>
-<p>Genel, kural olarak iki veya daha fazla önermenin birleşimi, ancak birleşen bütün önermelerin doğru olması halinde doğrudur. Mesela, “3 asal sayıdır ve 2+2=5&#x27;tir” yanlış bir bileşik önermedir.</p>
-<p>Yine kural olarak, ayrık önermelerin doğru olabilmesi için bileşenlerden birinin doğru olması yeterlidir. Ayrık önermeler ancak bunları meydana getiren bileşenlerin hepsinin birden yanlış olduğu halde yanlış sayılır.</p>
-<p>Bir önermesel formülün (veya bileşik önermenin) doğruluk cetvelindeki son değerlendirme sütunundaki bütün değerler “doğru” çıkıyorsa, bu önermesel formüle “totoloji” denir.</p>
-<p>Bir önermesel formülün (veya bileşik önermenin) doğruluk cetvelindeki son değerlendirme sütunundaki bütün değerler “yanlış” çıkıyorsa bu önermesel formüle “çelişki” denir.</p>
-<p>Bir önermesel formülün (veya bileşik önermenin) doğruluk cetvelindeki son değerlendirme sütunundaki değerlerden bazıları “doğru” bazıları “yanlış” çıkıyorsa bu önermesel formüle “bazen doğru” denir.</p>
-<p>Bir bileşik önermeye “ve” ekiyle başka bir önerme eklendiği zaman bir çelişki ortaya çıkmıyorsa, eklenen önerme öncekiyle tutarlıdır denir.</p>
-<p>Bir bileşik önermeyi yanlış yapan şartların sayısının bütün şartların sayısına oranı ne kadar büyükse, o önermenin mantıksal içeriği o kadar fazladır. Çelişkinin mantıksal içeriğinden bahsedilemez (çünkü yoktur.).(--&gt;bu durumda çelişki için mantıksal içerik 1/1 olması beklenir. buna göre ilk cümle ile bahsedilen tanım tersi olarak düşünülmesi gerekmektedir =&gt;düzeltmedir, şayet hata yok ise siliniz?)</p>
-<h2>Yüklemler Mantığı</h2>
-<p>Önermeler mantığının türetim kuralları matematik için yeterli olmadığı gibi gündelik dil için de yeterli değildir. Mesela, klasik mantıkta &quot;Her asal sayı bir doğal sayıdır&quot; ve &quot;3 asal sayıdır&quot; öncüllerinden, &quot;3 doğal sayıdır&quot; sonucunu çıkarabiliyoruz. Fakat bu akıl yürütmenin doğruluğu, önermeler mantığının kuralları çerçevesi içinde kanıtlanamaz. Bunun nedeni de şudur: Önermeler mantığı bileşik önermeler içindeki basit önermeler arasındaki mantıksal bağlaçlara ve basit önermelerin doğruluk değerlerine göre bileşik önermelerin doğruluklarını inceler. Diğer bir deyişle, önermeler mantığı bir önermeyi birçok maksat için yeterli ayrıntıda analiz etmez.</p>
-<p>İşte, terimler, yüklemler ve niceleyiciler diye isimlendireceğimiz mantıksal kavramlar yardımıyla gündelik dili ve matematiğin dilini büyük ölçüde sembolize edebiliriz.</p>
-<p>Yüklemler mantığında da aynı matematikte olduğu gibi, sabitler ve değişkenler kullanılır. Biraz önce bahsedilen &quot;terimleri&quot; iki sınıfa ayırabiliriz: Bireysel değişkenler, bireysel sabitler. Bireysel sabitlere örnek olarak birey olduğunu bildiğimiz varlıkları sayabiliriz: “Gökhan”, “Tekir”, “gül” gibi. Bunlar yerine de “insan”, “hayvan”, “bitki” kavramlarının çerçeveleri içinde olmak üzere x, y, z, değişken sembollerini kullanabiliyoruz.</p>
-<p>...cümleleri içinde &quot;7&quot;, &quot;Elma&quot;, &quot;Miranda&quot;, &quot;Neptün&quot; ve &quot;demir&quot; bireysel sabitler, “asal sayı, “meyve”, “uydu” ve “sert metal” de yüklemsel sabitlerdir.</p>
-<p>Yüklemsel ifadelerde yüklemler yukarıdaki örneklerde görüldüğü gibi bir veya iki terimli (veya argümanlı) olabildiği gibi, daha fazla sayıda argüman da içerebilirler. Mesela: “Beril, Akın ve Şebnem&#x27;nin önünde oturuyor” dediğimiz zaman, burada “önünde oturuyor” ifadesini yüklem olarak; Beril, Akın ve Şebnem isimlerini de bireysel sabitler olarak almış oluyoruz.</p>
-<p>c) Hiçbir şey A yüklemine (özelliğine) sahip değildir.</p>
-<p>d) Bazı şeyler A yüklemine (özelliğine) sahip değildir.</p>
-<p>Burada görüldüğü gibi, d, a&#x27;nın karşıtı (değillemesi), c de b&#x27;nin karşıtıdır. Şu halde, ∃xA(x) yerine ¬∀x¬A(x) kullanabiliriz, çünkü bunlar mantıksal olarak özdeştir, aynı şekilde ∀xA(x) yerine ¬∃x¬A(x) ifadesini kullanabiliriz.</p>
-<p>∀x¬asal(x) ise “hiçbir sayı asal değildir” anlamına gelir.</p>
-<h2>Çok Çözülüm Teorem İspatlama</h2>
-<p>Bu yöntemin kullanılabilmesi için, P1, ..., Pn önermelerinin, eşdeğerlik dönüşümleri kullanılarak “birleşimli normal biçim” denilen bir biçime getirilmesi gerekir. Bu biçim sadece “değil”, “ve” ve “veya” mantıksal bağlaçlarını içerir.</p>
-<p>Bu örnekte P→Q şartlı önermesi yerine, eşdeğeri ¬P∨Q konulmuştur ki bu, P→Q önermesinin normal biçimidir.</p>
-<p>Çözülüm teorem ispatlama yöntemi, yüklemler mantığının teorem ispatlama problemlerinde de uygulanmaktadır. Yüklemler mantığında teorem ispatı sırasında bireysel sabitlerin değişkenlerin yerine konulmasına “birleştirme” denilir.</p>
-<h2>Bulanık Mantık</h2>
-<p>Bulanık mantık 1960&#x27;ların ortalarında Lotfi Zadeh tarafından iki değerli mantık ve olasılık teorisine alternatif olarak geliştirilmiştir. Bulanık mantıkçılara göre iki değerli mantık ve kümeler teorisi daha genel çok değerli bir teorinin özel halidir. Zadeh (1965) bulanık kümeleri ve bulanık mantığı şu şekilde tanımlamaktadır: &quot;Bulanık sistemlerde temel düşünce bulanık mantıkta doğruluk değerleri (veya bulanık kümelerde üyelik değerleri) 0 ile 1 arasında değişen değerlerdir ki burada 0 mutlak yanlış, 1 de mutlak doğru olmaktadır.&quot;</p>
-<p>Doğal dilde kullandığımız birçok cümlede “az”, “çok”, “orta” gibi kalitatif niceleyiciler kullanıyoruz. Bu tür cümleleri bulanık mantığın gösterimi ile ifadelendirmek daha kolay olmaktadır. Bulanık mantıkta “Ahmet yaşlıdır” ve “Bugün hava sıcaktır” cümlelerindeki “yaşlı” ve “sıcak” ifadelerine iki değerli mantıktaki gibi “doğru” veya&quot; yanlış&quot; yerine 0 ile 1 arasında değer verilebilmektedir.</p>
-<p>X, elemanları x&#x27;ler olan bir nesneler kümesi olsun, yani X = (x). X&#x27;in içinde bir A bulanık kümesi bir üyelik fonksiyonu mA(x) ile karakterize edilir. Bu fonksiyon X içindeki her nesneyi, 0 ile 1 arasındaki bir reel sayıya [0,1] tekabül ettirir. Yukarıdaki örnekte A, yaşlı insanlar kümesi olabilir. Ahmet de X insanlar genel kümesinin bir üyesi olarak yaşlı insanlardan biri olabilir ki A&#x27;daki üyelik derecesine göre üyelik değeri [0,1] reel sayılar aralığında yer alır.</p>
-<p>Eğer X&#x27;in bütün x&#x27;leri için mC(x) = MAX[mA(x), mB(x)] ise, C, A ve B&#x27;nin birleşimidir.</p>
-<p>Eğer X&#x27;in bütün x&#x27;leri için mC(x) = MIN[mA(x), mB(x)] ise, C, A ve B&#x27;nin arakesitidir.</p>]]></content:encoded>
     </item>
   </channel>
 </rss>
