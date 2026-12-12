@@ -95,7 +95,7 @@ class TestConfig(unittest.TestCase):
         tech = config.CATEGORIES[13:20]
         slugs = {c["slug"] for c in tech}
         self.assertEqual(len(slugs), 7)
-        for need in ("teknoloji", "yapay-zeka", "sosyal-medya"):
+        for need in ("teknoloji-rehberi", "yapay-zeka", "sosyal-medya"):
             self.assertIn(need, slugs)
         for c in tech:
             self.assertTrue(1 <= c["per_run"] <= c["feed_max"] <= 10)   # akışta en az 1, en çok 10 öğe
