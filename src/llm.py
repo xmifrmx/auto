@@ -67,7 +67,7 @@ def build_ollama(env=None):
     if not host.startswith("http"):
         host = "http://" + host
     model = (env.get("OLLAMA_MODEL") or "").strip() or "llama3.2:3b"
-    return Provider("ollama", host + "/v1/chat/completions", model, "", 0.0, 300, {"temperature": 0.2})
+    return Provider("ollama", host + "/v1/chat/completions", model, "", 0.0, 300, {"temperature": 0.2})   # 0.0 = istek aralığı yok, 300 = max_tokens (başlık JSON'u için fazlasıyla yeter)
 
 
 class LLMPool:

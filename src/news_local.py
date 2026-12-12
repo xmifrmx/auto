@@ -21,6 +21,7 @@ _DROP = re.compile(r"[\'’‘`´]")                        # kesme işareti sil
 _OTHER = re.compile(r"[^0-9A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû ]")  # kalan her işaret boşluk olur
 _STOP = {"için", "ile", "gibi", "daha", "olarak", "sonra", "önce", "karşı", "kadar", "ancak", "çok", "yeni", "bile",
          "ayrıca", "ancak", "fakat", "ama", "veya", "yani", "çünkü", "ise", "değil", "olan", "oldu", "olduğu"}
+_DEPENDENT = {"ise", "ancak", "ama", "fakat", "ayrıca", "oysa", "halbuki", "üstelik", "ayrıca"}
 _BAD_END = {"ve", "ile", "için", "gibi", "de", "da", "ki", "mi", "mı", "mu", "mü", "ama", "ancak", "fakat", "veya",
             "ise", "bir", "bu", "şu", "o", "her", "çok", "daha", "en", "ya", "hem", "kadar", "göre", "ayrıca"}
 _BAD_START = {"bu", "şu", "o", "bunun", "buna", "bunu", "onun", "ona", "onu", "ancak", "ama", "fakat", "ayrıca",
@@ -115,7 +116,9 @@ def build_title(src_title, paragraphs, known=()):
             continue
         stems = _stems_of(raw)
         shared = len(stems & tstems)
-        if tstems and (shared < 1 or shared / len(tstems) < 0.25):
+        if any(w in _DEPENDENT for w in article.words(t)):
+            continue  # "ise/ancak/ama" gibi bağlamdan kopuk cümlecikler başlık olmaz
+        if tstems and (shared < min(2, len(tstems)) or shared / len(tstems) < 0.5):
             continue  # kaynak başlıkla konu uyumu yok
         if any(SequenceMatcher(None, article.tr_lower(t), article.tr_lower(clean_title(k))).ratio() > 0.85 for k in known):
             continue
@@ -218,6 +221,8 @@ def ai_title_problem(t, src, known=()):
         return f"metinde geçmeyen sözcükler var: {', '.join(miss[:3])}"
     if any(n not in snums for n in re.findall(r"\d+", t)):
         return "metinde geçmeyen sayı var"
+    if SequenceMatcher(None, article.tr_lower(t), article.tr_lower(clean_title(src.get("title")))).ratio() > 0.9:
+        return "başlık kaynak başlığın aynısı; haberin içeriğinden yeniden kur"
     if any(SequenceMatcher(None, article.tr_lower(t), article.tr_lower(clean_title(k))).ratio() > 0.85 for k in known):
         return "başlık mevcut bir haberle aynı"
     return None
@@ -288,7 +293,10 @@ def compose(cat, src, known_titles=(), title_fn=None):
     meta = _meta([b[1] for b in blocks])
     title = None
     if title_fn:
-        title = title_fn(src, paragraphs, meta, blocks[0][1], list(known_titles))
+        try:
+            title = title_fn(src, paragraphs, meta, blocks[0][1], list(known_titles))
+        except Exception:   # model tarafındaki her beklenmeyen hata kural tabanlı başlığa düşürür
+            title = None
     if not title:
         title = build_title(src.get("title"), paragraphs, known_titles)
     focus, seo = "", "tam"
