@@ -51,7 +51,7 @@ uydurulmaz, o tur atlanır.
 gelince en eski kayıt çıkar. `.github/workflows/haber.yml` yarım saatte bir `python3 -m src.news` çalıştırır (Vikipedi akışından
 bağımsız, ayrı bir iş). Ek dosya/klasör oluşmaz; önceki durum depodaki `rss.xml` dosyalarından okunur.
 
-- **Kaynaklar:** `config.NEWS_SOURCES` (`https://www.birgun.net/rss/home`, `https://www.birgun.net/rss`). `/rss` bir dizin
+- **Kaynaklar:** `config.NEWS_SOURCES` (`https://www.birgun.net/rss/home`, tüm haberler tek akıştan). `/rss` bir dizin
   sayfasıysa içindeki `/rss...` bağlantıları otomatik bulunur.
 - **Kategori:** RSS kategorisi ve URL yoluna bakılır, yoksa başlıktaki anahtar sözcüklere; eşleşmeyen haber Gündem'e gider.
   Köşe yazıları ve galeriler atlanır.
