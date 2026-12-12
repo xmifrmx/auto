@@ -75,6 +75,6 @@ bağımsız, ayrı bir iş). Ek dosya/klasör oluşmaz; önceki durum depodaki `
 haber metni kaynaktan olduğu gibi alınır. Başlık 50-60 karakter, yalnızca harf-rakam-boşluk olmak zorundadır; metinde geçmeyen özel ad
 veya sayı içeren başlık reddedilir (uydurma yok). Model yoksa ya da başlık geçersizse kural tabanlı başlığa düşülür.
 
-- Repo değişkenleri: `NEWS_OLLAMA=0` (Ollama'yı kapatır), `OLLAMA_MODEL` (varsayılan `llama3.2:3b`), `NEWS_AI=1` (Ollama varken bulut servisleri de önce dener).
+- Repo değişkenleri: `NEWS_OLLAMA=off` (Ollama'yı kapatır), `OLLAMA_MODEL` (varsayılan `llama3.2:3b`), `NEWS_AI=1` (Ollama varken bulut servisleri de önce dener).
 - Ollama varken bulut servisler (Gemini/Groq/OpenRouter) varsayılan olarak kapalıdır.
 
