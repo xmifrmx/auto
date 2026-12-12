@@ -1,4 +1,5 @@
 """Haber akışı testleri: ağ ve gerçek API kullanılmaz."""
+import re
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -328,6 +329,79 @@ class RunTests(unittest.TestCase):
         self.assertEqual(sent["headers"].get("Authorization"), None)
         self.assertIn("pollinations", sent["url"])
         self.assertEqual(llm.build_providers({}), [])  # Vikipedi akışı anahtarsız modda yerel derlemede kalır
+
+
+class LocalFallbackTests(unittest.TestCase):
+    rss = RunTests.rss
+
+    class DeadPool:
+        calls, max_calls = 0, 0
+
+        def active(self):
+            return []
+
+        def complete(self, messages, avoid=()):
+            raise news.llm.LLMUnavailable("kullanılabilir yapay zekâ servisi yok")
+
+    class FailingPool(DeadPool):
+        def active(self):
+            return [self]
+
+    def room_with(self, pool, out, n=2):
+        return news.Newsroom(pool, out, now=NOW, site="https://s.test", fetch=lambda url: self.rss(n),
+                             fetch_page=lambda url: "<html></html>")
+
+    def test_dead_pool_still_publishes_local_items(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.room_with(self.DeadPool(), tmp).run()
+            p = Path(tmp, "makale", "gundem", "rss.xml")
+            self.assertTrue(p.exists())
+            feed.validate(p.read_text(encoding="utf-8"), "gundem")
+            items = feed.parse(p.read_text(encoding="utf-8"))
+            self.assertEqual(len(items), 2)
+            self.assertIn("Haberin kaynağı", items[0]["html"])
+            words = len(article.words(re.sub(r"<[^>]+>", " ", items[0]["html"])))
+            self.assertGreater(words, 60)  # sınır yok: kaynak metin tam alınır
+
+    def test_llm_error_mid_run_falls_back_to_local(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.room_with(self.FailingPool(), tmp, n=1).run()
+            self.assertEqual(len(feed.parse(Path(tmp, "makale", "gundem", "rss.xml").read_text(encoding="utf-8"))), 1)
+
+    def test_news_ai_off_uses_no_model(self):
+        import os
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {"NEWS_AI": "0", "GEMINI_API_KEY": "x", "OUTPUT_DIR": tmp}), \
+                mock.patch.object(news.llm.http, "post_json", lambda *a, **k: self.fail("model çağrıldı")), \
+                mock.patch.object(news, "fetch_source_items", lambda s, f=None: news.parse_source(self.rss(1), "https://www.birgun.net/rss/home")), \
+                mock.patch.object(news.http, "request", lambda *a, **k: b"<html></html>"):
+            self.assertEqual(news.main(), 0)
+            self.assertTrue(Path(tmp, "makale", "gundem", "rss.xml").exists())
+
+    def test_title_is_punctuation_free_and_seo_tiers(self):
+        from src import news_local
+        cat = config.NEWS_CATEGORIES[0]
+        art = news_local.compose(cat, {"title": "Son dakika: Büyük patlama! Ne oldu? (Ayrıntılar)", "text": SRC_TEXT}, [])
+        self.assertRegex(art["title"], r"^[0-9A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû ,]+$")
+        self.assertIn(art["seo"], ("tam", "kısmi"))
+        # kusursuz kademe: 50-60 karakter, odak başlıkta/açıklamada/girişte
+        ok = news_local.compose(cat, {"title": "Ankara raylı sistem hattı", "text": SRC_TEXT}, [])
+        if ok["seo"] == "tam":
+            self.assertTrue(config.SEO_TITLE_MIN <= len(ok["title"]) <= config.SEO_TITLE_MAX)
+            f = article.tr_lower(ok["keywords"][0])
+            self.assertIn(f, article.tr_lower(ok["title"]))
+            self.assertIn(f, article.tr_lower(ok["desc"]))
+        with self.assertRaises(article.ArticleError):
+            news_local.compose(cat, {"title": "Kısa", "text": "Çok kısa metin burada."}, [])
+
+    def test_strict_mode_skips_imperfect_titles(self):
+        from unittest import mock
+        from src import news_local
+        cat = config.NEWS_CATEGORIES[0]
+        with mock.patch.object(config, "NEWS_LOCAL_STRICT", True):
+            with self.assertRaises(article.ArticleError):
+                news_local.compose(cat, {"title": "Alakasız kısa başlık", "text": SRC_TEXT}, [])
 
 
 if __name__ == "__main__":

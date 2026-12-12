@@ -302,7 +302,7 @@ class TestLLM(unittest.TestCase):
         def fake(url, payload, headers, timeout=0):
             if "gemini" in payload["model"]:
                 return resp("yarım", finish="length")
-            if "versatile" in payload["model"]:
+            if "gpt-oss" in payload["model"]:
                 return {"unexpected": 1}
             return resp("<think>iç ses</think>sonuç")
 
