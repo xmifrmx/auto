@@ -68,3 +68,13 @@ bağımsız, ayrı bir iş). Ek dosya/klasör oluşmaz; önceki durum depodaki `
 - **Görsel/video:** haber sayfasındaki `og:image` ortalanmış, tam genişlikte eklenir; yalnızca YouTube/Vimeo videosu iframe ile eklenir.
 - **Adres değişikliği:** `/makale/teknoloji/` artık haber akışıdır. Vikipedi tabanlı eski "Teknoloji" kategorisi
   `/makale/teknoloji-rehberi/` adresine taşındı.
+
+## Yerel yapay zekâ (Ollama) ile başlık
+
+`haber.yml`, GitHub çalıştırıcısına Ollama kurar (anahtar ve kota gerekmez; model önbelleğe alınır). Model yalnızca **başlığı** üretir,
+haber metni kaynaktan olduğu gibi alınır. Başlık 50-60 karakter, yalnızca harf-rakam-boşluk olmak zorundadır; metinde geçmeyen özel ad
+veya sayı içeren başlık reddedilir (uydurma yok). Model yoksa ya da başlık geçersizse kural tabanlı başlığa düşülür.
+
+- Repo değişkenleri: `NEWS_OLLAMA=0` (Ollama'yı kapatır), `OLLAMA_MODEL` (varsayılan `llama3.2:3b`), `NEWS_AI=1` (Ollama varken bulut servisleri de önce dener).
+- Ollama varken bulut servisler (Gemini/Groq/OpenRouter) varsayılan olarak kapalıdır.
+
