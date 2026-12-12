@@ -45,3 +45,26 @@ uydurulmaz, o tur atlanır.
 - Yerel mod Vikipedi bölümlerini derler, yeniden yazmaz. Özgün yeniden yazım için `GEMINI_API_KEY`, `GROQ_API_KEY`
   veya `OPENROUTER_API_KEY` tanımlayın; bu modda uzunluk, modelin token sınırıyla (yaklaşık 1200-1400 sözcük) sınırlıdır.
 - Video gömme (iframe) yoktur: Vikipedi'den doğrulanmış video kaynağı alınamaz.
+
+## Haber akışı (BirGün → özgün haber)
+`/makale/gundem/rss.xml`, `/makale/spor/rss.xml`, `/makale/teknoloji/rss.xml` — her biri en güncel 50 haberi tutar; yeni haber
+gelince en eski kayıt çıkar. `.github/workflows/haber.yml` yarım saatte bir `python3 -m src.news` çalıştırır (Vikipedi akışından
+bağımsız, ayrı bir iş). Ek dosya/klasör oluşmaz; önceki durum depodaki `rss.xml` dosyalarından okunur.
+
+- **Kaynaklar:** `config.NEWS_SOURCES` (`https://www.birgun.net/rss/home`, `https://www.birgun.net/rss`). `/rss` bir dizin
+  sayfasıysa içindeki `/rss...` bağlantıları otomatik bulunur.
+- **Kategori:** RSS kategorisi ve URL yoluna bakılır, yoksa başlıktaki anahtar sözcüklere; eşleşmeyen haber Gündem'e gider.
+  Köşe yazıları ve galeriler atlanır.
+- **Yazım:** haber metni yapay zekâ ile yazılır. `GEMINI_API_KEY`, `GROQ_API_KEY` veya `OPENROUTER_API_KEY` (depo gizli anahtarı)
+  tanımlıysa o kullanılır. Hiçbiri yoksa anahtarsız ücretsiz uç nokta (`NEWS_FREE_URL`, varsayılan Pollinations) devreye girer;
+  bu servis daha yavaş ve daha az kararlıdır, doğrulamadan geçmeyen haber yayınlanmaz. Kaynak metin hiçbir durumda kopyalanmaz.
+- **Doğrulama:** başlık 50-60 karakter ve `? ! ; : ' " ` işaretsiz; meta 120-155; odak anahtar kelime başlık, giriş, ara başlık ve
+  açıklamada; sayı/yıl/özel ad kaynakta olmalı; kalıp ifade, tekrar, kopya ve uzun cümle denetimi. Geçmezse model geri bildirimle
+  yeniden dener, olmazsa haber atlanır.
+- **Tam içerik, sınır yok:** haber sayfasının metni kırpılmadan alınır. Kısa haber (≤900 sözcük) tek istekte, daha uzunu
+  ~650 sözcüklük bölümlere ayrılıp sırayla yazılır (1. bölüm başlık/açıklama/anahtar kelimeyi de üretir), sonra tek makale olarak
+  birleştirilip kaynağın tamamına karşı doğrulanır. Yazı en az kaynağın %75'i kadar uzun olmalı, kaynaktaki sayıların ve özel
+  adların çoğu aktarılmalıdır; üst sınır yoktur. Metin birebir kopyalanmaz, kendi cümlelerle yeniden yazılır.
+- **Görsel/video:** haber sayfasındaki `og:image` ortalanmış, tam genişlikte eklenir; yalnızca YouTube/Vimeo videosu iframe ile eklenir.
+- **Adres değişikliği:** `/makale/teknoloji/` artık haber akışıdır. Vikipedi tabanlı eski "Teknoloji" kategorisi
+  `/makale/teknoloji-rehberi/` adresine taşındı.
