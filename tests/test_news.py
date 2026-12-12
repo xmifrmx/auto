@@ -476,6 +476,29 @@ class LocalFallbackTests(unittest.TestCase):
                                  title_fn=news_local.make_title_fn(Dead()))
         self.assertTrue(art["title"])
 
+    def test_local_model_returning_source_title_is_rejected(self):
+        from src import news_local
+        src = {"title": "Ankara raylı sistem hattının ilk etabı 2027 yılında açılacak", "text": SRC_TEXT}
+        self.assertIn("aynısı", news_local.ai_title_problem("Ankara raylı sistem hattının ilk etabı 2027 yılında açılacak", src))
+
+    def test_compose_never_crashes_on_odd_input(self):
+        import random
+        from src import news_local
+        rnd = random.Random(7)
+        pieces = ["", " ", "\n", "A", "Kısa.", "x" * 400, "Dün İstanbul’da 3 kişi yaralandı. Olay yerine ekipler sevk edildi.", "??!!;;::", "“Tırnak” içinde söz.",
+                  "12,5 milyon TL ve %35 artış", "İİİ ııı ŞŞŞ", "<b>etiket</b>", "\x00\x01", "Ünlem! Soru? Nokta."]
+        cat = config.NEWS_CATEGORIES[0]
+        for _ in range(400):
+            title = "".join(rnd.choice(pieces) for _ in range(rnd.randint(0, 4)))
+            text = "\n".join("".join(rnd.choice(pieces) + " " for _ in range(rnd.randint(0, 12))) for _ in range(rnd.randint(0, 5)))
+            for fn in (None, lambda *a: (_ for _ in ()).throw(RuntimeError("model hatası")), lambda *a: "Rastgele Başlık Deneme"):
+                try:
+                    art = news_local.compose(cat, {"title": title, "text": text}, ["Eski Başlık"], title_fn=fn)
+                except article.ArticleError:
+                    continue
+                self.assertTrue(art["title"] and art["blocks"] and art["keywords"])
+                self.assertRegex(art["title"], r"^[0-9A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû ,]+$")
+
 
 if __name__ == "__main__":
     unittest.main()
