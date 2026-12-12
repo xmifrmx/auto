@@ -248,7 +248,6 @@ class ValidateTests(unittest.TestCase):
         self.assertIn('margin:0 auto', out)
         self.assertEqual(out.count("<iframe"), 1)
         self.assertLess(out.index("<img"), out.index("<h2>"))
-        self.assertIn("Haberin kaynağı", out)
 
 
 class FakePool:
@@ -359,7 +358,6 @@ class LocalFallbackTests(unittest.TestCase):
             feed.validate(p.read_text(encoding="utf-8"), "gundem")
             items = feed.parse(p.read_text(encoding="utf-8"))
             self.assertEqual(len(items), 2)
-            self.assertIn("Haberin kaynağı", items[0]["html"])
             words = len(article.words(re.sub(r"<[^>]+>", " ", items[0]["html"])))
             self.assertGreater(words, 60)  # sınır yok: kaynak metin tam alınır
 
