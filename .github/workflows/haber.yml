@@ -16,7 +16,7 @@ concurrency:
 jobs:
   haber:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -24,8 +24,33 @@ jobs:
         continue-on-error: true
         run: python3 -m unittest discover -s tests -t .
 
+      # Yerel yapay zekâ (Ollama): anahtar/kota gerekmez, başlığı çalıştırıcıda üretir. Kapatmak için repo değişkeni NEWS_OLLAMA=0.
+      - name: Ollama modelini önbellekten al
+        if: ${{ vars.NEWS_OLLAMA != '0' }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama/models
+          key: ollama-${{ vars.OLLAMA_MODEL || 'llama3.2-3b' }}-v1
+
+      - name: Ollama kur ve modeli indir
+        if: ${{ vars.NEWS_OLLAMA != '0' }}
+        continue-on-error: true   # kurulamazsa haberler yine yerel kurallarla yazılır
+        env:
+          OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL || 'llama3.2:3b' }}
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          for i in $(seq 1 60); do
+            if ollama list >/dev/null 2>&1; then break; fi
+            sleep 2
+          done
+          ollama pull "$OLLAMA_MODEL"
+          echo "OLLAMA_READY=1" >> "$GITHUB_ENV"
+
       - name: Haberleri yaz ve gundem/spor/teknoloji RSS dosyalarını güncelle
         env:
+          OLLAMA_HOST: ${{ env.OLLAMA_READY == '1' && 'http://127.0.0.1:11434' || '' }}
+          OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL || 'llama3.2:3b' }}
           SITE_URL: ${{ vars.SITE_URL }}
           OUTPUT_DIR: public
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
