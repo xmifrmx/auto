@@ -58,6 +58,18 @@ def build_providers(env=None):
     return out
 
 
+def build_ollama(env=None):
+    """GitHub çalıştırıcısında yerel çalışan Ollama (anahtarsız, kotasız). OLLAMA_HOST tanımlıysa etkinleşir."""
+    env = os.environ if env is None else env
+    host = (env.get("OLLAMA_HOST") or "").strip().rstrip("/")
+    if not host:
+        return None
+    if not host.startswith("http"):
+        host = "http://" + host
+    model = (env.get("OLLAMA_MODEL") or "").strip() or "llama3.2:3b"
+    return Provider("ollama", host + "/v1/chat/completions", model, "", 0.0, 300, {"temperature": 0.2})
+
+
 class LLMPool:
     def __init__(self, providers, max_calls=config.MAX_LLM_CALLS, sleep=time.sleep):
         self.providers = providers

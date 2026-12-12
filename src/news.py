@@ -638,8 +638,10 @@ def validate(raw, src, existing_titles=()):
         raise article.ArticleError("odak anahtar kelime en çok 4 sözcük olmalı")
 
     title, tprob = "", []
+    focus_t = news_local.clean_title(focus)   # başlıkta kesme işareti olmayacağı için odak da aynı biçimde aranır
     for t in titles:
-        pr = title_problem(t, focus, existing_titles, src.get("title", ""))
+        t = news_local.clean_title(t)         # ? ! ; : ' ’ " ve noktalama silinir, sözcük eklenmez
+        pr = title_problem(t, focus_t, existing_titles, src.get("title", ""))
         if pr is None:
             title = t
             break
@@ -848,8 +850,11 @@ def load_previous(cat, out_dir, site):
 
 
 class Newsroom:
-    def __init__(self, pool, out_dir, now=None, site=None, fetch=None, fetch_page=None):
+    ai_streak = 0   # üst üste kabul edilmeyen yapay zekâ haberi sayısı
+
+    def __init__(self, pool, out_dir, now=None, site=None, fetch=None, fetch_page=None, title_pool=None):
         self.pool = pool
+        self.title_pool = title_pool   # yerel Ollama: yalnızca başlık üretir, metin kaynaktan alınır
         self.out_dir = out_dir
         self.now = now or datetime.now(timezone.utc)
         self.site = site or config.site_url()
@@ -898,8 +903,15 @@ class Newsroom:
         active = getattr(self.pool, "active", None)
         if active is not None and not active():
             return self.write_local(cat, src)
+        if self.ai_streak >= config.NEWS_AI_GIVE_UP:
+            return self.write_local(cat, src)
         try:
-            return self._write_ai(cat, src)
+            art = self._write_ai(cat, src)
+            with self.lock:
+                self.ai_streak = 0 if art else self.ai_streak + 1
+                if self.ai_streak == config.NEWS_AI_GIVE_UP:
+                    log(f"::warning::yapay zekâ üst üste {self.ai_streak} haberde kabul edilmedi; bu çalışmada yerel derlemeye geçildi (kota korunur)")
+            return art
         except llm.LLMError as e:
             log(f"::warning::[{cat['slug']}] yapay zekâ kullanılamadı, yerel derleme: {str(e)[:120]}")
             return self.write_local(cat, src)
@@ -908,7 +920,9 @@ class Newsroom:
         with self.lock:
             known = list(self.titles)
         try:
-            art = news_local.compose(cat, src, known)
+            tp = self.title_pool
+            title_fn = news_local.make_title_fn(tp) if tp is not None and tp.active() else None
+            art = news_local.compose(cat, src, known, title_fn=title_fn)
         except article.ArticleError as e:
             log(f"[{cat['slug']}] '{src['title'][:50]}' yerel derlenemedi: {e}")
             return None
@@ -1039,18 +1053,26 @@ def free_providers():
 
 
 def main():
-    providers = [] if os.environ.get("NEWS_AI", "").strip() == "0" else llm.build_providers()   # NEWS_AI=0: tamamen yerel
-    if os.environ.get("NEWS_AI", "").strip() == "0":
-        log("NEWS_AI=0: yapay zekâ kapalı, haberler yerel derlenecek.")
-    elif not providers:
-        providers = free_providers()
-        log("Yapay zekâ anahtarı yok: anahtarsız ücretsiz servis kullanılıyor (daha yavaş ve daha az kararlı olabilir).")
-    log("Etkin servisler: " + ", ".join(f"{p.name}={p.model}" for p in providers))
+    ollama = llm.build_ollama()
+    ai_flag = os.environ.get("NEWS_AI", "").strip()
+    if ai_flag == "0":
+        providers = []   # NEWS_AI=0: bulut servisleri kapalı
+        log("NEWS_AI=0: bulut yapay zekâ kapalı.")
+    elif ollama is not None and ai_flag != "1":
+        providers = []   # yerel Ollama varsa bulut servisleri kullanılmaz (kota/anahtar gerekmez); NEWS_AI=1 ile birlikte kullanılır
+        log("Yerel Ollama bulundu: haber metni kaynaktan alınır, başlığı yerel model üretir. Bulut servisler kapalı (NEWS_AI=1 ile açılır).")
+    else:
+        providers = llm.build_providers()
+        if not providers:
+            providers = free_providers()
+            log("Yapay zekâ anahtarı yok: anahtarsız ücretsiz servis kullanılıyor (daha yavaş ve daha az kararlı olabilir).")
+    log("Etkin servisler: " + ", ".join(f"{p.name}={p.model}" for p in providers) + (f" | başlık: {ollama.name}={ollama.model}" if ollama else ""))
     pool = llm.LLMPool(providers, max_calls=config.NEWS_MAX_LLM_CALLS)
-    room = Newsroom(pool, os.environ.get("OUTPUT_DIR", "site"))
+    title_pool = llm.LLMPool([ollama], max_calls=config.NEWS_OLLAMA_MAX_CALLS) if ollama is not None else None
+    room = Newsroom(pool, os.environ.get("OUTPUT_DIR", "site"), title_pool=title_pool)
     report = room.run()
     lines = ["| Haber akışı | Yeni | Akıştaki |", "|---|---|---|"] + [f"| {n} | {a} | {b} |" for n, a, b in report]
-    lines.append(f"\nModel isteği: {pool.calls}/{pool.max_calls}.")
+    lines.append(f"\nModel isteği: {pool.calls}/{pool.max_calls}." + (f" Yerel başlık isteği: {title_pool.calls}/{title_pool.max_calls}." if title_pool else ""))
     text = "\n".join(lines)
     log(text)
     path = os.environ.get("GITHUB_STEP_SUMMARY")

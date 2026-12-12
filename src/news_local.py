@@ -9,6 +9,7 @@ Kademe 1 (seo="tam"): başlık haberin kendi cümlelerinden/yan cümleciklerinde
 şarttır. Kademe 2 (seo="kısmi"): uygun cümlecik yoksa kaynak başlık yalnızca noktalamadan arındırılarak kullanılır
 (uzunluk/odak kelime kuralları tutmayabilir). config.NEWS_LOCAL_STRICT True ise kademe 2 yazılmaz, haber atlanır.
 """
+import json
 import re
 from difflib import SequenceMatcher
 
@@ -40,6 +41,16 @@ def clean_title(t):
     t = _OTHER.sub(" ", t)
     t = re.sub(r"\s+", " ", t).strip().replace("QQSEPQQ", ",")
     return t
+
+
+def shorten_title(raw):
+    """Kaynak başlık 60 karakterden uzunsa ':' '|' ' - ' öncesindeki ilk parçayı (konu/özne burada olur) kullanır; parça en az
+    25 karakter ve kendi başına anlamlıysa. Sözcük eklemez ya da kırpmaz; aksi halde başlık olduğu gibi (noktalamasız) kalır."""
+    full = clean_title(raw)
+    if len(full) <= config.SEO_TITLE_MAX:
+        return full
+    first = clean_title(re.split(r"\s*[:|]\s*|\s+[-–—]\s+", raw or "")[0])
+    return first if 25 <= len(first) <= config.SEO_TITLE_MAX and _ok_edges(first) else full
 
 
 def _sentences(par):
@@ -151,6 +162,88 @@ def _meta(paragraphs):
     return meta
 
 
+_TITLE_SYSTEM = (
+    "Sen deneyimli bir Türkçe haber editörüsün. Yalnızca verilen haber metnine dayanırsın; metinde olmayan bilgi, "
+    "isim, sayı, tarih ya da iddia ekleme. Yanıtın yalnızca tek bir JSON nesnesi olsun.")
+
+_TITLE_USER = """Aşağıdaki haber için yeni, doğal ve SEO uyumlu bir başlık yaz.
+Kurallar:
+- Başlık 50 ile 60 karakter arasında olsun (boşluklar dahil).
+- Noktalama işareti, tire, iki nokta, virgül, noktalı virgül, ünlem, soru işareti, tırnak, kesme işareti kullanma; yalnızca harf, rakam ve boşluk.
+- Haberin konusuna tam uygun olsun ve ana konu ya da özne başlığın başında yer alsın.
+- Kaynak başlığı kopyalama; haberin içeriğinden yararlanarak yeniden kur.
+- Metinde olmayan hiçbir bilgi ekleme.
+{feedback}
+Yanıt biçimi: {{"baslik": "..."}}
+
+Kaynak başlık: {title}
+Haber metni:
+{text}
+"""
+
+
+def _json_title(raw):
+    raw = raw or ""
+    try:
+        m = re.search(r"\{.*\}", raw, re.S)
+        data = json.loads(m.group(0)) if m else {}
+        return str(data.get("baslik") or data.get("title") or "").strip()
+    except Exception:
+        m = re.search(r'"(?:baslik|title)"\s*:\s*"([^"]+)"', raw)
+        return m.group(1).strip() if m else ""
+
+
+def ai_title_problem(t, src, known=()):
+    """Model başlığı için sorun metni; sorun yoksa None. Uydurma bilgiyi engeller: her önemli sözcük ve rakam kaynakta geçmeli."""
+    if not config.SEO_TITLE_MIN <= len(t) <= config.SEO_TITLE_MAX:
+        return f"başlık {config.SEO_TITLE_MIN}-{config.SEO_TITLE_MAX} karakter olmalı (şu an {len(t)})"
+    if not _ok_edges(t) or t[:1].islower():
+        return "başlık bağlaçla başlayıp bitmemeli ve büyük harfle başlamalı"
+    source = (src.get("title") or "") + " " + (src.get("text") or "")
+    sstems = _stems_of(source)
+    snums = set(re.findall(r"\d+", source))
+    sig = _sig(t)
+    ws = t.split()   # article.words küçük harfe çevirir; büyük harf denetimi için özgün sözcükler gerekir
+    # Özel adlar (ilk sözcük dışındaki büyük harfliler) ve rakamlar kaynakta aynen bulunmalı; diğer sözcüklerde ek/çekim
+    # değişebileceği için %70'inin kökü kaynakta geçmesi yeterli.
+    s5 = {article.tr_lower(w)[:5] for w in article.words(source.replace("’", " ").replace("'", " "))}
+    proper = [w for w in ws[1:] if w[:1].isalpha() and w[:1].isupper() and len(w) > 2]
+    miss_proper = [w for w in proper if article.tr_lower(w)[:5] not in s5]   # özel adlarda 5 harflik kök (İstanbul ≠ istasyon)
+    if miss_proper:
+        return f"metinde geçmeyen özel ad var: {', '.join(miss_proper[:3])}"
+    pk = {article.tr_lower(w)[:4] for w in proper}
+    common = [(w, k) for w, k in sig if k not in pk]
+    miss = [w for w, k in common if k not in sstems]
+    if common and len(miss) / len(common) > 0.3:
+        return f"metinde geçmeyen sözcükler var: {', '.join(miss[:3])}"
+    if any(n not in snums for n in re.findall(r"\d+", t)):
+        return "metinde geçmeyen sayı var"
+    if any(SequenceMatcher(None, article.tr_lower(t), article.tr_lower(clean_title(k))).ratio() > 0.85 for k in known):
+        return "başlık mevcut bir haberle aynı"
+    return None
+
+
+def make_title_fn(pool, tries=2):
+    """pool.complete ile (yerel Ollama) başlık üreten ve doğrulayan işlev. Başarısızsa None döner, çağıran yedeğe geçer."""
+    def fn(src, paragraphs, meta, first_par, known):
+        feedback = ""
+        for _ in range(tries):
+            text = "\n\n".join(paragraphs)[:2200]
+            msgs = [{"role": "system", "content": _TITLE_SYSTEM},
+                    {"role": "user", "content": _TITLE_USER.format(title=src.get("title", ""), text=text, feedback=feedback)}]
+            try:
+                raw, _name = pool.complete(msgs)
+            except Exception:   # servis yok/kota/zaman aşımı: yedek başlığa geç
+                return None
+            t = clean_title(_json_title(raw))
+            problem = ai_title_problem(t, src, known)
+            if not problem and _focus(t, meta, first_par):
+                return t
+            feedback = f"- Önceki denemen reddedildi: {problem or 'odak kelime açıklamada ve girişte geçmiyor'}. Düzelt.\n"
+        return None
+    return fn
+
+
 def _blocks(paragraphs):
     limit = config.NEWS_LOCAL_MAX_WORDS
     blocks, used = [], 0
@@ -186,21 +279,25 @@ def _focus_any(title, meta, first_par):
     return sig[0][0] if sig else (ws[0] if ws else "")
 
 
-def compose(cat, src, known_titles=()):
+def compose(cat, src, known_titles=(), title_fn=None):
     """{'title','desc','keywords','blocks','seo'} sözlüğü; yazılacak bilgi yoksa article.ArticleError."""
     paragraphs = _paragraphs(src.get("text", ""))
     blocks, used = _blocks(paragraphs)
     if used < config.NEWS_LOCAL_MIN_WORDS:
         raise article.ArticleError(f"yerel haber için kaynak çok kısa ({used} sözcük)")
     meta = _meta([b[1] for b in blocks])
-    title = build_title(src.get("title"), paragraphs, known_titles)
+    title = None
+    if title_fn:
+        title = title_fn(src, paragraphs, meta, blocks[0][1], list(known_titles))
+    if not title:
+        title = build_title(src.get("title"), paragraphs, known_titles)
     focus, seo = "", "tam"
     if title and config.META_MIN <= len(meta) <= config.META_MAX + 1:
         focus = _focus(title, meta, blocks[0][1])
     if not focus:
         if config.NEWS_LOCAL_STRICT:
             raise article.ArticleError("kusursuz başlık/odak kelime kurulamadı (NEWS_LOCAL_STRICT)")
-        title, seo = clean_title(src.get("title")), "kısmi"
+        title, seo = shorten_title(src.get("title")), "kısmi"
         if len(title) < 4:
             raise article.ArticleError("kaynak başlık çok kısa")
         if article.tr_lower(title) in {article.tr_lower(clean_title(k)) for k in known_titles}:
