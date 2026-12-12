@@ -21,7 +21,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
 
-from . import article, config, feed, http, llm
+from . import article, config, feed, http, llm, news_local
 
 
 def log(msg):
@@ -894,6 +894,28 @@ class Newsroom:
 
     # ---- üretim
     def write(self, cat, src):
+        """Önce yapay zekâ; servisler kullanılamıyorsa (kota, anahtar yok, çağrı sınırı) yerel derleme."""
+        active = getattr(self.pool, "active", None)
+        if active is not None and not active():
+            return self.write_local(cat, src)
+        try:
+            return self._write_ai(cat, src)
+        except llm.LLMError as e:
+            log(f"::warning::[{cat['slug']}] yapay zekâ kullanılamadı, yerel derleme: {str(e)[:120]}")
+            return self.write_local(cat, src)
+
+    def write_local(self, cat, src):
+        with self.lock:
+            known = list(self.titles)
+        try:
+            art = news_local.compose(cat, src, known)
+        except article.ArticleError as e:
+            log(f"[{cat['slug']}] '{src['title'][:50]}' yerel derlenemedi: {e}")
+            return None
+        log(f"[{cat['slug']}] '{src['title'][:50]}' kabul edildi (yerel, SEO {art.get('seo', '?')}): {art['title']}")
+        return art
+
+    def _write_ai(self, cat, src):
         chunks = chunk_source(src["text"])
         feedback = None
         for attempt in range(1, config.NEWS_LLM_TRIES + 1):
@@ -1017,8 +1039,10 @@ def free_providers():
 
 
 def main():
-    providers = llm.build_providers()
-    if not providers:
+    providers = [] if os.environ.get("NEWS_AI", "").strip() == "0" else llm.build_providers()   # NEWS_AI=0: tamamen yerel
+    if os.environ.get("NEWS_AI", "").strip() == "0":
+        log("NEWS_AI=0: yapay zekâ kapalı, haberler yerel derlenecek.")
+    elif not providers:
         providers = free_providers()
         log("Yapay zekâ anahtarı yok: anahtarsız ücretsiz servis kullanılıyor (daha yavaş ve daha az kararlı olabilir).")
     log("Etkin servisler: " + ", ".join(f"{p.name}={p.model}" for p in providers))

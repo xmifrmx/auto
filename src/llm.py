@@ -41,7 +41,7 @@ _SPECS = [
     ("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY",
      "GEMINI_MODEL", "gemini-flash-latest", 6.0, 8000, {"reasoning_effort": "low"}),
     ("groq-llama-3.3-70b", "https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY",
-     "GROQ_MODEL", "llama-3.3-70b-versatile", 20.0, 4000, {}),
+     "GROQ_MODEL", "openai/gpt-oss-120b", 20.0, 6000, {"reasoning_effort": "low"}),   # llama-3.3-70b-versatile 16 Ağu 2026'da kapandı
     ("openrouter-llama-3.3-70b", "https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY",
      "OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free", 15.0, 4000, {}),
 ]
