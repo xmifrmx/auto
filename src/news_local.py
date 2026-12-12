@@ -241,10 +241,11 @@ def make_title_fn(pool, tries=2):
             except Exception:   # servis yok/kota/zaman aşımı: yedek başlığa geç
                 return None
             t = clean_title(_json_title(raw))
-            problem = ai_title_problem(t, src, known)
-            if not problem and _focus(t, meta, first_par):
+            problem = ai_title_problem(t, src, known) or ("" if _focus(t, meta, first_par) else "odak kelime açıklamada ve girişte geçmiyor")
+            if not problem:
                 return t
-            feedback = f"- Önceki denemen reddedildi: {problem or 'odak kelime açıklamada ve girişte geçmiyor'}. Düzelt.\n"
+            print(f"    [model başlığı reddedildi] {problem}: {t or '(boş)'}", flush=True)
+            feedback = f"- Önceki denemen reddedildi: {problem}. Düzelt.\n"
         return None
     return fn
 
