@@ -165,10 +165,23 @@ def discover_feeds(raw, base):
     return found[:6]
 
 
+def _fetch_source(url):
+    """Önce tarayıcı benzeri UA, 403/406/429 gelirse ikinci bir UA ile bir kez daha dener."""
+    last = None
+    for ua in (config.NEWS_UA, config.NEWS_UA_ALT):
+        try:
+            return http.request(url, headers={"User-Agent": ua, "Accept-Language": "tr-TR,tr;q=0.9",
+                                              "Accept": "application/rss+xml, application/xml, text/xml, */*"},
+                                timeout=config.NEWS_FETCH_TIMEOUT)
+        except http.HttpError as e:
+            last = e
+            if e.status not in (403, 406, 429):
+                break
+    raise last
+
+
 def fetch_source_items(sources, fetch=None):
-    fetch = fetch or (lambda url: http.request(url, headers={"User-Agent": config.NEWS_UA,
-                                                              "Accept": "application/rss+xml, application/xml, text/xml, */*"},
-                                                timeout=config.NEWS_FETCH_TIMEOUT))
+    fetch = fetch or _fetch_source
     items, seen, queue, done = [], set(), list(sources), set()
     while queue:
         url = queue.pop(0)

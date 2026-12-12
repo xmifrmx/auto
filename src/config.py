@@ -168,7 +168,7 @@ CATEGORIES = [
 # Haber akışı (src/news.py): BirGün RSS -> özgün haber makalesi -> kategori bazlı rss.xml
 # Vikipedi akışından bağımsızdır; yalnızca /makale/{gundem,spor,teknoloji}/rss.xml dosyalarını yazar.
 # ---------------------------------------------------------------------------
-NEWS_SOURCES = ["https://www.birgun.net/rss/home", "https://www.birgun.net/rss"]
+NEWS_SOURCES = ["https://www.birgun.net/rss/home"]   # tüm haberler tek akıştan; /rss yalnızca HTML dizin sayfasıdır
 NEWS_SOURCE_NAME = "BirGün"
 NEWS_SITE_TITLE = "Haber Masası"
 NEWS_COPYRIGHT = ("Haberler, kamuya açık kaynaklardaki bilgiler esas alınarak özgün biçimde yeniden yazılmıştır; "
@@ -188,7 +188,8 @@ NEWS_SINGLE_CALL_WORDS = 900  # bundan uzun kaynak bölümlere ayrılıp sırayl
 NEWS_CHUNK_WORDS = 650        # bir bölümün kaynak sözcük sayısı
 NEWS_COVER_RATIO = 0.75      # yazı, kaynak metnin en az bu oranı kadar uzun olmalı (haber özetlenmez)
 NEWS_FETCH_TIMEOUT = 25
-NEWS_UA = "Mozilla/5.0 (compatible; HaberMasasi/1.0; +https://github.com/%s)" % (os.environ.get("GITHUB_REPOSITORY") or "local")
+NEWS_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+NEWS_UA_ALT = "Mozilla/5.0 (compatible; HaberMasasi/1.0; +https://github.com/%s)" % (os.environ.get("GITHUB_REPOSITORY") or "local")   # 403'te ikinci deneme
 
 
 def _news_cat(name, slug, desc, per_run):
