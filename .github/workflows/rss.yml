@@ -40,7 +40,11 @@ jobs:
             echo "Değişiklik yok."
           else
             git commit -m "RSS akışları güncellendi"
-            git push
+            for i in 1 2 3 4 5; do
+              git pull --rebase --autostash && git push && exit 0
+              sleep $((i * 5))
+            done
+            echo "::error::Depoya itme başarısız"; exit 1
           fi
 
       - name: Zamanlanmış çalışmayı canlı tut
