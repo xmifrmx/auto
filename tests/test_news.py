@@ -403,6 +403,81 @@ class LocalFallbackTests(unittest.TestCase):
             with self.assertRaises(article.ArticleError):
                 news_local.compose(cat, {"title": "Alakasız kısa başlık", "text": SRC_TEXT}, [])
 
+    def test_shorten_long_source_title_uses_leading_part(self):
+        from src import news_local
+        self.assertEqual(news_local.shorten_title("Özgür Özel'den dikkat çeken açıklamalar: Yavuzyılmaz'ın istifasına değindi, Kavcıoğlu'nu hatırlattı"),
+                         "Özgür Özelden dikkat çeken açıklamalar")
+        long_no_colon = "Çağla Tuğaltay cinayetinde 26 yıl sonra 7 şüpheli adliyeye sevk edildi ve tutuklandı"
+        self.assertEqual(news_local.shorten_title(long_no_colon), news_local.clean_title(long_no_colon))
+
+    def test_ai_title_punctuation_is_sanitized_not_rejected(self):
+        t = news_local_clean = None
+        from src import news_local
+        self.assertEqual(news_local.clean_title("Uludağ’dan gelen midibüs kazası 8 yaralıyla sonuçlandı"),
+                         "Uludağdan gelen midibüs kazası 8 yaralıyla sonuçlandı")
+
+    def test_ai_give_up_after_streak_uses_local_without_model_calls(self):
+        class Boom:
+            max_calls = calls = 0
+            def active(self):
+                return [self]
+            def complete(self, *a, **k):
+                raise AssertionError("model çağrılmamalıydı")
+        with tempfile.TemporaryDirectory() as tmp:
+            room = self.room_with(Boom(), tmp)
+            room.ai_streak = config.NEWS_AI_GIVE_UP
+            art = room.write(config.NEWS_CATEGORIES[0], {"title": "Ankara raylı sistem hattı", "text": SRC_TEXT, "url": "https://x.test/a"})
+            self.assertIsNotNone(art)
+            self.assertIn(art["seo"], ("tam", "kısmi"))
+
+    def test_ollama_provider_only_when_host_set(self):
+        from src import llm
+        self.assertIsNone(llm.build_ollama({}))
+        p = llm.build_ollama({"OLLAMA_HOST": "127.0.0.1:11434"})
+        self.assertEqual((p.name, p.url, p.model, p.key), ("ollama", "http://127.0.0.1:11434/v1/chat/completions", "llama3.2:3b", ""))
+        self.assertEqual(llm.build_ollama({"OLLAMA_HOST": "http://h:1/", "OLLAMA_MODEL": "qwen2.5:3b"}).model, "qwen2.5:3b")
+
+    class FakeTitlePool:
+        def __init__(self, *answers):
+            self.answers, self.calls, self.max_calls = list(answers), 0, 99
+
+        def active(self):
+            return [self]
+
+        def complete(self, messages, avoid=()):
+            self.calls += 1
+            return self.answers.pop(0), "ollama"
+
+    def test_local_model_title_is_used_when_valid(self):
+        from src import news_local
+        good = "Ankara raylı sistem hattının ilk etabı 2027 yılında hizmete"
+        pool = self.FakeTitlePool('{"baslik": "%s"}' % good)
+        art = news_local.compose(config.NEWS_CATEGORIES[0], {"title": "Raylı sistem", "text": SRC_TEXT}, [],
+                                 title_fn=news_local.make_title_fn(pool))
+        self.assertEqual(art["title"], good)
+        self.assertTrue(config.SEO_TITLE_MIN <= len(art["title"]) <= config.SEO_TITLE_MAX)
+        self.assertEqual(art["seo"], "tam")
+
+    def test_local_model_invented_facts_are_rejected(self):
+        from src import news_local
+        src = {"title": "Raylı sistem", "text": SRC_TEXT}
+        ok = "Ankara raylı sistem hattının ilk etabı 2027 yılında açılacak"
+        self.assertIsNone(news_local.ai_title_problem(ok, src))                       # kaynakla uyumlu: geçer
+        name = "Ankara raylı sistem hattı İstanbul Kadıköy ile birleşecek"
+        self.assertIn("özel ad", news_local.ai_title_problem(name, src))              # uydurma özel ad
+        num = "Ankara raylı sistem hattının ilk etabı 2031 yılında açılacak"
+        self.assertIn("sayı", news_local.ai_title_problem(num, src))                  # uydurma sayı
+        self.assertIn("karakter", news_local.ai_title_problem("Kısa başlık", src))   # uzunluk
+
+    def test_local_model_failure_falls_back_to_rule_based_title(self):
+        from src import news_local
+        class Dead:
+            def complete(self, *a, **k):
+                raise RuntimeError("ollama yok")
+        art = news_local.compose(config.NEWS_CATEGORIES[0], {"title": "Ankara raylı sistem hattı", "text": SRC_TEXT}, [],
+                                 title_fn=news_local.make_title_fn(Dead()))
+        self.assertTrue(art["title"])
+
 
 if __name__ == "__main__":
     unittest.main()
