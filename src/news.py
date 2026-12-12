@@ -825,8 +825,6 @@ def to_html(blocks, src, title):
             video_done = True
     if not video_done:
         out.append(_video(src, title))
-    out.append(f'<p><em>Haberin kaynağı: <a href="{html.escape(src["url"], quote=True)}" rel="noopener">'
-               f"{html.escape(config.NEWS_SOURCE_NAME)}</a></em></p>")
     return "\n".join(out)
 
 
