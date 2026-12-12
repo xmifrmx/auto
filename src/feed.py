@@ -39,14 +39,14 @@ def render(cat, items, site, now):
         '<rss version="2.0" xmlns:content="%s" xmlns:dc="%s" xmlns:atom="%s">\n'
         % (NS["content"], NS["dc"], NS["atom"]),
         "  <channel>\n",
-        f"    <title>{esc(cat['name'] + ' | ' + config.SITE_TITLE)}</title>\n",
+        f"    <title>{esc(cat.get('channel_title') or cat['name'] + ' | ' + config.SITE_TITLE)}</title>\n",
         f"    <link>{esc(site + '/makale/' + cat['slug'] + '/')}</link>\n",
         f"    <description>{esc(cat['desc'])}</description>\n",
         f"    <language>{config.LANG}</language>\n",
-        f"    <copyright>{esc(config.LICENSE_TEXT)}</copyright>\n",
+        f"    <copyright>{esc(cat.get('copyright') or config.LICENSE_TEXT)}</copyright>\n",
         f"    <lastBuildDate>{rfc822(now)}</lastBuildDate>\n",
-        "    <ttl>720</ttl>\n",
-        "    <generator>wikipedia-premium-rss</generator>\n",
+        f"    <ttl>{int(cat.get('ttl') or 720)}</ttl>\n",
+        f"    <generator>{esc(cat.get('generator') or 'wikipedia-premium-rss')}</generator>\n",
         f"    <atom:link href={quoteattr(feed_url(site, cat))} rel=\"self\" type=\"application/rss+xml\"/>\n",
     ]
     for it in items:

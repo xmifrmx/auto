@@ -46,15 +46,16 @@ def site_url() -> str:
     return "http://localhost:8000"
 
 
-def _cat(name, desc, seeds, style, person=False, per_run=2, feed_max=10, seo_title=True, today=False, age_hours=None):
-    return {"name": name, "slug": slugify(name), "desc": desc, "seeds": seeds, "style": style,
+def _cat(name, desc, seeds, style, person=False, per_run=2, feed_max=10, seo_title=True, today=False, age_hours=None,
+         slug=None):
+    return {"name": name, "slug": slug or slugify(name), "desc": desc, "seeds": seeds, "style": style,
             "person": person, "per_run": per_run, "feed_max": feed_max, "seo_title": seo_title,
             "today": today, "age_hours": age_hours}
 
 
-def _tech(name, desc, seeds, style):
+def _tech(name, desc, seeds, style, slug=None):
     """Teknoloji kategorisi: varsayılan ayarlarla (çalışma başına 2 makale, akışta en çok 10 öğe) aynıdır."""
-    return _cat(name, desc, seeds, style)
+    return _cat(name, desc, seeds, style, slug=slug)
 
 
 CATEGORIES = [
@@ -118,11 +119,14 @@ CATEGORIES = [
          "Kişinin yaşamını ve katkısını kronolojik, abartısız ve tarafsız biçimde anlat.",
          person=True),
     # ---- Teknoloji kategorileri (mevcut 13 kategoriye dokunmadan eklenmiştir) ----
-    _tech("Teknoloji", "Güncel teknolojiler, dijital dönüşüm, akıllı cihazlar ve yeni nesil çözümler üzerine makaleler.",
+    # /makale/teknoloji/rss.xml adresi artık haber akışına (src/news.py) ayrıldı; Vikipedi tabanlı bu kategori
+    # içerik ve işleyişi değişmeden yeni adreste yayınlanır.
+    _tech("Teknoloji Rehberi", "Güncel teknolojiler, dijital dönüşüm, akıllı cihazlar ve yeni nesil çözümler üzerine makaleler.",
           ["teknoloji şirketi", "akıllı telefon", "dijital dönüşüm", "bulut bilişim", "nesnelerin interneti", "5G",
            "elektrikli araç", "sanal gerçeklik", "artırılmış gerçeklik", "blok zinciri", "kuantum bilgisayar",
            "giyilebilir teknoloji", "akıllı ev", "yarı iletken üretimi"],
-          "Teknolojinin neyi mümkün kıldığını somut bir kullanım örneğiyle anlat; işleyişi ve etkisini sade bir dille aç."),
+          "Teknolojinin neyi mümkün kıldığını somut bir kullanım örneğiyle anlat; işleyişi ve etkisini sade bir dille aç.",
+          slug="teknoloji-rehberi"),
     _tech("Yapay Zekâ", "Yapay zekâ, makine öğrenimi, dil modelleri ve akıllı sistemler üzerine makaleler.",
           ["yapay zekâ", "makine öğrenimi", "derin öğrenme", "büyük dil modeli", "sinir ağı", "doğal dil işleme",
            "bilgisayarla görme", "üretken yapay zekâ", "ChatGPT", "pekiştirmeli öğrenme", "yapay zekâ etiği",
@@ -158,3 +162,48 @@ CATEGORIES = [
          "Olayı nedenleri, akışı ve sonuçlarıyla kronolojik anlat; bugünün tarihini girişte an, yorumları olgulardan ayır.",
          per_run=3, feed_max=10, seo_title=True, today=True, age_hours=24),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Haber akışı (src/news.py): BirGün RSS -> özgün haber makalesi -> kategori bazlı rss.xml
+# Vikipedi akışından bağımsızdır; yalnızca /makale/{gundem,spor,teknoloji}/rss.xml dosyalarını yazar.
+# ---------------------------------------------------------------------------
+NEWS_SOURCES = ["https://www.birgun.net/rss/home", "https://www.birgun.net/rss"]
+NEWS_SOURCE_NAME = "BirGün"
+NEWS_SITE_TITLE = "Haber Masası"
+NEWS_COPYRIGHT = ("Haberler, kamuya açık kaynaklardaki bilgiler esas alınarak özgün biçimde yeniden yazılmıştır; "
+                  "her haberde kaynak belirtilir.")
+NEWS_FEED_MAX = 50           # her akışta en güncel 50 haber; yenisi gelince en eski çıkar
+NEWS_TTL_MINUTES = 30
+NEWS_MAX_AGE_HOURS = 48      # bundan eski kaynak haberler işlenmez
+NEWS_MAX_LLM_CALLS = 80      # tek çalışmadaki toplam model isteği (uzun haberler bölümlere ayrılır, her bölüm bir istektir)
+NEWS_DEADLINE_SECONDS = 28 * 60
+NEWS_WORKERS = 3
+NEWS_LLM_TRIES = 3
+NEWS_CANDIDATE_FACTOR = 4    # bir yer için en çok per_run x 4 aday denenir (kaynak metni yetersiz olanlar elenir)
+NEWS_MIN_SOURCE_CHARS = 600  # bundan az kaynak bilgi varsa haber uydurulmaz, atlanır
+NEWS_SOURCE_CHARS = 10 ** 9  # kaynak metin kırpılmaz: haberin tamamı alınır
+NEWS_MIN_WORDS, NEWS_MAX_WORDS = 380, 10 ** 9   # üst sınır yok: haber ne kadar uzunsa yazı da o kadar uzun olur
+NEWS_SINGLE_CALL_WORDS = 900  # bundan uzun kaynak bölümlere ayrılıp sırayla yazılır, sonunda tek makale olarak birleştirilir
+NEWS_CHUNK_WORDS = 650        # bir bölümün kaynak sözcük sayısı
+NEWS_COVER_RATIO = 0.75      # yazı, kaynak metnin en az bu oranı kadar uzun olmalı (haber özetlenmez)
+NEWS_FETCH_TIMEOUT = 25
+NEWS_UA = "Mozilla/5.0 (compatible; HaberMasasi/1.0; +https://github.com/%s)" % (os.environ.get("GITHUB_REPOSITORY") or "local")
+
+
+def _news_cat(name, slug, desc, per_run):
+    return {"name": name, "slug": slug, "desc": desc, "per_run": per_run, "feed_max": NEWS_FEED_MAX,
+            "channel_title": f"{name} Haberleri | {NEWS_SITE_TITLE}", "copyright": NEWS_COPYRIGHT,
+            "generator": "haber-masasi-rss", "ttl": NEWS_TTL_MINUTES}
+
+
+NEWS_CATEGORIES = [
+    _news_cat("Gündem", "gundem", "Türkiye ve dünyadan güncel gelişmeler, siyaset, ekonomi ve toplum haberleri.", 4),
+    _news_cat("Spor", "spor", "Futbol başta olmak üzere spor dünyasından son dakika gelişmeleri ve maç haberleri.", 2),
+    _news_cat("Teknoloji", "teknoloji", "Teknoloji, bilim ve dijital dünyadan güncel haberler.", 2),
+]
+
+# Anahtar tanımlı değilse haber sistemi bu ücretsiz, anahtarsız OpenAI uyumlu uç noktayı kullanır (yalnızca haberler için).
+NEWS_FREE_URL = os.environ.get("NEWS_FREE_URL", "").strip() or "https://text.pollinations.ai/openai"
+NEWS_FREE_MODEL = os.environ.get("NEWS_FREE_MODEL", "").strip() or "openai"
+NEWS_FREE_INTERVAL = 16.0    # anonim kullanımda istek aralığı (sn)

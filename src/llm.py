@@ -98,7 +98,7 @@ class LLMPool:
 
     def _call(self, p, messages):
         payload = {"model": p.model, "messages": messages, "temperature": 0.6, "max_tokens": p.max_tokens, **p.extra}
-        headers = {"Authorization": f"Bearer {p.key}"}
+        headers = {"Authorization": f"Bearer {p.key}"} if p.key else {}
         last = "bilinmeyen hata"
         for attempt in range(3):
             self._count()
