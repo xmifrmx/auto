@@ -2,7 +2,7 @@ name: Haber RSS Yayını
 
 on:
   schedule:
-    - cron: "7,37 * * * *"   # yarım saatte bir
+    - cron: "7 */2 * * *"    # 2 saatte bir
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   haber:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 8        # takılan bir çalışma kotayı tüketmesin
     steps:
       - uses: actions/checkout@v4
 
@@ -24,17 +24,17 @@ jobs:
         continue-on-error: true
         run: python3 -m unittest discover -s tests -t .
 
-      # Yerel yapay zekâ (Ollama): anahtar/kota gerekmez, başlığı çalıştırıcıda üretir. Kapatmak için repo değişkeni NEWS_OLLAMA=off.
+      # Yerel yapay zekâ (Ollama): anahtar/kota gerekmez, başlığı çalıştırıcıda üretir. Varsayılan kapalı (kota için); açmak için repo değişkeni NEWS_OLLAMA=on.
       - name: Ollama modelini önbellekten al
         id: ollamacache
-        if: ${{ vars.NEWS_OLLAMA != 'off' }}
+        if: ${{ vars.NEWS_OLLAMA == 'on' }}
         uses: actions/cache/restore@v4
         with:
           path: ~/ollama-models
           key: ollama-${{ vars.OLLAMA_MODEL || 'llama3.2-3b' }}-v2
 
       - name: Ollama kur ve modeli indir
-        if: ${{ vars.NEWS_OLLAMA != 'off' }}
+        if: ${{ vars.NEWS_OLLAMA == 'on' }}
         continue-on-error: true   # kurulamazsa haberler yine yerel kurallarla yazılır
         env:
           OLLAMA_MODEL: ${{ vars.OLLAMA_MODEL || 'llama3.2:3b' }}
@@ -69,7 +69,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          NEWS_AI: ${{ vars.NEWS_AI }}   # 0 yazılırsa yapay zekâ hiç kullanılmaz
+          NEWS_AI: ${{ vars.NEWS_AI || '0' }}   # varsayılan 0: yapay zekâ kullanılmaz, çalışma kısa sürer
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           GROQ_MODEL: ${{ vars.GROQ_MODEL }}
           OPENROUTER_MODEL: ${{ vars.OPENROUTER_MODEL }}
