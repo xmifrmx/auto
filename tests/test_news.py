@@ -245,7 +245,7 @@ class ValidateTests(unittest.TestCase):
         src = {**self.SRC, "image": "https://cdn.x/a.jpg", "image_w": 1200, "image_h": 675,
                "video": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"}
         out = news.to_html([["p", "Giriş."], ["h2", "Ara"], ["p", "Metin."]], src, "Başlık")
-        self.assertIn('margin:0 auto', out)
+        self.assertIn('margin:0 auto', out); self.assertIn('class="separator"', out)
         self.assertEqual(out.count("<iframe"), 1)
         self.assertLess(out.index("<img"), out.index("<h2>"))
 
