@@ -6,6 +6,7 @@
 * Başlık 50-60 karakter; yalnızca harf, rakam ve boşluk.
 * Yayınlanan ve elenen maddeler data/hikaye-durum.txt dosyasında tutulur. Uygun madde kalmazsa döngü baştan başlar.
 """
+import html
 import os
 import re
 import sys
@@ -25,26 +26,61 @@ def log(msg):
 # (ad, arama sorguları). Çalışmalar temaları sırayla dolaşır; hepsi tek "Hikayeler" kategorisinde yayınlanır.
 THEMES = [
     ("savaş", ["intitle:Muharebesi Osmanlı", "intitle:Savaşı Selçuklu", "intitle:Kuşatması Osmanlı",
-               "intitle:Seferi Osmanlı", "intitle:Savaşı Türk", "Göktürk savaşı", "Osmanlı deniz savaşı"]),
-    ("efsane", ["intitle:Destanı", "intitle:Efsanesi", "Türk mitolojisi", "Anadolu efsanesi",
-                "Türk destanı kahraman", "Anadolu antik gizem", "Dede Korkut"]),
-    ("tarih", ["Selçuklu Devleti tarihi", "Osmanlı İmparatorluğu tarihi", "Anadolu beyliği", "Anadolu uygarlığı",
-               "Osmanlı sultanı", "Selçuklu sultanı", "Türk Kağanlığı"]),
-    ("kahramanlık", ["Osmanlı akıncı komutan", "Selçuklu komutan", "Osmanlı denizci reis", "Türk kağanı",
-                     "Osmanlı gazi fetih", "Kurtuluş Savaşı kahraman"]),
-    ("dram", ["Türk halk hikâyesi aşk", "Osmanlı şehzade taht mücadelesi", "Osmanlı saray entrika",
-              "intitle:İsyanı Osmanlı", "mesnevi aşk hikâyesi Türk edebiyatı", "Osmanlı valide sultan"]),
-    ("çizgi roman", ["Türk çizgi roman", "Türk çizgi roman kahramanı", "Karaoğlan çizgi roman",
-                     "Tarkan çizgi roman", "Kara Murat çizgi roman"]),
+               "intitle:Seferi Osmanlı", "intitle:Savaşı Osmanlı", "intitle:Muharebesi Türk", "intitle:Fethi Osmanlı"]),
+    ("efsane", ["intitle:Destanı Türk", "intitle:Efsanesi Türk", "intitle:mitolojisi Türk", "Türk destanı",
+                "Dede Korkut", "Anadolu efsanesi Türk"]),
+    ("tarih", ["intitle:Devleti Türk", "intitle:İmparatorluğu Türk", "intitle:Beyliği Anadolu",
+               "intitle:Kağanlığı", "intitle:Hanlığı Türk", "intitle:Sultanlığı Türk"]),
+    ("kahramanlık", ["Osmanlı padişahı", "Selçuklu sultanı", "Osmanlı akıncı beyi", "Osmanlı kaptanıderya",
+                     "Türk kağanı", "Osmanlı sadrazam komutan sefer"]),
+    ("dram", ["Osmanlı şehzade taht mücadelesi", "Osmanlı hatun valide sultan", "intitle:İsyanı Osmanlı",
+              "Türk halk hikâyesi aşk", "mesnevi aşk hikâyesi Türk"]),
+    ("çizgi roman", ["Türk çizgi roman kahramanı", "Karaoğlan çizgi roman", "Tarkan çizgi roman",
+                     "Kara Murat çizgi roman", "Malkoçoğlu çizgi roman"]),
 ]
 
-_BLOCKED = re.compile(r"listesi|futbol|basketbol|spor kulübü|parti|seçim|üniversite|lisesi|\(film|\(dizi|albüm|şarkı|"
-                      r"davası|operasyonu|terör|darbe|soykırım|katliam|saldırı|\b19[3-9]\d\b|\b20\d\d\b", re.I)
-_RELEVANT = re.compile(r"türk|osmanlı|selçuk|anadolu|göktürk|oğuz|dede korkut")
+# Madde adı bunlardan birini içeriyorsa hiç alınmaz
+_BLOCKED = re.compile(r"listesi|bibliyografya|kronoloji|sanat hayatı|ekonomi|edebiyat|futbol|basketbol|spor kulübü|parti|"
+                      r"seçim|üniversite|lisesi|\((?:film|dizi)|albüm|şarkı|davası|operasyonu|terör|darbe|soykırım|katliam|"
+                      r"saldırı|karabağ|\b19[3-9]\d\b|\b20\d\d\b")
+# Madde adından anlaşılan tarihî konu / efsane
+_EVENT = re.compile(r"muharebe|savaş|kuşatma|\bsefer(?:i|leri)?\b|\bfethi\b|isyan|ayaklanma|devleti|imparatorluğu|beyliği|kağanlığı|"
+                    r"hanlığı|sultanlığı|atabeyliği|oğulları|selçuklu|gazneliler|karahanlılar|göktürk|donanma|ocağı|"
+                    r"saltanatı|akıncı")
+_LEGEND_TITLE = re.compile(r"destan|efsane|mitoloji")
+_LEGEND_LEAD = re.compile(r"destanı|destanıdır|bir destan|halk hik[aâ]ye|efsanesi|efsanevi|mitolojisinde|mitolojisinin|mesnevi")
+_HERO = re.compile(r"sultan|padişah|hükümdar|hakan|kağan|komutan|akıncı|şehzade|vezir|sadrazam|hatun|denizci|amiral|"
+                   r"kaptanıderya|kaptan-ı derya|beylerbeyi|fatih|savaşçı")
+_HISTORY = re.compile(r"türk|osmanlı|selçuk|göktürk|oğuz|timur|memlük|gazne|karahan|dede korkut")
+# Kişi/eser maddelerinde günümüz konusu işareti
+_MODERN_LEAD = re.compile(r"futbol|basketbol|voleybol|oyuncu|şarkıcı|antrenör|televizyon|sinema film|siyasetçi|iş adamı|"
+                          r"gazeteci|youtuber|milletvekili")
+_YEAR = re.compile(r"(?<![\d.,])(1\d{3}|20\d\d)(?![\d])")
 
 
-def _head(title, text):
-    return article.tr_lower(title + " " + text[:2500])
+def relevant(theme, title, lead):
+    """Yalnızca Türk tarihi, efsane/halk hikayesi ve çizgi roman maddeleri. Karar madde adı ve ilk cümlelerle verilir."""
+    t, head = article.tr_lower(title), article.tr_lower(lead[:500])
+    if _BLOCKED.search(t):
+        return False
+    years = [int(y) for y in _YEAR.findall(head)]
+    if "çizgi roman" in head[:300] or "çizgi roman" in t:
+        return (theme == "çizgi roman" and bool(_HISTORY.search(head))
+                and not re.search(r"çizer|sanatçı|yazar", head[:300]))
+    if _MODERN_LEAD.search(head):
+        return False
+    if _LEGEND_TITLE.search(t) or _LEGEND_LEAD.search(head[:300]):
+        return bool(_HISTORY.search(head))
+    if _EVENT.search(t):
+        return bool(_HISTORY.search(t + " " + head)) and max(years, default=0) < 1924
+    # tarihî kişi: ilk anılan yıl (doğum) 1900 öncesi olmalı
+    return bool(years) and years[0] < 1900 and bool(_HERO.search(head[:300])) and bool(_HISTORY.search(head))
+
+
+def _lead_of(item_html):
+    """Yayındaki öğenin giriş metni (süzgeç sonradan sıkılaştığında eski öğeleri yeniden denetlemek için)."""
+    paras = re.findall(r"<p>(.*?)</p>", item_html, re.S)
+    return html.unescape(" ".join(paras[:4]))
 
 
 # ============================================================ başlık / açıklama
@@ -77,6 +113,8 @@ def build_title(base, key=0):
     if lo <= len(base) <= hi:
         return base
     fits = [f"{base} {t}" for t in _TAILS if lo <= len(base) + 1 + len(t) <= hi]
+    if "tarih" in article.tr_lower(base):
+        fits = [t for t in fits if "Tarih" not in t[len(base):]] or fits
     return fits[key % len(fits)] if fits else None
 
 
@@ -104,11 +142,21 @@ _FOREIGN = re.compile("[Ͱ-ϿЀ-ӿ԰-׿؀-ۿݐ-ݿႠ-ჿ"
                       "\U00010c00-\U00010c4f]+")
 
 
+def _strip_foreign(m):
+    """Parantezin yalnızca yabancı alfabe içeren bölümünü (';' ile ayrılmış) atar; tarih gibi bilgiler korunur."""
+    group = m.group(0)
+    if not _FOREIGN.search(group):
+        return group
+    lead = group[:len(group) - len(group.lstrip())]
+    keep = [x.strip() for x in group.strip()[1:-1].split(";") if x.strip() and not _FOREIGN.search(x)]
+    return f"{lead}({'; '.join(keep)})" if keep else ""
+
+
 def clean_line(line):
     """Satırı atmadan temizler: dipnot numaraları ve yabancı alfabe harfleri silinir, cümleler korunur."""
     p = unicodedata.normalize("NFC", line)
     p = re.sub(r"\[\d+\]|\{\\[^\n]*\}", "", p)
-    p = offline._PAREN.sub(lambda m: "" if _FOREIGN.search(m.group(0)) else m.group(0), p)  # "(Arapça: ...)" artığı kalmasın
+    p = offline._PAREN.sub(_strip_foreign, p)  # "(Arapça: ...)" gider, aynı parantezdeki tarihler kalır
     p = _FOREIGN.sub("", p)
     p = re.sub(r"\(\s*[,;:–—-]*\s*\)", "", p)
     p = re.sub(r"\(\s*[,;:]\s*", "(", p)
@@ -171,10 +219,17 @@ class Hikaye:
     def previous(self):
         if not self.path.exists():
             return []
-        items = feed.parse(self.path.read_text(encoding="utf-8"))
-        if not items:  # bozuk dosyanın üzerine yazıp 50 hikayeyi kaybetme
+        xml = self.path.read_text(encoding="utf-8")
+        items = feed.parse(xml)
+        if not items and ("<item>" in xml or "</rss>" not in xml):  # bozuk dosyanın üzerine yazıp 50 hikayeyi kaybetme
             raise RuntimeError(f"{self.path} okunamadı; dosyayı düzeltin ya da silin")
         return items
+
+    @staticmethod
+    def fits(item):
+        base = item["keywords"][0] if item["keywords"] else item["title"]
+        theme = "çizgi roman" if "çizgi roman" in article.tr_lower(_lead_of(item["html"])[:300]) else ""
+        return relevant(theme, base, _lead_of(item["html"]))
 
     def load_state(self):
         st = {"next": 0, "ids": []}
@@ -240,10 +295,12 @@ class Hikaye:
         name, text = page.get("title", ""), page.get("extract") or ""
         blocks = to_blocks(text)
         count = word_count(blocks)
-        if count < config.HIKAYE_MIN_WORDS or not _RELEVANT.search(_head(name, text)):
+        lead = " ".join([v for k, v in blocks if k == "p"][:4])
+        if count < config.HIKAYE_MIN_WORDS:
             return None, True
-        if theme == "çizgi roman" and "çizgi roman" not in _head(name, text):
-            return None, False  # bu temaya uymuyor; başka temada kullanılabilir
+        if not relevant(theme, name, lead):
+            # çizgi roman maddesi başka temanın aramasında çıktıysa kendi temasına bırakılır
+            return None, not (theme != "çizgi roman" and relevant("çizgi roman", name, lead))
         base = clean_title(name)
         title = build_title(base, pid)
         if not title or article.tr_lower(title) in titles:
@@ -291,10 +348,14 @@ class Hikaye:
         return items
 
     def run(self):
-        prev = self.previous()
+        old = self.previous()
+        prev = [i for i in old if self.fits(i)]
+        removed = len(old) - len(prev)
+        if removed:
+            log(f"[hikaye] konuya uymayan {removed} öğe akıştan çıkarıldı")
         st = self.load_state()
         feed_ids = {_id_of(i["guid"]) for i in prev} - {None}
-        used = set(st["ids"]) | feed_ids
+        used = set(st["ids"]) | feed_ids | ({_id_of(i["guid"]) for i in old} - {None})
         st["ids"].extend(sorted(feed_ids - set(st["ids"])))
         titles = {article.tr_lower(i["title"]) for i in prev}
         need = max(config.HIKAYE_PER_RUN, config.HIKAYE_FEED_MAX - len(prev))
@@ -307,7 +368,7 @@ class Hikaye:
             for n, item in enumerate(more, len(items)):
                 item["pub"] = self.now - timedelta(seconds=n)
             items += more
-        if not items:
+        if not items and not removed:
             self.save_state(st, used)
             log("[hikaye] eklenecek yeni hikaye yok; akış değişmedi")
             return 0, len(prev)
