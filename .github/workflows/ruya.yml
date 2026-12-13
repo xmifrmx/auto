@@ -1,0 +1,65 @@
+name: Rüya Tabirleri RSS (günde 3 kez)
+
+on:
+  schedule:
+    - cron: "17 2,10,18 * * *"   # her gün 3 kez: 02:17, 10:17, 18:17 UTC (05:17, 13:17, 21:17 Türkiye)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ruya-rss
+  cancel-in-progress: false
+
+jobs:
+  ruya:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Testler (çevrimdışı)
+        continue-on-error: true
+        run: python3 -m unittest discover -s tests -t .
+
+      - name: Rüya tabirleri RSS dosyasını güncelle
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          OUTPUT_DIR: public
+        run: python3 -m src.ruya
+
+      - name: RSS dosyasını ve durum kaydını depoya işle
+        if: ${{ !cancelled() }}
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD)}"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$branch"
+            # Uzak dalın ucuna geç; çalışma dizinindeki üretilmiş RSS dosyaları aynen kalır, yalnızca onlar eklenir.
+            # (rebase yerine bu yöntem, uzakta silinmiş/değişmiş rss.xml dosyalarında çakışma çıkmasını önler.)
+            git reset -q "origin/$branch"
+            if [ -d "public/makale/ruyatabirleri" ]; then git add -f "public/makale/ruyatabirleri"; fi
+            if [ -f "data/ruya-durum.txt" ]; then git add -f "data/ruya-durum.txt"; fi
+            if git diff --cached --quiet; then
+              echo "Değişiklik yok."
+              exit 0
+            fi
+            git commit -q -m "Haber akışları güncellendi"
+            if git push -q origin "HEAD:$branch"; then
+              echo "Depoya itildi."
+              exit 0
+            fi
+            sleep $((i * 5))
+          done
+          echo "::error::Depoya itme başarısız"
+          exit 1
+
+      - name: Zamanlanmış çalışmayı canlı tut
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/ruya.yml/enable" || true
