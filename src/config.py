@@ -230,3 +230,17 @@ RUYA_CATEGORY = {
     "channel_title": f"Rüya Tabirleri | {NEWS_SITE_TITLE}", "generator": "ruya-tabirleri-rss",
     "copyright": "Rüya tabirleri Diyadinnet Rüya Tabirleri sayfasındaki içeriklerden derlenmiştir.",
 }
+
+# ---------------------------------------------------------------- Hikayeler (günde 2 kez 3 hikaye)
+HIKAYE_FEED_MAX = 50          # akışta en çok 50 hikaye; yenisi üste eklenir, en alttaki silinir
+HIKAYE_PER_RUN = 3            # her çalışmada eklenen hikaye (akış 50'ye dolana kadar eksik kadar eklenir)
+HIKAYE_MIN_WORDS = 2500       # alt sınır; üst sınır yoktur
+HIKAYE_SEARCH_PAGES = 10      # her arama sorgusunda en çok taranacak sonuç sayfası (sayfa başına 50 madde)
+HIKAYE_FETCH_DELAY = 0.5      # Vikipedi istekleri arası bekleme (sn)
+HIKAYE_DEADLINE_SECONDS = 30 * 60
+HIKAYE_TTL_MINUTES = 720
+HIKAYE_STATE_FILE = os.environ.get("HIKAYE_STATE_FILE", "").strip() or "data/hikaye-durum.txt"
+HIKAYE_CATEGORY = {
+    "name": "Hikayeler", "slug": "hikayeler", "feed_max": HIKAYE_FEED_MAX, "ttl": HIKAYE_TTL_MINUTES,
+    "desc": "Eski Türk savaşları, kahramanlık öyküleri, Osmanlı, Selçuklu ve Anadolu tarihi, efsaneler ve uzun hikayeler.",
+}
