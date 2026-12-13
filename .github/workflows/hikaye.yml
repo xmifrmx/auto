@@ -1,0 +1,63 @@
+name: Hikayeler RSS (günde 2 kez)
+
+on:
+  schedule:
+    - cron: "41 5,17 * * *"   # 05:41 ve 17:41 UTC (08:41 ve 20:41 Türkiye)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: hikaye-rss
+  cancel-in-progress: false
+
+jobs:
+  hikaye:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Testler (çevrimdışı)
+        continue-on-error: true
+        run: python3 -m unittest discover -s tests -t .
+
+      - name: Hikayeler RSS dosyasını güncelle
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          OUTPUT_DIR: public
+        run: python3 -m src.hikaye
+
+      - name: RSS dosyasını ve durum kaydını depoya işle
+        if: ${{ !cancelled() }}
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD)}"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin "$branch"
+            git reset -q "origin/$branch"
+            if [ -f "public/makale/hikayeler/rss.xml" ]; then git add -f "public/makale/hikayeler/rss.xml"; fi
+            if [ -f "data/hikaye-durum.txt" ]; then git add -f "data/hikaye-durum.txt"; fi
+            if git diff --cached --quiet; then
+              echo "Değişiklik yok."
+              exit 0
+            fi
+            git commit -q -m "Hikaye akışı güncellendi"
+            if git push -q origin "HEAD:$branch"; then
+              echo "Depoya itildi."
+              exit 0
+            fi
+            sleep $((i * 5))
+          done
+          echo "::error::Depoya itme başarısız"
+          exit 1
+
+      - name: Zamanlanmış çalışmayı canlı tut
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/hikaye.yml/enable" || true
