@@ -60,6 +60,8 @@ class TestFilter(unittest.TestCase):
             ("Aşk", "Aşk, bir kimseye duyulan derin sevgidir. Türk Dil Kurumu tanımlar."),
             ("Koşma", "Koşma, Türk halk edebiyatında bir nazım biçimidir."),
             ("Nasreddin Hoca bibliyografyası", "Nasreddin Hoca üzerine Türk eserleri."),
+            ("Rus İmparatorluğu", "Rus İmparatorluğu, 1721 yılında kurulmuştur. Osmanlı ile savaştı."),
+            ("Bizans İmparatorluğu", "Bizans İmparatorluğu, 395 yılında kuruldu ve 1453 yılında Osmanlı tarafından yıkıldı."),
             ("Maraton Muharebesi", "Maraton Muharebesi, MÖ 490 yılında Atinalılar ile Persler arasında yapıldı."),
             ("İkinci Dağlık Karabağ Savaşı", "2020 yılında Azerbaycan ile Ermenistan arasında yaşandı. Türk desteği."),
         ]
@@ -79,6 +81,7 @@ class TestFilter(unittest.TestCase):
             ("I. Bayezid", "I. Bayezid (1360 - 8 Mart 1403), dördüncü Osmanlı padişahıdır."),
             ("Anadolu Selçuklu Devleti", "Anadolu'da 1077 yılında kurulan Türk devletidir."),
             ("Ergenekon Destanı", "Ergenekon, Türk mitolojisinde yer alan bir destandır."),
+            ("Bizans Selçuklu savaşları", "Bizans ile Selçuklu Türkleri arasında 1048 yılında başlayan savaşlardır."),
             ("Osmanlı donanması", "Osmanlı İmparatorluğunun deniz gücüdür."),
             ("Kadınlar saltanatı", "Osmanlı tarihinde kadınların yönetimde etkili olduğu dönemdir."),
             ("Karamanoğulları Beyliği", "Anadolu'da kurulmuş bir Türk beyliğidir."),
