@@ -58,10 +58,15 @@ _MODERN_LEAD = re.compile(r"futbol|basketbol|voleybol|oyuncu|şarkıcı|antrenö
 _YEAR = re.compile(r"(?<![\d.,])(1\d{3}|20\d\d)(?![\d])")
 
 
+# Adı yabancı bir devletle başlayan devlet maddeleri (Türk tarihiyle savaşları ayrıca alınır)
+_FOREIGN_STATE = re.compile(r"^(?:rus|bizans|roma|doğu roma|batı roma|kutsal roma|pers|sasani|britanya|ingiliz|fransız|"
+                            r"alman|avusturya|çin|japon|ispanyol|portekiz)\b[^,]*\b(?:imparatorluğu|devleti|krallığı)")
+
+
 def relevant(theme, title, lead):
     """Yalnızca Türk tarihi, efsane/halk hikayesi ve çizgi roman maddeleri. Karar madde adı ve ilk cümlelerle verilir."""
     t, head = article.tr_lower(title), article.tr_lower(lead[:500])
-    if _BLOCKED.search(t):
+    if _BLOCKED.search(t) or _FOREIGN_STATE.search(t):
         return False
     years = [int(y) for y in _YEAR.findall(head)]
     if "çizgi roman" in head[:300] or "çizgi roman" in t:
