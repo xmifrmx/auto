@@ -47,6 +47,47 @@ class TestTitle(unittest.TestCase):
         self.assertIn("Kadi", t)
 
 
+class TestFilter(unittest.TestCase):
+    def test_real_world_junk_rejected(self):
+        junk = [
+            ("Adnan Oktar", "Adnan Oktar (d. 2 Şubat 1956), Türk yazar ve iş adamı."),
+            ("Beren Saat", "Beren Saat (d. 26 Şubat 1984), Türk oyuncudur."),
+            ("Ergin Ataman", "Ergin Ataman (d. 7 Ocak 1966), Türk basketbol antrenörü."),
+            ("Belgin Doruk", "Belgin Doruk (1936 - 1995), Türk sinema oyuncusu."),
+            ("Deli Yürek", "Deli Yürek, Türk televizyon dizisidir."),
+            ("Kastamonu", "Kastamonu, Türkiye'nin bir ilidir. Osmanlı döneminde sancaktı."),
+            ("Hatay", "Hatay, Türkiye'nin güneyinde bir ildir."),
+            ("Aşk", "Aşk, bir kimseye duyulan derin sevgidir. Türk Dil Kurumu tanımlar."),
+            ("Koşma", "Koşma, Türk halk edebiyatında bir nazım biçimidir."),
+            ("Nasreddin Hoca bibliyografyası", "Nasreddin Hoca üzerine Türk eserleri."),
+            ("Maraton Muharebesi", "Maraton Muharebesi, MÖ 490 yılında Atinalılar ile Persler arasında yapıldı."),
+            ("İkinci Dağlık Karabağ Savaşı", "2020 yılında Azerbaycan ile Ermenistan arasında yaşandı. Türk desteği."),
+        ]
+        for name, lead in junk:
+            for theme, _ in hikaye.THEMES:
+                self.assertFalse(hikaye.relevant(theme, name, lead), (name, theme))
+
+    def test_dates_survive_foreign_script_cleanup(self):
+        line = hikaye.clean_line("I. Bayezid (Osmanlıca: بايزيد; 1360 - 1403), Osmanlı padişahıdır.")
+        self.assertEqual(line, "I. Bayezid (1360 - 1403), Osmanlı padişahıdır.")
+        self.assertTrue(hikaye.relevant("kahramanlık", "I. Bayezid", line))
+        self.assertFalse(hikaye.relevant("savaş", "Seferihisar", "Seferihisar, İzmir ilinin ilçesidir. Türk yerleşimi 2000 yılında büyüdü."))
+
+    def test_history_accepted(self):
+        good = [
+            ("Malazgirt Meydan Muharebesi", "26 Ağustos 1071 tarihinde Büyük Selçuklu ile Bizans arasında yapılan savaştır."),
+            ("I. Bayezid", "I. Bayezid (1360 - 8 Mart 1403), dördüncü Osmanlı padişahıdır."),
+            ("Anadolu Selçuklu Devleti", "Anadolu'da 1077 yılında kurulan Türk devletidir."),
+            ("Ergenekon Destanı", "Ergenekon, Türk mitolojisinde yer alan bir destandır."),
+            ("Osmanlı donanması", "Osmanlı İmparatorluğunun deniz gücüdür."),
+            ("Kadınlar saltanatı", "Osmanlı tarihinde kadınların yönetimde etkili olduğu dönemdir."),
+            ("Karamanoğulları Beyliği", "Anadolu'da kurulmuş bir Türk beyliğidir."),
+        ]
+        for name, lead in good:
+            self.assertTrue(hikaye.relevant("tarih", name, lead), name)
+        self.assertTrue(hikaye.relevant("çizgi roman", "Karaoğlan", "Karaoğlan, bir Türk çizgi roman kahramanıdır."))
+
+
 class TestFeed(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -96,6 +137,16 @@ class TestFeed(unittest.TestCase):
 
         self.assertEqual(self.job(down).run(), (0, 50))
         self.assertEqual((self.dir / "out/makale/hikayeler/rss.xml").read_text(encoding="utf-8"), before)
+
+    def test_junk_already_in_feed_is_removed(self):
+        self.job(FakeWiki(range(1, 81))).run()
+        path = self.dir / "out/makale/hikayeler/rss.xml"
+        items = self.items()
+        items[0].update(keywords=["Beren Saat"], html="<p>Beren Saat (d. 1984), Türk oyuncudur.</p>")
+        path.write_text(feed.render(config.HIKAYE_CATEGORY, items, "https://ornek.com", NOW), encoding="utf-8")
+        bad = items[0]["guid"]
+        self.assertEqual(self.job(FakeWiki(range(1, 81)), NOW + timedelta(hours=12)).run(), (3, 50))
+        self.assertNotIn(bad, {i["guid"] for i in self.items()})
 
     def test_corrupt_feed_not_overwritten(self):
         p = self.dir / "out/makale/hikayeler/rss.xml"
