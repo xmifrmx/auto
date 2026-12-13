@@ -78,3 +78,25 @@ veya sayı içeren başlık reddedilir (uydurma yok). Model yoksa ya da başlık
 - Repo değişkenleri: `NEWS_OLLAMA=off` (Ollama'yı kapatır), `OLLAMA_MODEL` (varsayılan `llama3.2:3b`), `NEWS_AI=1` (Ollama varken bulut servisleri de önce dener).
 - Ollama varken bulut servisler (Gemini/Groq/OpenRouter) varsayılan olarak kapalıdır.
 
+## Rüya tabirleri (günde 3 kez) — `/makale/ruyatabirleri/rss.xml`
+
+`ruya.yml` her gün 3 kez çalışır (05:17, 13:17, 21:17 Türkiye saati). Diyadinnet'in rüya listesini (`/Ruya-Tabirleri` ve arşiv sayfaları)
+okur, her tabirin sayfasından başlığı, görseli ve metni alıp akışı kurar.
+
+- Akışta **100** tabir bulunur; yeniler üstte, eskiler altta. Her çalışmada `RUYA_PER_RUN` (10) yeni tabir üste eklenir, en alttakiler çıkar.
+  İlk çalıştırmada akış 100'e tamamlanır.
+- **Sitedeki tüm tabirler** sırayla dolaşılır: ana liste her seferinde (yeni tabirler hemen yakalanır), arşiv sayfaları ise kaldığı
+  yerden (imleç). Yayınlanan her tabir `data/ruya-durum.txt` dosyasına yazılır; arşiv bitince döngü baştan başlar. Bu dosyayı silmeyin.
+- Başlık 50-60 karakterdir ve yalnızca harf, rakam, boşluk içerir (nokta, virgül, ünlem, soru, iki nokta, tire, artı, alt çizgi, diyez, yıldız, tırnak yok).
+  Başlık `Rüyada ... Görmek` + sabit bir anlatım kalıbından kurulur; hiçbir bilgi uydurulmaz. Sığmayan tabir atlanır.
+- Makalede büyük ve ortalı görsel, başlıklar ve paragraflar vardır; bağlantı, URL, reklam, paylaşım ve yorum alanı yoktur.
+- `pubDate` yayınlandığı andır (en yeni üstte); arşivden gelen eski tabirler de okuyucu için yeni görünür.
+- Ayarlar: `src/config.py` içinde `RUYA_*` değerleri. Elle çalıştırmak için Actions > Rüya Tabirleri RSS > Run workflow.
+
+## Temiz makale ve Blogger uyumu
+
+- `src/sanitize.py`: haber ve rüya makalelerinden `Editör : ...`, `Yayınlanma : ...`, tarih-saat, `18 dakika okuma süresi`, `Güncelleme`,
+  `Fotoğraf :`, `Paylaş` gibi künye ve paylaşım satırlarını ayıklar. Gerçek haber cümleleri korunur.
+- Görsel, Blogger editörünün kendi kalıbıyla (`div.separator` + ortalı `img`, büyük boy) üretilir; metin yalnızca `p` ve `h2` etiketlerinden oluşur.
+- `NEWS_IMAGE_CREDIT = False` (config.py) yapılırsa haberlerde "Görsel: BirGün" satırı da kalkar.
+
