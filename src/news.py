@@ -21,7 +21,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
 
-from . import article, config, feed, http, llm, news_local
+from . import article, config, feed, http, llm, news_local, sanitize
 
 
 def log(msg):
@@ -347,7 +347,7 @@ def _walk(node):
 
 def _good_para(p):
     low = article.tr_lower(p)
-    return len(p) >= 40 and not any(b in low for b in _BOILER)
+    return len(p) >= 40 and not any(b in low for b in _BOILER) and not sanitize.is_meta_line(p)
 
 
 def _parse_page(page_html, strict):
@@ -398,7 +398,7 @@ def build_source(item, page):
     """Modele verilecek doğrulanabilir bilgi kümesi; yetersizse None (haber uydurulmaz)."""
     parts = []
     for t in (item["desc"], page.get("desc", ""), item["body"], page.get("text", "")):
-        t = (t or "").strip()
+        t = sanitize.clean_text(t or "")   # editör / yayınlanma / okuma süresi gibi künye satırları kaynaktan ayıklanır
         if t and not any(t in x or x in t for x in parts):
             parts.append(t)
     text = "\n\n".join(parts)
@@ -794,12 +794,11 @@ def tr_key(s):
 
 # ============================================================ HTML
 def _figure(src, title):
-    url = html.escape(_safe_url(src["image"]), quote=True)
-    dims = f' width="{src["image_w"]}" height="{src["image_h"]}"' if src.get("image_w") and src.get("image_h") else ""
-    return ('<div align="center" style="text-align:center;margin:1.5em 0">'
-            f'<img src="{url}" alt="{html.escape(title, quote=True)}"{dims} loading="lazy" '
-            'style="display:block;margin:0 auto;width:100%;max-width:1280px;height:auto">'
-            f'<small style="display:block;text-align:center">Görsel: {html.escape(config.NEWS_SOURCE_NAME)}</small></div>')
+    w, h = src.get("image_w") or 1200, src.get("image_h") or 675
+    out = sanitize.figure_html(_safe_url(src["image"]), title, w, h)
+    if config.NEWS_IMAGE_CREDIT:
+        out += f'\n<p style="text-align:center"><small>Görsel: {html.escape(config.NEWS_SOURCE_NAME)}</small></p>'
+    return out
 
 
 def _video(src, title):
@@ -814,8 +813,9 @@ def _video(src, title):
 def to_html(blocks, src, title):
     out, video_done = [], not src.get("video")
     first_h2_seen = False
+    blocks = [(k, v) for k, v in blocks if not (k == "p" and sanitize.is_meta_line(v))]
     for idx, (kind, val) in enumerate(blocks):
-        out.append(f"<{kind}>{html.escape(val)}</{kind}>")
+        out.append(f"<{kind}>{html.escape(sanitize.clean_inline(val) if kind == 'p' else val)}</{kind}>")
         if idx == 0 and src.get("image"):
             out.append(_figure(src, title))
         if kind == "h2":

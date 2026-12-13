@@ -188,6 +188,7 @@ NEWS_SINGLE_CALL_WORDS = 900  # bundan uzun kaynak bölümlere ayrılıp sırayl
 NEWS_CHUNK_WORDS = 650        # bir bölümün kaynak sözcük sayısı
 NEWS_COVER_RATIO = 0.75      # yazı, kaynak metnin en az bu oranı kadar uzun olmalı (haber özetlenmez)
 NEWS_FETCH_TIMEOUT = 25
+NEWS_IMAGE_CREDIT = True   # görselin altına "Görsel: BirGün" yazısı eklenir; False yaparsanız hiçbir kredi satırı kalmaz
 NEWS_LOCAL_MAX_WORDS = 10 ** 9   # sınır yok: yapay zekâsız modda kaynak haberin tamamı alınır (küçültmek için örn. 110 yazın)
 NEWS_OLLAMA_MAX_CALLS = 200   # yerel Ollama ile başlık üretiminde çalışma başına en çok istek
 NEWS_AI_GIVE_UP = 8          # yapay zekâ üst üste bu kadar haberde kabul edilmezse çalışma boyunca yerel derlemeye geçilir
@@ -213,3 +214,19 @@ NEWS_CATEGORIES = [
 NEWS_FREE_URL = os.environ.get("NEWS_FREE_URL", "").strip() or "https://text.pollinations.ai/openai"
 NEWS_FREE_MODEL = os.environ.get("NEWS_FREE_MODEL", "").strip() or "openai"
 NEWS_FREE_INTERVAL = 16.0    # anonim kullanımda istek aralığı (sn)
+
+# ---------------------------------------------------------------- Rüya tabirleri (günde 3 kez)
+RUYA_SITE = "https://www.diyadinnet.com"
+RUYA_LIST_URL = RUYA_SITE + "/Ruya-Tabirleri"
+RUYA_FEED_MAX = 100          # akışta en çok 100 tabir: yeniler üstte, eskiler altta; yenisi gelince en alttaki çıkar
+RUYA_PER_RUN = 10            # her çalışmada eklenen tabir sayısı (günde 3 çalışma = 30 tabir); ilk kurulumda akış 100'e tamamlanır
+RUYA_MAX_PAGES_PER_RUN = 12  # bir çalışmada en çok bu kadar liste sayfası okunur (sayfa başına ~30 tabir)
+RUYA_FETCH_DELAY = 0.7       # sayfalar arası bekleme (sn): siteyi yormamak için
+RUYA_TTL_MINUTES = 480       # 8 saat
+RUYA_STATE_FILE = os.environ.get("RUYA_STATE_FILE", "").strip() or "data/ruya-durum.txt"   # yayınlanan tabirlerin kaydı
+RUYA_CATEGORY = {
+    "name": "Rüya Tabirleri", "slug": "ruyatabirleri", "feed_max": RUYA_FEED_MAX, "ttl": RUYA_TTL_MINUTES,
+    "desc": "Rüyada görülen kişi, nesne, hayvan ve olayların İslami ve geleneksel kaynaklara göre tabirleri ve anlamları.",
+    "channel_title": f"Rüya Tabirleri | {NEWS_SITE_TITLE}", "generator": "ruya-tabirleri-rss",
+    "copyright": "Rüya tabirleri Diyadinnet Rüya Tabirleri sayfasındaki içeriklerden derlenmiştir.",
+}

@@ -13,7 +13,7 @@ import json
 import re
 from difflib import SequenceMatcher
 
-from . import article, config
+from . import article, config, sanitize
 
 _SENT = re.compile(r"(?<=[.!?…])\s+(?=[A-ZÇĞİÖŞÜ0-9\"“‘'])")
 _PCT = re.compile(r"%\s*(\d+)")
@@ -62,6 +62,9 @@ def _paragraphs(text):
     seen, out = [], []
     for p in re.split(r"\n+", text or ""):
         p = re.sub(r"\s+", " ", p).strip()
+        if sanitize.is_meta_line(p):
+            continue
+        p = sanitize.clean_inline(p)
         if len(article.words(p)) < 6:
             continue
         key = article.tr_lower(p)
