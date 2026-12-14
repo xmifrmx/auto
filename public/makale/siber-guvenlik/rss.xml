@@ -6,10 +6,207 @@
     <description>Bilgi güvenliği, siber saldırılar, şifreleme ve dijital korunma yöntemleri.</description>
     <language>tr</language>
     <copyright>Makaleler Türkçe Vikipedi içeriğinden derlenmiştir; kaynak madde bağlantısı her makalede verilir. Vikipedi metni CC BY-SA 4.0 lisanslıdır.</copyright>
-    <lastBuildDate>Mon, 14 Dec 2026 11:38:11 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:16 GMT</lastBuildDate>
     <ttl>720</ttl>
     <generator>wikipedia-premium-rss</generator>
     <atom:link href="https://auto.mifrm.workers.dev/makale/siber-guvenlik/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>WEP: Kimlik Doğrulama, Zayıf Güvenlik ve İyileştirmeler</title>
+      <link>https://tr.wikipedia.org/wiki/WEP</link>
+      <description>WEP, IEEE 802.11 kablosuz ağları için bir güvenlik algoritmasıdır. 1997'de onaylanan orijinal 802.11 standardının bir parçası olarak sunulan WEP'in…</description>
+      <pubDate>Mon, 14 Dec 2026 11:59:44 GMT</pubDate>
+      <guid isPermaLink="false">wpr-24033-202612141200</guid>
+      <category>Siber Güvenlik</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>WEP, WEP tarihi</dc:subject>
+      <content:encoded><![CDATA[<p>WEP (Wired Equivalent Privacy), IEEE 802.11 kablosuz ağları için bir güvenlik algoritmasıdır. 1997&#x27;de onaylanan orijinal 802.11 standardının bir parçası olarak sunulan WEP&#x27;in amacı, geleneksel bir kablolu ağ ile karşılaştırılabilir veri gizliliği sağlamaktı. 10 veya 26 heksadesimal sayı içeren (40 veya 104 bit) bir anahtara sahip olan WEP, bir zamanlar geniş çapta kullanımdaydı ve kullanıcılara yönlendirici konfigürasyon araçları tarafından sunulan ilk güvenlik tercihi idi.</p>
+<p>2003 yılında Wi-Fi Alliance, WEP&#x27;in Wi-Fi Korumalı Erişim (WPA) tarafından değiştirildiğini açıkladı. 2004 yılında, 802.11i standardının (yani WPA2) onaylanmasıyla, IEEE, hem WEP-40 hem de WEP-104&#x27;ün kullanımdan kaldırıldığını açıkladı.</p>
+<p>WEP, WPA standartından önce oluşturulan 802.11a ve 802.11b cihazları için sunulan tek şifreleme protokolüydü. Bununla birlikte bazı 802.11b cihazlarının çeşitli yazılım güncellemeleriyle, daha yeni cihazların ise yerleşik olarak WPA&#x27;yı etkinleştirmesi sağlandı.</p>
+<h2>Tarihi</h2>
+<p>WEP, 1999 yılında bir Wi-Fi güvenlik standardı olarak onaylandı. WEP&#x27;in ilk sürümleri piyasaya sürüldüklerinde bile güçlü değildi çünkü çeşitli şifreleme teknolojilerinin ihracatı üzerindeki ABD kısıtlamaları, üreticilerin cihazlarını yalnızca 64 bit şifreleme ile sınırlamasına yol açtı.</p>
+<h2>Şifreleme Detayları</h2>
+<p>WEP, 1997 yılında onaylanan orijinal IEEE 802.11 standardının gizlilik bileşeni olarak dahil edildi. WEP gizlilik için dizi şifresi (stream cipher) RC4&#x27;ü, bütünlük için ise CRC-32 sağlama toplamını (checksum) kullanır. 2004 yılında kaldırılmış ve mevcut standartta belgelenmiştir.</p>
+<p>Standart 64-bit WEP, RC4 anahtarını oluşturmak için 24 bitlik bir başlatma vektörüyle (IV) birleştirilen 40 bitlik bir anahtar (WEP-40 olarak da bilinir) kullanır. Orijinal WEP standardının hazırlandığı tarihte ABD Hükûmeti&#x27;nin kriptografik teknolojiyle ilgili ihracat kısıtlamaları, anahtar boyutunu sınırlandırdı. Kısıtlamalar kaldırıldıktan sonra, erişim noktaları üreticileri 104 bitlik bir anahtar boyutu (WEP-104) kullanarak genişletilmiş bir 128-bit WEP protokolü uyguladılar.</p>
+<p>64 bit WEP anahtarı genellikle 10 heksadesimal karakter (0-9 ve A – F) dizesi olarak girilir. Her karakter 4 biti temsil eder, her biri 4 bit olan 10 heksadesimal sayı 40 bit eder ve 24-bit IV eklenmesiyle birlikte 64-bit (4 bit × 10 + 24 bit IV = 64 bit WEP anahtarı) WEP anahtarı üretilmiş olur.</p>
+<p>Çoğu cihaz, kullanıcının anahtarı 5 ASCII karakteri (0–9, a – z, A – Z) olarak girmesine izin verir, bu karakterlerin her biri ASCII&#x27;deki karakterin bayt değeri kullanılarak 8 bite (8 bit × 5 + 24) dönüştürülür, ancak bu her bir baytın, yalnızca olası bayt değerlerinin küçük bir kesri olan yazdırılabilir bir ASCII karakteri olmasını kısıtlar ve olası anahtarların alanını büyük ölçüde azaltır.</p>
+<p>128 bitlik bir WEP anahtarı genellikle 26 heksadesimal karakter dizisi olarak girilir. 4 bitlik 26 hanenin her biri 104 bit verir; 24 bit IV eklenmesi ile tam 128-bit WEP anahtarı üretilir (4 bit × 26 + 24 bit IV = 128 bit WEP anahtarı). Çoğu cihaz, kullanıcının 13 ASCII karakteri olarak girmesine de izin verir (8 bit × 13 + 24 bit IV = 128 bit WEP anahtarı).</p>
+<p>152-bit ve 256-bit WEP sistemleri bazı satıcılardan temin edilebilir. Diğer WEP varyasyonlarında olduğu gibi, bunun 24 bit&#x27;i IV içindir ve geriye gerçek koruma için 128 veya 232 bit kalır. Bu 128 veya 232 bit, tipik olarak 32 veya 58 heksadesimal karakter olarak girilir (4 bit x 32 + 24 bit IV = 152 bit WEP anahtar, 4 bit x 58 + 24 bit IV = 256 bit WEP anahtar).</p>
+<p>Çoğu cihaz, kullanıcının 16 veya 29 ASCII karakteri olarak girmesine de izin verir (8 bit × 16 + 24 bit IV = 152 bit WEP anahtar, 8 bit × 29 + 24 bit IV = 256 bit WEP anahtar).</p>
+<h2>Kimlik Doğrulama</h2>
+<p>WEP ile iki kimlik doğrulama yöntemi kullanılabilir: Açık sistem kimlik doğrulaması ve paylaşımlı anahtar kimlik doğrulaması.</p>
+<p>Açık Sistem kimlik doğrulamasında, WLAN istemcisi kimlik doğrulama sırasında erişim noktasına kimlik bilgilerini sağlamaz.</p>
+<p>İstemci, erişim noktasına bir kimlik doğrulama isteği gönderir.</p>
+<p>Erişim noktası, açık metin bir meydan okuma ile cevap verir.</p>
+<p>İstemci, yapılandırılan WEP anahtarını kullanarak meydan okuma metnini şifreler ve başka bir kimlik doğrulama isteği ile geri gönderir.</p>
+<p>Erişim noktası, gelen isteğin şifresini çözer ve bu meydan okuma metni ile eşleşirse, erişim noktası olumlu bir cevap gönderir.</p>
+<p>Kimlik doğrulama ve ilişkilendirme sonrasında önceden paylaşımlı WEP anahtarı, RC4 ile veri çerçevelerini şifrelemek için de kullanılır.</p>
+<p>İlk bakışta, paylaşımlı anahtar kimlik doğrulaması, açık sistem kimlik doğrulamasından daha güvenli gibi görünebilir çünkü ikincisi gerçek bir kimlik doğrulama sunmaz. Ancak durum aslında tam tersidir. Paylaşımlı anahtar kimlik doğrulamasında, meydan okuma çerçevelerini yakalayarak el sıkışma için kullanılan ana akışı türetmek mümkündür. Bu nedenle veri, paylaşımlı anahtar kimlik doğrulamasıyla daha kolay bir şekilde ele geçirilebilir ve verinin şifresi çözülebilir. Gizliliğin öncelikli olduğu durumlarda, WEP kimlik doğrulaması için paylaşımlı anahtar kimlik doğrulaması yerine açık sistem kimlik doğrulamasının kullanılması önerilir.</p>
+<p>Ancak bu aynı zamanda herhangi bir WLAN istemcisinin erişim noktasına bağlanabileceği anlamına gelir. (Her iki kimlik doğrulama mekanizması da zayıftır, paylaşımlı anahtar kullanan WEP, WPA / WPA2 lehine kaldırılmıştır.)</p>
+<h2>Zayıf Güvenlik</h2>
+<p>RC4 bir dizi şifresi olduğundan, aynı trafik anahtarı asla iki kez kullanılmamalıdır. Açık metin olarak iletilen bir IV&#x27;nin amacı herhangi bir tekrarı engellemektir ancak 24 bitlik bir IV, tekrarı yoğun bir ağda sağlayacak kadar uzun değildir. IV&#x27;nin kullanılma şekli de WEP&#x27;i saldırılara açık hale getirir. 24-bit IV kullanıldığında 5000 paketten sonra aynı IV&#x27;nin tekrar etme ihtimali %50&#x27;dir.</p>
+<p>2001 yılının Ağustos ayında, Scott Fluhrer, Itsik Mantin ve Adi Shamir ağın gizlice dinlenmesi sonucu WEP&#x27;te kullanılan RC4 şifrelemesinin ve IV&#x27;nin sömürülmesiyle pasif saldırı sonucu RC4 anahtarını geri kazandıran bir kriptanaliz yayınladılar. (In August 2001, Scott Fluhrer, Itsik Mantin, and Adi Shamir published a cryptanalysis of WEP that exploits the way the RC4 ciphers and IV are used in WEP, resulting in a passive attack that can recover the RC4 key after eavesdropping on the network.) Ağ trafiğinin miktarına ve dolayısıyla inceleme için mevcut paketlerin sayısına bağlı olarak, başarılı bir anahtar kurtarma işlemi bir dakika kadar kısa bir süre alabilir.</p>
+<p>Yetersiz sayıda paket gönderilirse, saldırganın ağ üzerinde paket göndermesi ve böylece anahtarı bulmak için incelenebilecek yanıt paketlerini uyarması için çeşitli yollar mevcuttur. Saldırı kısa sürede uygulanmış ve daha sonra otomatik araçlar piyasaya sürülmüştür. Saldırıyı kişisel bir bilgisayarla, kullanıma hazır donanımlarla ve ücretsiz kullanılabilir yazılımla dakikalar içerisinde gerçekleştirmek mümkündür.</p>
+<p>varsayılan olarak, WEP kullanıcılar arasında tek bir paylaşımlı anahtara dayanır ve bu da anlaşmaların ele alınmasında pratik sorunlara (anlaşmaların göz ardı edilmesine) yol açar.</p>
+<p>2005 yılında, ABD Federal Araştırma Bürosu&#x27;ndan bir grup, açık kaynaklı araçları kullanarak 3 dakikada WEP korumalı bir ağı kırdıklarını kanıtladı. Andreas Klein, RC4 dizi şifresinin başka bir analizini sundu. Klein, RC4 keystream ile Fluhrer, Mantin ve Shamir tarafından WEP benzeri kullanım modlarında WEP&#x27;i kırmak için kullanılabilecek olanlardan daha fazla korelasyon olduğunu gösterdi.</p>
+<p>2006&#x27;da, Bittau, Handley ve Lackey , 802.11 protokolünün, daha önce pratik olmadığı düşünülen saldırıları mümkün kılmak için WEP&#x27;e karşı kullanılabileceğini gösterdi. Tek bir paketi gizlice dinledikten sonra, saldırgan rastgele veri iletebilmek için hızlı bir şekilde önyükleme yapabilmektedir. Dinleme sonucunda elde edilen paket, daha sonra yerel ağ IP adreslerini bulmak için her seferinde bir bayt şifresini çözebilir (her bayt için yaklaşık 128 paket ileterek).</p>
+<p>Son olarak, eğer 802.11 ağı internete bağlıysa, saldırgan gizlenen paketleri tekrar dinlemek için üzerlerine yeni bir IP başlığı oluştururken 802.11 parçalanmasını kullanabilir. Erişim noktası daha sonra bu paketlerin şifresini çözmek ve onları internet üzerindeki bir kişiye iletmek için kullanılabilir; böylece WEP trafiğinin ilk paketi gizlice izlenerek bir dakika içinde gerçek zamanlı şifresi çözülebilir.</p>
+<p>2007&#x27;de Erik Tews, Andrei Pychkine ve Ralf-Philipp Weinmann, Klein&#x27;in 2005 saldırısını genişletti ve WEP&#x27;e karşı kullanmak için optimize etti. Yeni saldırı ile yalnızca 40,000 ele geçirilmiş paket kullanılarak, 104-bit WEP anahtarının %50 ihtimalle ele geçirilmesi mümkündür. Başarı olasılığı 60.000 veri paketi için yaklaşık %80 ve 85.000 veri paketi için yaklaşık% 95&#x27;tir.</p>
+<p>Ağdan düşürme ve ARP re-injection gibi aktif teknikler kullanılarak iyi koşullarda bir dakikadan daha az sürede 40.000 paket yakalanabilir. Gerçek hesaplama Pentium-M 1.7 GHz&#x27;de yaklaşık üç saniye sürer ve ek olarak daha yavaş CPU&#x27;lu cihazlar için optimize edilebilir. Aynı saldırı, başarı olasılığı daha yüksek olan 40 bit anahtarlar için de kullanılabilir.</p>
+<p>2008 yılında Ödeme Kartları Endüstrisi (PCI) Güvenlik Standartları Konseyi&#x27;nin son Veri Güvenliği Standartı (DDS) güncellemesi, WEP&#x27;in herhangi bir kredi kartı işleminin parçası olmasını 30 Haziran 2010&#x27;dan sonra ve WEP kullanan yeni bir sistemin kurulmasını 31 Mart 2009&#x27;dan sonra yasakladı. WEP kullanımı, TJ Maxx ana şirket ağının saldırısına katkıda bulundu.</p>
+<h2>İyileştirmeler</h2>
+<p>Şifreli tünelleme protokollerinin (Örneğin; IPSec, Secure Shell) kullanılması, güvensiz bir ağ üzerinden güvenli veri iletimi sağlayabilir. Bununla birlikte kablosuz ağın güvenliğini geri kazandırmak amacıyla WEP için değişiklikler geliştirilmiştir.</p>
+<h3>802.11i</h3>
+<p>WEP güvenlik sorunlarına önerilen çözüm WPA2&#x27;ye geçmektir. WPA, WPA2&#x27;yi destekleyemeyen donanım için ara çözümdür. Hem WPA hem de WPA2, WEP&#x27;ten çok daha güvenlidir. WPA veya WPA2 desteği eklemek için bazı eski Wi-Fi erişim noktalarının değiştirilmesi veya donanım yazılımının yükseltilmesi gerekebilir. WPA, yeni donanımda WEP&#x27;in hızlı bir şekilde yayılmasını engellemek amacıyla geçici uygulanabilir yazılım çözümü olarak tasarlandı. Bununla birlikte, TKIP (WPA&#x27;nın temeli) tasarlanan ömrünün sonuna gelmiş, kısmen kırılmış ve 802.11-2012 standardının piyasaya sunulmasıyla resmen kullanımdan kaldırılmıştır.</p>
+<h3>WEP2</h3>
+<p>WEP&#x27;teki bu geçici önlemler 802.11i&#x27;nin ilk taslaklarında mevcuttu. WPA veya WPA2&#x27;yi kullanamayan bazı donanımlarda hem IV değeri hem de anahtar 128 bite genişletildi. It was hoped to eliminate the duplicate IV deficiency as well as stop brute force key attacks.</p>
+<p>Genel WEP algoritmasının eksik olduğu (ve sadece IV ve anahtar boyutlarının değil) ve daha da fazla düzeltme gerektirdiği anlaşıldıktan sonra, hem WEP2 adı hem de orijinal algoritma sonlandırıldı. İki genişletilmiş anahtar uzunluğu WPA&#x27;nın TKIP&#x27;si olarak kaldı.</p>
+<h3>WEPplus</h3>
+<p>WEP+ olarak da bilinen WEPplus, &quot;zayıf IV&#x27;lerden&quot; kaçınarak WEP güvenliğini artırmış ve Agere Systems (eski adıyla Lucent Technologies&#x27;in bir iştiraki) tarafından WEP&#x27;e özel olarak geliştirilmiştir. WEPplus yalnızca, kablosuz ağ bağlantısının her iki ucunda da kullanıldığında tamamen etkilidir. Bu kolayca uygulanamadığından, ciddi bir sınırlama olmaya devam etmektedir. Ayrıca tekrarlama saldırılarını muhakkak engellemez ve zayıf IV&#x27;lere dayanmayan sonraki istatistiksel saldırılara karşı etkisizdir.</p>
+<p>Dinamik WEP, 802.1x teknolojisi ve Genişletilebilir Kimlik Doğrulama Protokolü kombinasyonunu ifade eder. Dinamik WEP, WEP anahtarlarını dinamik olarak değiştirir. 3Com gibi birkaç satıcı tarafından sağlanan, satıcıya özgü bir özelliktir.</p>
+<p>Dinamik değişim fikri bunu, TKIP&#x27;nin bir parçası olarak 802.11i&#x27;ye getirmiştir.</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Yazılım Güvenliği Sağlama: Tarihçesi ve Kod İncelemesi</title>
+      <link>https://tr.wikipedia.org/wiki/Yaz%C4%B1l%C4%B1m_g%C3%BCvenli%C4%9Fi_sa%C4%9Flama</link>
+      <description>Yazılım Güvenliği Sağlama, Siber güvenlik bilgi teknolojileri, kablosuz iletişim teknolojileri ve sistemlerine yapılan saldırıların yarattığı zararı…</description>
+      <pubDate>Mon, 14 Dec 2026 11:59:43 GMT</pubDate>
+      <guid isPermaLink="false">wpr-4367595-202612141200</guid>
+      <category>Siber Güvenlik</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>Yazılım Güvenliği Sağlama, Yazılım Güvenliği Sağlama tarihi</dc:subject>
+      <content:encoded><![CDATA[<p>Yazılım Güvenliği Sağlama, Siber güvenlik bilgi teknolojileri, kablosuz iletişim teknolojileri ve sistemlerine yapılan saldırıların yarattığı zararı önlemeye çalışan ve bu sistemlerin korunmasını amaçlayan yöntemlerdir.</p>
+<p>Siber güvenlik yalnızca özel şirketleri ilgilendiren bir mesele değildir. Devlet kurumlarının aldığı kararları etkileyebilen toplumun politik algısını manipüle edebilen sosyolojik bir yanı da bulunmaktadır.</p>
+<p>Bu tür bir örnek 2018&#x27;in başlarında tespit edilmiştir; Atlanta Şehri hükûmetine zarar veren bir fidye yazılımı saldırısı (Conti vd., 2018) ve diğer yakın tarihli siber ihlaller (Ruohonen, 2019).</p>
+<p>Bu durum hukuki alanda sınırlarının net bir şekilde çizilmesini ve genel geçer bir tanımının yapılmasını zorunlu kılar.</p>
+<p>Bu tanım çerçevesinde stratejiler geliştirilerek gerekli önlemlerin alınması gerekmektedir.</p>
+<p>Yazılım Güvenliği Sağlama (SSA), yazılımın güvenliğini sağlamak amacıyla tasarım aşamasından itibaren belirli standartlar ve yöntemler kullanarak, verilerin ve kaynakların kaybı, yanlışlığı, değiştirilmesi, ulaşılamaması veya kötüye kullanılmasına karşı koruma sağlamayı hedefler. Bu süreç, yazılımın güvenlik seviyesinin sürekli olarak izlenmesini ve güncellenmesini içerir.</p>
+<h2>Tarihçesi</h2>
+<p>Siber güvenlik kapsamında ortaya atılan terimlerden ilki kriptografidir. Milattan önce 400&#x27;lü tarihlerde Spartatılar tarafından askerleri arasında güvenli veri alışverişini sağlamak amacıyla ortaya atılmış bir terimdir. İletecekleri metinleri şifrelemek amacıyla kullandıkları anahtarı silindir şifreleme anahtarı olarak adlandırırlar.</p>
+<p>Daha eski tarihlerde metinleri şifrelemek için kaydırma yöntemleri kullanılmıştır. İletilecek mesajın harfleri 0-25 aralığında bir sayı kadar kaydırılarak alfabedeki başka bir harfle sembolize edilmiştir. Bu metnin çözülmesi için harfin alfabede kaç sayı kaydırıldığı bilinmelidir. Örneğin &#x27;modern&#x27; kelimesinin kaydırması “421636” olduğunda şifrelenmiş metin “rqekut” haline gelir.Şifrelenecek metindeki &#x27;m&#x27; harfi alfabede 4 birim kaydırıldığında &#x27;r&#x27; harfine karşılık gelir.&#x27;o&#x27; harfi 2 birim kaydırıldığında &#x27;q&#x27; harfine denk gelir.</p>
+<p>Tek kullanımlık anahtarlar ise metnin aynı uzunlukta rastgele değerlerden oluşan anahtarla birleştirilmesiyle oluşur.</p>
+<p>Günümüzde kullanılan erişim saldırıları, pasif saldırılar, aktif saldırılar, kötü amaçlı yazılım saldırıları gibi saldırılar daha karmaşık olmalarına rağmen temel mantıkları milattan önce 400&#x27;lü tarihlerdeki saldırılara dayanmaktadır.</p>
+<h2>Erken Nesil Siber Güvenlik Algoritmalarının</h2>
+<p>Saldırganın anahtar kullanmaksızın düz metni elde etmek amacıyla protokol, kod veya şifrelerdeki zayıf yönleri tespit ettiği saldırı türüdür. Kaba kuvvet saldırıları, Ortadaki Adam saldırısı, Doğrusal Kriptanaliz, Farklılık kriptanalizi şeklinde alt başlıklara ayrılır.</p>
+<p>Kaba Kuvvet Saldırısı: Tüm anahtar kombinasyonlarını tek tek deneyerek şifrelemeyi kırmaya çalışan yöntemdir.Bu saldırının etkili olduğu durumlar anahtar uzunluğunun daha kısa olduğu durumlardır.Genellikle otomatik yazılımlar aracılığıyla saldırı gerçekleştirilir. Belirli süre içinde doğru anahtarı tespit edene kadar kullanıcı adı ve şifre kombinasyonlarını dener.Önlem olarak adımızı soyadımızı, doğum tarihimizi belirtmeyen şifreler tanımlanabilir, giriş denemeleri sınırlandırılıp çok faktörlü kimlik doğrulamaları kullanılabilir.</p>
+<p>Ortadaki Adam Saldırısı (Man-in-the-Middle Attack):Taraflar arasındaki iletişimi gizlice kesen ve iki tarafın birbirleriyle doğrudan iletişim kurduğunu düşünmesini sağlayarak bu iletişimi manipüle eden bir siber saldırı türüdür. Saldırgan, araya girer ve iletilen verileri dinleyebilir veya değiştirebilir.</p>
+<p>Doğrusal Kriptanaliz: Blok şifreleme algoritmasının güvenliğini değerlendiren saldırı türüdür.Doğrusal kriptanaliz, bitler arasındaki düzeni tespit etmeye dayanan bir öntemdir.</p>
+<p>Farklılık Kriptanalizi: Blok şifreleme yöntemine karşı etkili bir saldırı yöntemidir. Bu saldırı, girişteki farklılıkların çıktıda nasıl bir etki yarattığını inceleyerek, şifreleme sisteminin zayıf noktalarını keşfetmeyi amaçlar.</p>
+<p>Erişim saldırısı Saldırganın, bilgileri manipüle etmek amacıyla kullanma hakkı olmadığı ana makineye giriş sağladığı saldırı türü. Web uygulama hizmetleri ve Dosya Aktarım hizmetleri, saldırganların e-hesaplara, veritabanlarına ve diğer özel bilgilere erişebildiği yerlerde tehlikeye atılmaktadır.</p>
+<p>Keşif saldırısı Failin bilgi toplamak amacıyla makinedeki herhangi bir güvenlik açığını taramak için hedeflenen sistemlerle eşleştiği bir saldırıdır. Güçlü olmayan ve birleştirilmiş kilitleri, kapıları ve pencereleri kırmak için savunmasız olan evdeki hırsızlığa benzer bir senaryodur.</p>
+<p>Aktif saldırı Veri iletimi sırasında verinin içeriğini değiştirerek işlemleri etkileyen saldırı türüdür.</p>
+<p>Pasif saldırı Verinin iletimi boyunca saldırganın bilgiye erişmeye çalıştığı saldırı türüdür. Ana bilgisayarlar arasındaki konuşmaları dinleme amacı taşır. Temel amacı bilgi toplamaktır. Veritabanına saldırgan tarafından izinsiz girilmesi ve bilgilerin değiştirilmesi gibi bir amacı yoktur.</p>
+<p>Oltalama saldırısı Meşru bir kaynaktan geliyormuş gibi görünen e-posta, kısa mesaj vb. birçok yolla yanlış mesajlar gönderme, böylece kullanıcıları aldatma ve giriş şifreleri, kart numaraları gibi hassas ve gizli bilgileri elde etme eylemidir.</p>
+<p>Kötü amaçlı yazılım saldırısı Bir failin, sadece virüs yaymak değil, aynı zamanda bilgisayarı enfekte etmek ve zarar vermek, böylece özel verileri elde etmek amacıyla ana bilgisayara kasıtlı olarak kötü amaçlı yazılım yüklediği bir saldırı.</p>
+<p>Kuantum anahtar dağıtımına saldırı Bir kuantum kanalı üzerinden herhangi bir veri iletilirken tek bir foton, birden fazla foton taklit edilerek veya darbelerin zaman aşımına uğramasıyla bir saldırı yapılmıştır.</p>
+<h2>Saldırılara Karşı Alınabilecek Önlemler</h2>
+<p>Güvenlik Duvarları: Ağ trafiğini kontrol ederek yetkisiz erişimleri engeller. Erişim Kontrolü sağlar. Sisteme erişim yetkileri belirlenmeli ve kontrol edilmelidir.</p>
+<p>Antivirüs Yazılımları: Zararlı yazılımları tespit edip yok eder.</p>
+<p>Şifreleme: Verilerin gizliliğini korumak için kullanılır. Kullanılan verilerin kaybı veya kötüye kullanılmasına karşı koruma sağlanmalıdır.</p>
+<p>Eğitim ve Farkındalık: Kullanıcıları siber tehditler konusunda bilgilendirir.</p>
+<p>Güvenli Kodlama: Yazılım geliştirme sürecinde güvenli kodlama standartlarına uyulmalıdır.</p>
+<p>Siber saldırılar için önlem alınırken ağda iletilen verinin ve yazılımın güvenlik derecesi tespit edilmelidir.</p>
+<p>Yüksek Güvenlik Açıkları: Saldırganlar tarafından kolayca kötüye kullanılabilir.</p>
+<p>Orta Güvenlik Açıkları: Hassas sistem bilgilerine ulaşılmasına neden olabilir.</p>
+<h2>Yazılım Güvenliğini Sağlama Stratejileri</h2>
+<p>Yazılım güvenliği sağlamak amacıyla siber güvenlik yöntemleri bilgi sisteminin tasarımında, uygulanmasında ve bakımında güvenlik gereksinimlerinin karşılanması için kullanılır.</p>
+<p>Kod analizinin performansında kullanılan teknikler, tasarım analizinde kullanılanları yansıtır.</p>
+<p>Güvenli Kod incelemeleri, belirlenen güvenlik gereksinimlerinin, güvenlik tasarım konseptlerinin ve güvenlikle ilgili tanımların karşılanıp karşılanmadığını belirlemek için geliştirme aşaması sırasında ve sonunda gerçekleştirilir.</p>
+<p>Güvenli Yazılım Geliştirme Yaşam Döngüsü, yazılım geliştirme sürecinin her aşamasında güvenlik önlemlerinin alınmasını sağlar. Bu süreç, yazılımın tasarımından dağıtımına kadar olan her aşamada güvenlik standartlarının uygulanmasını içerir.</p>
+<h3>Sızma Testleri</h3>
+<p>Yazılıma yönelik kötü amaçlı yazılım saldırıları gibi potansiyel saldırıları simüle ederek zayıf noktaların tespit edilmesi.</p>
+<p>Bilgi Toplama Aşaması hedef sistem hakkında mümkün olduğunca fazla bilgi toplanır. İnternet, arama motorları, e-posta grupları ve DNS kayıtları gibi kaynaklardan veri elde edilir. Bu bilgiler, sistemin mimarisi ve kullanılan teknolojiler hakkında fikir verir.</p>
+<p>Keşif aşaması, pasif ve aktif bilgi toplama yöntemlerini içerir. Pasif bilgi toplamada, sistemle doğrudan etkileşimde bulunmadan bilgi toplanırken; aktif bilgi toplamada, sistemle etkileşime girerek daha fazla veri elde edilir. Bu aşamada port tarama, çalışan servislerin belirlenmesi ve ağ haritalama gibi işlemler gerçekleştirilir.</p>
+<p>Zafiyet tarama aşaması sistemdeki potansiyel zafiyetler tespit edilir. Zafiyet tarama araçları kullanılarak veya manuel olarak açıklıklar belirlenir. Örneğin, bir veritabanında SQL açıklığı olup olmadığı kontrol edilir.</p>
+<p>Açıklıkların İstismar Edilmesi aşaması Tespit edilen zafiyetlerin kullanılması aşamasıdır. Örneğin, bir SQL açıklığı kullanılarak veritabanına SQL injection saldırısı gerçekleştirilir.</p>
+<p>Sistemin Ele Geçirilmesi aşaması sisteme sızılır ve sistem yöneticisi haklarına ulaşılır. Hedef sistem üzerinde tam kontrol sağlanmaya çalışılır.</p>
+<p>İzlerin Temizlenmesi aşaması: Sızma testinin sonunda, yapılan işlemlerin izleri temizlenir. Bu, sistem günlüğü (LOG) kayıtlarının silinmesi gibi işlemleri içerir. İzlerin temizlenmesi, gerçek bir saldırı durumunda ne tür izlerin bırakılabileceğini anlamak açısından önemlidir.</p>
+<h3>Kod İncelemesi</h3>
+<p>Kod incelemesi, yazılımın güvenlik standartlarına uygunluğunun düzenli olarak gözden geçirilmesini içerir.</p>
+<p>Bu süreçte, yazılımın kodu uzman ekipler tarafından incelenerek potansiyel güvenlik açıkları tespit edilir.</p>
+<p>Kaynak Kod Zafiyet Analizi aşaması: Kaynak kodu zayıflık analiz araçları, yazılım kaynak kodunu inceleyerek bilinen açıklık türlerine karşı örüntü eşleştirmeleri kullanarak zayıflıkları arar. Bu tür araçlar, &quot;kaynak kodu güvenlik analiz aracı&quot;, &quot;statik uygulama güvenlik testi aracı&quot; veya &quot;kod zayıflığı analiz aracı&quot; gibi isimlendirmelere sahiptir.</p>
+<p>Kaynak Kodundan Mimari, Tasarım ve İşlevlerin Çıkarılması aşaması: Bu araçlar, analize yardımcı olmak için kaynak kodundan mimari ve tasarıma ilişkin bilgileri çıkarır. Bu bilgiler, kaynak kodu kalitesi veya zayıflık analizi yapmak için temel olarak kullanılabilir.</p>
+<p>İkili Kod/Sekizli Kod Analizleri aşaması: Geleneksel virüs tarayıcıları, ikili kod veya sekizli kod içinde imza taraması yapar. Modern virüs tarayıcıları ise davranış analizi de gerçekleştirebilir.</p>
+<p>Uygulamalar Arası Akış Analizi : Bu araçlar, haberleşme arayüzlerini ve izinleri tespit ederek uygulamalar arası veri ve kontrol akışını inceleyip güvenlik politikalarını ihlal eden akışları kontrol eder.</p>
+<p>İnsan Tarafından Gözden Geçirme aşaması: Gözden geçirme genellikle kaynak kodu ile yapılır ancak makine kodu ile de gerçekleştirilebilir. İnsan incelemeleri, gereksinimlere, mimariye, tasarıma ve test bulgularına uygulanabilir.</p>
+<p>Odaklı Manuel Kontrol aşaması: Belirli soruları cevaplamak için manuel kod analizi yapılır. Genellikle 100 satırlık koddan daha azı için uygulanır.</p>
+<p>Biçimsel Yöntemler aşaması: Yazılım ve donanım sistemlerinin geliştirilmesi ve doğrulanması için matematiksel teknikler ve araçların kullanılmasını içerir.</p>
+<h3>Güvenlik Prosedürleri ve Protokoller</h3>
+<p>HTTPS (Güvenli Hiper Metin Aktarım Protokolü): HTTPS, HTTP protokolünün güvenli bir versiyonudur ve veri iletimini şifrelemek için SSL/TLS teknolojilerini kullanır. Bu protokol, kullanıcıların tarayıcıları ile web sunucuları arasındaki veri iletimini korur. HTTPS, kullanıcıların kişisel bilgilerini (örneğin kredi kartı bilgileri) kötü niyetli kullanımlara karşı koruma sağlar 14.</p>
+<p>SSL/TLS: HTTPS, SSL (Secure Socket Layer) veya TLS (Transport Layer Security) protokolleri ile birlikte çalışır. Bu protokoller, veri güvenliğini sağlamak için şifreleme ve kimlik doğrulama işlevleri sunar.</p>
+<p>FTPS (File Transfer Protocol Secure): FTPS, standart FTP protokolünün güvenli bir versiyonudur. SSL/TLS kullanarak veri iletimini şifreler ve böylece dosya transferi sırasında güvenliği artırır. FTPS, hem kontrol hem de veri bağlantıları için güvenli bir iletişim sağlar.</p>
+<p>SFTP (SSH File Transfer Protocol): SFTP, SSH (Secure Shell) protokolü üzerinden çalışan bir dosya transfer protokolüdür. SFTP, verilerin şifrelenmesini ve güvenli bir şekilde iletilmesini sağlarken, aynı zamanda dosya yönetimi işlevlerini de destekler. Bu protokol, kullanıcı kimlik doğrulaması ve veri bütünlüğü sağlamak için güçlü şifreleme yöntemleri kullanır.</p>
+<p>SCP (Secure Copy Protocol): SCP, SSH protokolü kullanarak dosyaların güvenli bir şekilde kopyalanmasını sağlar. SCP, dosyaların bir ağ üzerinden güvenli bir şekilde aktarılmasını sağlarken, aynı zamanda hızlı bir transfer yöntemi sunar. Ancak, SFTP kadar esnek değildir ve yalnızca dosya kopyalama işlemleri için kullanılır.</p>
+<h2>Yazılım Güvenliği Sağlama Süreci</h2>
+<p>Yazılım güvenliği sağlama süreci, yazılımın içereceği veya kullanacağı bilgilerin tanımlanması ve kategorize edilmesi aşamasını içerir. Bu süreç, bilgilerin hassasiyetine göre sınıflandırılmasını ve her bir kategorinin potansiyel etkilerini belirlemeyi amaçlar.</p>
+<h3>Yazılımın İçereceği veya Kullanacağı Bilgilerin</h3>
+<p>Bilgiler, hassasiyetine göre kategorize edilmelidir.Bu kategoriler genellikle üç ana düzeyde belirlenir: düşük, orta ve yüksek hassasiyet.</p>
+<p>Düşük Hassasiyet : Bu kategori altında yer alan bilgiler için güvenlik ihlali durumunda etkisi minimaldir. Örneğin, yazılım sahibinin misyonu veya itibarı üzerinde önemsiz bir etki yaratır. Bu tür bilgiler genellikle genel bilgi veya kamuya açık verilerden oluşur.</p>
+<p>Orta Hassasiyet : Orta hassasiyet kategorisindeki bilgiler, güvenlik ihlali durumunda daha belirgin bir etki yaratabilir. Bu durum, yazılım sahibinin işlevleri veya itibarında kayıplara yol açabilir. Örneğin, müşteri bilgileri veya finansal raporlar bu kategoriye girebilir.</p>
+<p>Yüksek Hassasiyet : En üst düzeydeki bu kategori, insan hayatına tehdit oluşturabilecek bilgiler içerir. Güvenlik ihlali durumunda yazılım sahibinin misyonları, işlevleri veya itibarı üzerinde onarılamaz bir etkiye yol açabilir ve önemli varlıkların kaybına neden olabilir. Örneğin, sağlık verileri veya kritik altyapı bilgileri bu kategoriye dahil edilir.</p>
+<p>Güvenlik kategorisi belirlemek, yazılımın korunması gereken bilgilerin türünü ve bu bilgilerin korunması için gerekli önlemleri belirlemek açısından kritik öneme sahiptir.</p>
+<h3>Güvenlik Gereksinimleri Geliştirilmesi</h3>
+<p>Ağ erişimi yazılımın veri iletiminde güvenli iletişim protokollerinin kullanılmasını gerektirir. Güvenli ağ erişimi sağlamak için şifreleme yöntemleri, özellikle SSL/TLS gibi protokoller kullanılmalıdır. SSL/TLS sertifikaları, internet üzerinden güvenli bağlantılar kurarak verilerin gizliliğini korur ve yetkisiz erişimleri engellemek için güvenlik duvarları ile diğer ağ güvenlik önlemleri uygulanmalıdır (AWS, 2023).</p>
+<p>Fiziksel erişim Fiziksel güvenlik önlemleri, sunucuların bulunduğu odaların kilitlenmesi, izinsiz girişlerin engellenmesi ve fiziksel ortamın izlenmesi gibi uygulamaları içerir. Bu tür önlemler, donanımın ve verilerin fiziksel olarak korunmasını sağlar.</p>
+<p>Veri yönetimi verilerin güvenli bir şekilde saklanması ve işlenmesini ifade eder.</p>
+<p>Veri erişimi ise kullanıcıların verilere nasıl ulaşabileceğini belirler. Güvenli veri yönetimi için şifreleme, veri yedekleme ve veri bütünlüğü kontrolleri gibi yöntemler kullanılmalıdır. Ayrıca, veri iletiminde güvenli iletişim protokollerinin kullanılması da önemlidir.</p>
+<p>Çevrimdışı depolama; Verilerin çevrimdışı depolanması, hassas bilgilerin internetten izole edilerek daha güvenli bir ortamda saklanmasını sağlar. Bu yöntem, siber saldırılara karşı ek bir koruma katmanı sunar ve verilerin yetkisiz erişimden korunmasına yardımcı olur.</p>
+<h2>Yazılım Güvenliği Problemlerinin Nedenleri</h2>
+<p>Yazılımdaki tüm güvenlik açıkları, yazılım içindeki güvenlik hataları veya kusurların sonucudur. Çoğu durumda, bu kusurlar iki ana nedenden kaynaklanmaktadır: uyumsuzluk veya gereksinimlerin karşılanmaması ve yazılım gereksinimlerinde bir hata veya eksiklik.</p>
+<h3>Uyumsuzluk veya Gereksinimlerin Karşılanmaması</h3>
+<p>Yazılımda uyumsuzluk nedenleri kodlama hataları gibi basit nedenler olabileceği gibi zamanlama hataları veya kullanıcı girişi doğrulama hataları gibi daha karmaşık nedenler de olabilir.</p>
+<p>Zamanlama hataları, yazılımın belirli bir zaman diliminde beklenmedik veya istenmeyen davranışlar sergilemesine neden olan durumlardır. Bu tür hatalar genellikle çoklu iş parçacığı (threading) veya asenkron işlemlerle ilgili sorunlardan kaynaklanır. Örneğin, bir uygulama aynı anda birden fazla işlem yapmaya çalıştığında, bu işlemler arasında zamanlama sorunları ortaya çıkabilir.</p>
+<p>Kullanıcı girişi doğrulama hataları kullanıcıların sisteme giriş yaparken sağladıkları bilgilerin doğrulanmasında meydana gelen sorunlardır. Bu tür hatalar, genellikle kullanıcıdan alınan verilerin yeterince kontrol edilmemesi veya yanlış işlenmesi sonucunda ortaya çıkar. Örneğin, 3D Secure gibi online ödeme sistemlerinde kullanıcı girişi doğrulama hataları sıkça karşılaşılan bir durumdur. Bu tür hatalar, kart sahibinin kimliğinin doğrulanamaması nedeniyle oluşur ve sonuç olarak işlem başarısız olabilir.</p>
+<p>3D Secure doğrulama hatalarının yaygın nedenleri arasında hatalı doğrulama bilgileri (Kullanıcıların cep telefonuna veya e-posta adresine gönderilen doğrulama kodunu yanlış girmesi) ; Kartın İnternet Alışverişlerine Kapalı Olması(Kartın internet alışverişlerine kapalı olması durumunda, 3D Secure doğrulama işlemi gerçekleştirilemez), Yetersiz Bakiye(Kartta yeterli bakiye bulunmaması durumunda işlem gerçekleştirilemez) gibi nedenler bulunabilir..</p>
+<p>Bu tür kullanıcı girişi doğrulama hataları, yazılımların güvenliğini tehlikeye atabilir ve dolandırıcılık gibi ciddi sorunlara yol açabilir. Özellikle SQL enjeksiyonu gibi saldırılar, kullanıcı girişi doğrulama hatalarının bir sonucu olarak ortaya çıkabilir.</p>
+<p>Doğrulama: Yazılımın belirli gereksinimleri karşıladığını ve beklenen sonuçları ürettiğini kontrol eder.</p>
+<p>Geçerlilik: Yazılımın doğru bir şekilde çalıştığını ve kullanıcı ihtiyaçlarını karşıladığını garanti eder.</p>
+<h3>Zamanlama ve Kullanıcı Girişi Doğrulama Hatalarının</h3>
+<p>Statik Analiz: Kodun derlenmeden önce analiz edilmesi, güvenlik açıklarını tespit etmek için kullanılır.</p>
+<p>Dinamik Analiz: Yazılım çalışırken gerçek zamanlı olarak güvenlik açıklarını tespit etmeye yönelik testlerdir.</p>
+<p>Penetrasyon Testleri(Sızma Testleri): Yazılıma dışarıdan sızma girişimleri simüle edilerek güvenlik açıklarının belirlenmesi sağlanır.</p>
+<p>&#x27;Giriş Doğrulama Testleri: Kullanıcı girişlerinin doğru bir şekilde doğrulandığını kontrol etmek için yapılan testlerdir.</p>
+<h3>Yazılım Gereksinimlerindeki Hatalar veya Eksiklikler</h3>
+<p>Yazılıma dayalı sistemlerdeki en ciddi güvenlik problemleri, yazılım mühendisliği süreçlerinden biri olan sistem gereksinimleriyle ilgili süreçlerden kaynaklanır.</p>
+<p>Örneğin, yazılım normal kullanımda tam olarak gerekli şekilde çalışabilir, ancak gereksinimler bazı sistem durumlarını doğru şekilde ele almıyor olabilir.</p>
+<p>Sistem bu problem durumuna girdiğinde, beklenmeyen ve istenmeyen davranışlar ortaya çıkabilir.</p>
+<p>Normal Kullanım Senaryosu: Bir e-ticaret uygulaması, kullanıcıların ürünleri sepete eklemesine ve satın alma işlemi gerçekleştirmesine olanak tanır. Yazılım, genel olarak bu işlevleri doğru bir şekilde yerine getirir.</p>
+<p>Gereksinim Eksikliği: Ancak, yazılımın gereksinimleri, kullanıcıların aynı anda birden fazla tarayıcı sekmesinde işlem yapabileceğini göz önünde bulundurmayabilir. Bu durumda, sistemin birden fazla oturum açma veya işlem yapma durumunu yönetme yeteneği eksik kalır.</p>
+<p>Problem Durumu: Kullanıcı, bir ürün satın almak için bir sekmede işlem yaparken başka bir sekmede de aynı ürünü sepete eklemeye çalıştığında, sistem beklenmedik bir şekilde davranabilir. Örneğin: Sepet güncellenmeyebilir.Kullanıcının önceki sepet içeriği kaybolabilir.Hatalı fiyatlandırmalar veya stok bilgileri gösterilebilir.</p>
+<p>Sonuç: Bu tür bir durum, kullanıcı deneyimini olumsuz etkileyebilir ve güvenlik açıklarına yol açabilir. Kullanıcıların kişisel bilgileri veya ödeme bilgileri yanlışlıkla başka bir oturumda açığa çıkabilir.</p>
+<h2>Yazılım Güvenliğinin Sağlaması Gereken Aşamaları</h2>
+<p>Yazılım güvenliği sağlama faaliyetlerinin iki temel türü vardır.</p>
+<p>Bazıları, bir bilgi sisteminin işlediği bilgilere uygun bir hassasiyet kategorisi atanmasını ve uygun koruma gereksinimlerinin geliştirilip karşılanmasını sağlamaya odaklanır.</p>
+<p>Diğerleri ise, yazılımın ve yazılım destek araçlarının ve verilerin kontrolü ve korunmasını sağlamaya odaklanır.</p>
+<p>Yazılım geliştirme ve/veya işletim ve bakım süreçleri için güvenlik gereksinimleri belirlenmiş olmalıdır.</p>
+<p>Her yazılım incelemesi veya denetimi, güvenlik gereksinimlerinin bir değerlendirmesini içermelidir.</p>
+<p>Mevcut yazılım için güvenliği sağlamak ve önerilen değişikliklerin istemeden güvenlik ihlalleri veya zayıflıklar oluşturmadığını garanti etmek için bir konfigürasyon yönetimi ve düzeltici eylem süreci uygulanmalıdır.</p>
+<h2>Güvenliği İnşa Etmenin Yolları</h2>
+<p>Yazılım geliştirme sürecini iyileştirmek ve daha iyi yazılımlar üretmek, daha az hata ve zayıflık içeren yazılımlar üreterek yazılım güvenliğini artırmanın yollarıdır.</p>
+<h3>Kritik Yazılım Bileşenlerinin Tanımlanması</h3>
+<p>Kritik yazılım bileşenleri, yazılımın güvenliğini doğrudan etkileyen ve güvenlik işlevlerini kontrol eden unsurlardır.</p>
+<p>Kimlik Doğrulama Modülleri: Kullanıcıların kimliğini doğrulamak için kullanılan bileşenlerdir. Güçlü şifreleme yöntemleri ve çok faktörlü kimlik doğrulama (MFA) gibi teknikler içerebilir.</p>
+<p>Yetkilendirme Modülleri: Kullanıcıların sisteme erişim haklarını belirleyen bileşenlerdir. Rol tabanlı erişim kontrolü (RBAC) gibi yöntemlerle, kullanıcıların hangi verilere erişebileceği ve hangi işlemleri gerçekleştirebileceği tanımlanır.</p>
+<p>Veri Şifreleme Bileşenleri: Hassas bilgilerin korunması için kullanılan şifreleme algoritmalarıdır. Bu bileşenler, verilerin hem depolama hem de iletim sırasında güvenliğini sağlamak için kritik öneme sahiptir.</p>
+<p>Güvenlik Duvarları ve Ağ Güvenlik Modülleri: Ağ trafiğini izleyen ve yetkisiz erişimleri engelleyen bileşenlerdir. Bu modüller, dış saldırılara karşı koruma sağlar.</p>
+<p>Günlükleme ve İzleme Modülleri: Sistemdeki etkinliklerin kaydedilmesi ve izlenmesi için kullanılan bileşenlerdir. Bu modüller, olası güvenlik ihlallerinin tespit edilmesine yardımcı olur.</p>
+<p>Hata Yönetimi ve İyileştirme Bileşenleri: Yazılımda meydana gelen hataların yönetimi ve düzeltilmesi için kullanılan bileşenlerdir. Bu modüller, yazılımın sürekli olarak güncellenmesini ve güvenliğinin artırılmasını sağlar.</p>
+<h3>Araçlar ve Teknikler</h3>
+<p>Ticari Yazılım Paketleri: Yazılım güvenliği faaliyetlerini destekleyen birçok COTS (Commercial Off-The-Shelf) yazılım paketi bulunmaktadır. Bunlar kullanılmadan önce dikkatlice değerlendirilmelidir.</p>
+<p>COTS (Commercial Off-The-Shelf) yazılımı, ticari piyasada bulunan ve belirli bir uygulama için özel olarak yapılmamış, hazır yazılım ürünlerini ifade eden bir terimdir. Bu tür yazılımlar, geniş bir kullanıcı kitlesine hitap eder ve genellikle kullanıma hazır olacak şekilde tasarlanmıştır. Örnekler arasında Microsoft Office, virüsten koruma yazılımları ve diğer standart iş uygulamaları bulunmaktadır.</p>
+<h3>Yaygın Zayıflıkların Listesi</h3>
+<p>Yazılım güvenliğini artırmanın bir yolu, yazılım güvenliğini etkileyebilecek en yaygın zayıflıkları daha iyi anlamaktır. Bu amaçla, MITRE Corporation tarafından desteklenen ve bu tür zayıflıkları tanımlamayı ve açıklamayı amaçlayan mevcut bir topluluk temelli program olan Yaygın Zayıflıklar Listesi projesi vardır.</p>
+<p>Buffer Overflows (Tampon Taşmaları):Bellek yönetimi hatalarıdır ve genellikle kötü niyetli kodların çalıştırılmasına olanak tanır.</p>
+<p>Improper Input Validation (Yanlış Girdi Doğrulama):Kullanıcıdan alınan verilerin yeterince kontrol edilmemesi durumunda ortaya çıkar. Bu zayıflık, SQL enjeksiyonu gibi saldırılara kapı aralayabilir.</p>
+<p>&#x27;Race Conditions (Zamanlama Hataları):Çoklu işlem veya iş parçacığı kullanımı sırasında ortaya çıkan hatalardır ve sistemin beklenmedik davranışlar sergilemesine neden olabilir.</p>
+<p>Cross-Site Scripting (XSS):Kullanıcıların tarayıcılarında kötü niyetli kod çalıştırılmasına neden olan bir güvenlik açığıdır.</p>
+<p>Hard-coded Passwords (Sertifika Şifreleri):Yazılım içinde sabit olarak yer alan şifreler, güvenlik risklerini artırır.</p>
+<p>Insecure Random Numbers (Güvensiz Rastgele Sayılar):Güvenlik uygulamalarında kullanılan rastgele sayıların tahmin edilebilir olması, saldırganların bu sayıları kullanarak sisteme sızmasına neden olabilir.</p>
+<p>Güvenlik mimarisi/tasarım analizi, yazılım tasarımının güvenlik gereksinimlerini doğru bir şekilde uygulayıp uygulamadığını doğrular. Genel olarak, güvenlik mimarisi/tasarım analizi için dört temel teknik kullanılmaktadır.</p>
+<p>Mantık analizi, yazılım tasarımının denklemler, algoritmalar ve kontrol mantığı&#x27;nı değerlendirir.</p>
+<p>Veri analizi, yazılım bileşeninin tasarımında kullanılan her veri öğesinin tanımını ve amaçlanan kullanımını değerlendirir. Kesintilerin kullanımı ve bunların veri üzerindeki etkisi özel dikkat gerektirir; bu, kritik verilerin diğer rutinler tarafından değiştirilmediğinden emin olmaktır.</p>
+<p>Prosedür analizi, bir bileşenin dışa bağımlı olan veya başka bir dış bileşene erişen belirli tüm çağrıların kontrol edilmesi için tasarlanmış bir süreçtir.</p>
+<p>Genel bilgi analizi, bileşenlerin hangi bilgi öğelerine eriştiğini ve dış kaynaklarla (veri akışları, protokoller vb.) olan etkileşimlerini değerlendirir.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Güvenli Kabuk Üzerine: Kullanımı, Mimarisi ve Tanımlama</title>
       <link>https://tr.wikipedia.org/wiki/G%C3%BCvenli_Kabuk</link>
