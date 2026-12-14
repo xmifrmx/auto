@@ -68,8 +68,8 @@ class Base(unittest.TestCase):
 class TestConfig(unittest.TestCase):
     def test_categories_and_slugs(self):
         slugs = [c["slug"] for c in config.CATEGORIES]
-        self.assertEqual(len(slugs), 21)          # 13 genel + 7 teknoloji + Tarihte Bugün
-        self.assertEqual(len(set(slugs)), 21)
+        self.assertEqual(len(slugs), 22)          # 13 genel + 7 teknoloji + Tarihte Bugün + Avcılık
+        self.assertEqual(len(set(slugs)), 22)
         for forbidden in ("nostalji", "tumu"):
             self.assertNotIn(forbidden, slugs)
         self.assertIn("teknoloji-ve-uygulamali-bilimler", slugs)
@@ -86,7 +86,7 @@ class TestConfig(unittest.TestCase):
 
     def test_all_categories_share_same_settings(self):
         regular = [c for c in config.CATEGORIES if not c["today"]]
-        self.assertEqual(len(regular), 20)
+        self.assertEqual(len(regular), 21)
         for key in ("per_run", "feed_max", "seo_title", "age_hours"):
             self.assertEqual(len({repr(c[key]) for c in regular}), 1, key)
         self.assertEqual((regular[0]["per_run"], regular[0]["feed_max"]), (2, 10))
