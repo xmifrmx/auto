@@ -98,8 +98,11 @@ class Run:
         pattern, total, lead, *rest = req
         lead_pattern = rest[0] if rest and rest[0] else pattern
         reject = rest[1] if len(rest) > 1 else None
+        lead_reject = rest[2] if len(rest) > 2 else None
         text, title = article.tr_lower(src["text"]), article.tr_lower(src.get("title", ""))
         if reject and reject.search(title):
+            return False
+        if lead_reject and lead_reject.search(text[:lead]):
             return False
         return len(pattern.findall(text)) >= total and bool(lead_pattern.search(text[:lead]))
 
