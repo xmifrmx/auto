@@ -25,7 +25,7 @@ def find_candidates(cat, rng=None, per_seed=20):
     out, seen = [], set()
     for seed in rng.sample(cat["seeds"], k=min(3, len(cat["seeds"]))):
         data = _api({"action": "query", "list": "search", "srsearch": seed, "srnamespace": 0,
-                     "srlimit": per_seed, "sroffset": rng.randint(0, 60), "srprop": "wordcount"})
+                     "srlimit": per_seed, "sroffset": rng.randint(0, cat.get("offset_max", 60)), "srprop": "wordcount"})
         for hit in data.get("query", {}).get("search", []):
             pid, title = hit.get("pageid"), hit.get("title", "")
             if pid in seen or hit.get("wordcount", 0) < min_words or _BAD_TITLE.search(title):

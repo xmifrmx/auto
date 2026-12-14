@@ -89,10 +89,27 @@ class Run:
                         return src
         return None
 
+    @staticmethod
+    def relevant(cat, src):
+        """Yalnızca 'require' tanımlı kategorilerde (Avcılık) konu dışı maddeleri eler; diğerleri etkilenmez."""
+        req = cat.get("require")
+        if not req:
+            return True
+        pattern, total, lead, *rest = req
+        lead_pattern = rest[0] if rest and rest[0] else pattern
+        reject = rest[1] if len(rest) > 1 else None
+        text, title = article.tr_lower(src["text"]), article.tr_lower(src.get("title", ""))
+        if reject and reject.search(title):
+            return False
+        return len(pattern.findall(text)) >= total and bool(lead_pattern.search(text[:lead]))
+
     def pick_regular(self, cat):
         for cand in self.wiki.find_candidates(cat, self.rng)[:8]:
             if self.claim(cand["pageid"]):
                 src = self.wiki.fetch_source(cand["pageid"], cat["person"])
+                if src and not self.relevant(cat, src):
+                    log(f"[{cat['slug']}] '{src['title']}' konu dışı; atlandı")
+                    continue
                 if src:
                     return src
         return None

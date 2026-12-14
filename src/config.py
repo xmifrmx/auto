@@ -47,15 +47,22 @@ def site_url() -> str:
 
 
 def _cat(name, desc, seeds, style, person=False, per_run=2, feed_max=10, seo_title=True, today=False, age_hours=None,
-         slug=None):
+         slug=None, require=None, offset_max=60):
     return {"name": name, "slug": slug or slugify(name), "desc": desc, "seeds": seeds, "style": style,
             "person": person, "per_run": per_run, "feed_max": feed_max, "seo_title": seo_title,
-            "today": today, "age_hours": age_hours}
+            "today": today, "age_hours": age_hours, "require": require, "offset_max": offset_max}
 
 
 def _tech(name, desc, seeds, style, slug=None):
     """Teknoloji kategorisi: varsayılan ayarlarla (çalışma başına 2 makale, akışta en çok 10 öğe) aynıdır."""
     return _cat(name, desc, seeds, style, slug=slug)
+
+
+# Avcılık kategorisi için ilgi süzgeci (yalnızca av sporları, balık avı, av tüfekleri, av tarihi, Türkiye'de av, av ekipmanı):
+# madde metninde bu sözcükler en az 12 kez geçmeli ve girişte (ilk 600 karakter) bulunmalı; genel "balıkçı", "yaban hayatı" vb. sayılmaz.
+AVCILIK_ILGI = re.compile(
+    r"\b(?:av|avı|avın|avda|avdan|ava|avlar\w*|avcı\w*|avlan\w*|avla\w*|olta\w*|balık avı\w*|"
+    r"av tüfe\w*|av sahas\w*|deniz balıkçılığ\w*)\b", re.I)
 
 
 CATEGORIES = [
@@ -162,14 +169,126 @@ CATEGORIES = [
          "Olayı nedenleri, akışı ve sonuçlarıyla kronolojik anlat; bugünün tarihini girişte an, yorumları olgulardan ayır.",
          per_run=3, feed_max=10, seo_title=True, today=True, age_hours=24),
     # ---- Avcılık (mevcut kategorilere dokunmadan eklenmiştir): /makale/avcilik/rss.xml, diğerleriyle aynı işleyiş ----
-    _cat("Avcılık", "Av sporları, balık avı, av tüfekleri, av hayvanları, av belgeleri ve avcılık tarihi üzerine makaleler.",
-         ["avcılık", "av sporları", "balık avı", "olta balıkçılığı", "av tüfeği", "av hayvanı", "avcılık tarihi",
-          "av belgesi ve ruhsatı", "av köpeği", "doğancılık", "kuş avı", "yaban hayatı yönetimi", "av teknikleri",
-          "av ekipmanları"],
-         "Avcılığı tarihsel ve kültürel bağlamıyla, yasal belgeler ve etik kurallar çerçevesinde, doğa koruma "
-         "ilkelerini gözeterek anlat; teknik ayrıntıları bilgilendirici düzeyde tut.",
-         slug="avcilik"),
+    # Konu dışı madde gelmesin diye yalnızca bu kategori için "require" (ilgi süzgeci) ve dar arama aralığı kullanılır.
+    _cat("Avcılık", "Av sporları, deniz balık avı, av tüfekleri, av tarihi, Türkiye'de av keşfi ve av için gerekli ekipmanlar.",
+         ["av sporları", "avcılık sporu", "deniz balık avı", "olta ile balık avı", "deniz balıkçılığı", "av tüfeği",
+          "pompalı tüfek", "çifte av tüfeği", "avcılık tarihi", "tarih öncesi avcılık", "Türkiye'de avcılık",
+          "av turizmi", "av ekipmanları", "av malzemeleri"],
+         "Yalnızca avcılıkla ilgili anlat: av sporları, deniz balık avı, av tüfekleri, av tarihi, Türkiye'de av ve "
+         "av ekipmanları; tarihsel ve kültürel bağlamı, yasal kuralları ve etik ilkeleri gözet, konudan sapma.",
+         slug="avcilik", require=(AVCILIK_ILGI, 12, 600), offset_max=20),
 ]
+
+
+# ---------------------------------------------------------------------------
+# Konu süzgeci (tüm Vikipedi kategorileri; "Tarihte Bugün" hariç): Vikipedi araması bazen alakasız madde getirir.
+# Madde metninde kategoriyle ilgili sözcükler yeterince geçmeli ve girişte (ilk N karakter) bulunmalı; aksi halde atlanır.
+# Sözcüklerde sonu "$" olanlar tam sözcük (kısa/yanıltıcı kökler), diğerleri kök olarak aranır. Metin küçük harfe çevrilir.
+# ---------------------------------------------------------------------------
+_SUF = r"(?:lar|ler|ın|in|un|ün|ı|i|u|ü|da|de|ta|te|dan|den|tan|ten|nın|nin|ya|ye|a|e)?"
+
+
+def _rx(*words):
+    parts = [(re.escape(w[:-1]) + _SUF + r"\b") if w.endswith("$") else (re.escape(w) + r"\w*") for w in words]
+    return re.compile(r"\b(?:" + "|".join(parts) + ")")
+
+
+_BIO_LEAD = re.compile(r"\bd\.\s|\bö\.\s|\bdoğ|\böl|\bmö\b|\bms\b|\d{3,4}\s*[–—-]\s*\d{0,4}")
+_BIO_WORDS = _rx("doğ", "öl", "hayat", "yaşam", "eğitim", "evlen", "çocuk", "kariyer", "eser", "kitap", "çalışma",
+                 "genç", "aile", "yaşa", "ölüm", "babası", "annesi", "kurdu", "yazdı", "ünlü", "dönem")
+_BIO_REJECT = re.compile(r"(savaşı|savaşları|antlaşması|imparatorluğu|krallığı|devleti|şehri|kenti|ilçesi|tarihi|"
+                         r"üniversite|cumhuriyeti|hanedanı|ordusu|dünyası|istanbul|konstantinopolis)")
+
+_TECH_LEAD = 800
+REQUIRE_SPECS = {
+    "bilim-ve-doga": (_rx("fizik", "kimya", "biyolo", "astronom", "gezegen", "evrim", "ekolo", "ekosistem", "jeolo",
+                          "meteoroloji", "iklim", "element", "molekül", "atom", "hücre", "bitki", "hayvan", "canlı",
+                          "yıldız", "galaksi", "uydu", "deprem", "volkan", "atmosfer", "kütle", "organizma", "enerji",
+                          "doğa", "bilim"), 12, 800, None, None),
+    "cografya-ve-yerler": (_rx("şehir", "nehir", "ırmak", "boğaz", "yarımada", "ilçe", "nüfus", "iklim", "kıyı",
+                               "coğraf", "yüzölçüm", "rakım", "başkent", "belediye", "harita", "milli park", "vadi",
+                               "deniz", "ülke", "köy", "kent", "dağ$", "göl$", "ada$", "ova$"), 12, 700, None, None),
+    "din-ve-inanc": (_rx("dinî", "dini", "dinler", "dinsel", "inanç", "tanrı", "kutsal", "ibadet", "mezhep", "peygamber",
+                         "ritüel", "tapınak", "kilise", "cami", "mitoloji", "tasavvuf", "ruhban", "rahip", "kurban",
+                         "vahiy", "hristiyan", "islam", "yahudi", "budi", "hindu", "şaman", "cennet", "azize", "mabet",
+                         "ahit", "mistik"), 10, 800, None, None),
+    "felsefe-ve-dusunce": (_rx("felsef", "filozof", "düşünür", "etik$", "epistemoloji", "metafizik", "varoluş", "ontolo",
+                               "ahlak", "rasyonal", "empiriz", "ampiriz", "stoa", "mantık", "ütopya", "estetik",
+                               "idealiz", "materyaliz", "bilinç", "hakikat", "düşünce"), 10, 800, None, None),
+    "insan-ve-toplum": (_rx("sosyolo", "antropolo", "toplum", "kültür", "göçmen", "kentleş", "aile", "eğitim",
+                            "ekonomi", "hukuk", "demografi", "psikolo", "davranış", "sosyal", "gelenek", "dil bilim",
+                            "nüfus", "sınıf$"), 12, 800, None, None),
+    "kultur-ve-sanat": (_rx("sanat", "ressam", "resim", "heykel", "sinema", "film", "edebiyat", "roman", "şiir", "müzik",
+                            "besteci", "mimari", "mimar", "tiyatro", "opera", "fotoğraf", "festival", "eser", "kültür",
+                            "tasarım", "sergi", "galeri", "yönetmen", "oyuncu", "yazar", "şair"), 12, 800, None, None),
+    "matematik-ve-mantik": (_rx("matematik", "teorem", "ispat", "geometri", "cebir", "olasılık", "sayı", "küme",
+                                "mantık", "istatistik", "analiz", "fonksiyon", "denklem", "algoritma", "topoloji",
+                                "sonsuz", "kombinatorik", "aksiyom", "önerme", "hesaplama", "formül", "matris",
+                                "vektör"), 12, 800, None, None),
+    "saglik-ve-tip": (_rx("hastalık", "tedavi", "tıp", "tıbbi", "hasta", "semptom", "belirti", "aşı", "bağışıklık",
+                          "enfeksiyon", "virüs", "bakteri", "ilaç", "cerrah", "doktor", "hekim", "vitamin", "beslenme",
+                          "organ", "anatomi", "sağlık", "tanı$", "klinik", "kanser", "salgın", "psikiyat", "ameliyat"),
+                      12, 800, None, None),
+    "spor-ve-oyunlar": (_rx("spor", "futbol", "basketbol", "oyun", "maç", "takım", "turnuva", "şampiyon", "lig$",
+                            "olimpiyat", "antrenör", "satranç", "kupa", "skor", "hakem", "atlet", "yarış", "müsabaka"),
+                        12, 800, None, None),
+    "tarih-ve-olaylar": (_rx("savaş", "antlaşma", "devrim", "imparatorluk", "krallık", "isyan", "dönem", "tarih", "sultan",
+                             "hanedan", "cumhuriyet", "işgal", "medeniyet", "padişah", "ordu", "askeri", "siyasi",
+                             "sefer", "kuşatma", "fetih", "yüzyıl", "mö$", "ms$"), 12, 800, None, None),
+    "teknoloji-ve-uygulamali-bilimler": (_rx("teknoloji", "mühendis", "bilgisayar", "enerji", "makine", "sistem",
+                                             "yazılım", "donanım", "cihaz", "elektrik", "elektronik", "otomobil", "uçak",
+                                             "havacılık", "uzay", "robot", "internet", "yarı iletken", "malzeme",
+                                             "üretim", "icat", "patent", "motor", "telekomünikasyon", "santral"),
+                                         12, 800, None, None),
+    "yasam-ve-biyografi": (_BIO_WORDS, 8, 400, _BIO_LEAD, _BIO_REJECT),
+    "biografiler": (_BIO_WORDS, 8, 400, _BIO_LEAD, _BIO_REJECT),
+    "teknoloji-rehberi": (_rx("teknoloji", "dijital", "akıllı", "telefon", "cihaz", "bulut", "nesnelerin interneti", "5g",
+                              "elektrikli", "sanal gerçeklik", "artırılmış", "blok zincir", "kuantum", "giyilebilir",
+                              "şirket", "uygulama", "platform", "yazılım", "donanım", "internet", "bilgisayar"),
+                          12, 800, _rx("teknoloji", "dijital", "akıllı", "telefon", "cihaz", "bulut", "internet", "5g",
+                                       "elektrikli", "sanal gerçeklik", "artırılmış", "blok zincir", "kuantum",
+                                       "giyilebilir", "bilgisayar", "yazılım", "donanım"), None),
+    "yapay-zeka": (_rx("yapay zek", "makine öğren", "derin öğren", "sinir ağ", "dil model", "algoritma", "veri", "model",
+                       "öğrenme", "bilgisayarla görme", "doğal dil", "chatgpt", "gpt", "robot", "otomasyon", "tahmin",
+                       "sınıflandır", "nöron", "openai"),
+                   12, 800, _rx("yapay zek", "makine öğren", "derin öğren", "sinir ağ", "dil model", "doğal dil",
+                                "bilgisayarla görme", "öğrenme", "chatgpt", "gpt", "yapay sinir"), None),
+    "sosyal-medya": (_rx("sosyal medya", "sosyal ağ", "instagram", "tiktok", "youtube", "facebook", "twitter", "telegram",
+                         "whatsapp", "linkedin", "reddit", "discord", "snapchat", "kullanıcı", "paylaşım", "platform",
+                         "içerik üretici", "influencer", "takipçi", "abone", "hesap", "mesajlaş", "video"),
+                     12, 700, _rx("sosyal medya", "sosyal ağ", "instagram", "tiktok", "youtube", "facebook", "twitter",
+                                  "telegram", "whatsapp", "linkedin", "reddit", "discord", "snapchat", "x$",
+                                  "içerik üretici", "influencer", "mesajlaşma", "platform"), None),
+    "siber-guvenlik": (_rx("güvenlik", "siber", "saldırı", "şifre", "kötü amaçlı", "virüs", "fidye", "kimlik avı",
+                           "zafiyet", "hacker", "korsan", "veri ihlali", "sızma", "botnet", "kimlik doğrulama",
+                           "kriptograf", "vpn", "antivirüs", "parola", "bilgisayar ağ"),
+                       12, 800, _rx("güvenlik", "siber", "saldırı", "şifrele", "kriptograf", "kötü amaçlı", "botnet",
+                                    "virüs", "kimlik doğrulama", "kimlik avı", "vpn", "hacker", "korsan", "e-posta"),
+                       None),
+    "yazilim-ve-programlama": (_rx("yazılım", "programla", "kod$", "algoritma", "derleyici", "açık kaynak",
+                                   "işletim sistemi", "veri tabanı", "python", "javascript", "linux", "api$", "sürüm",
+                                   "geliştirici", "fonksiyon", "değişken", "kütüphane", "framework", "hata ayıkla"),
+                              12, 800, _rx("yazılım", "programla", "kod$", "derleyici", "işletim sistemi", "veri tabanı",
+                                           "linux", "python", "javascript", "açık kaynak", "dosya sistemi", "protokol",
+                                           "dil$"), None),
+    "donanim-ve-mobil": (_rx("donanım", "işlemci", "bellek", "mikroişlemci", "anakart", "ekran", "mobil", "telefon",
+                             "tablet", "pil$", "batarya", "depolama", "disk", "çip$", "devre", "bilgisayar", "kablosuz",
+                             "android", "ios$", "akıllı saat", "bayt", "mimari"),
+                         12, 800, _rx("donanım", "işlemci", "bellek", "anakart", "ekran", "telefon", "tablet", "pil$",
+                                      "depolama", "disk", "çip$", "bilgisayar", "cihaz", "bayt", "mimari", "android",
+                                      "ios$"), None),
+    "internet-ve-web": (_rx("internet", "web", "tarayıcı", "arama motoru", "e-ticaret", "bulut", "alan adı", "site$",
+                            "e-posta", "protokol", "sunucu", "bağlantı", "dns$", "http", "çevrimiçi", "çevrim içi",
+                            "bant genişliği", "hizmet", "dijital"),
+                        12, 800, _rx("internet", "web", "tarayıcı", "arama motoru", "e-ticaret", "bulut", "alan adı",
+                                     "e-posta", "protokol", "çevrimiçi", "çevrim içi", "akış hizmet", "dijital",
+                                     "sunucu", "vpn", "ipv"), None),
+}
+
+
+for _c in CATEGORIES:   # Avcılık kendi süzgecini taşır; "Tarihte Bugün" günün olayına bağlı olduğundan süzülmez
+    if not _c.get("require") and _c["slug"] in REQUIRE_SPECS:
+        _c["require"] = REQUIRE_SPECS[_c["slug"]]
 
 
 # ---------------------------------------------------------------------------
