@@ -1,4 +1,4 @@
-"""Sabit ayarlar ve kategori tanımları: 13 genel + 7 teknoloji + Tarihte Bugün (toplam 21); hepsinde Yoast başlık/açıklama sınırları geçerli."""
+"""Sabit ayarlar ve kategori tanımları: 13 genel + 7 teknoloji + Tarihte Bugün + Avcılık (toplam 22); hepsinde Yoast başlık/açıklama sınırları geçerli."""
 import os
 import re
 from datetime import timedelta, timezone
@@ -161,6 +161,14 @@ CATEGORIES = [
          ["savaş", "devrim", "antlaşma", "imparatorluk", "keşif", "isyan", "Osmanlı", "arkeoloji", "krallık", "tarihî olay"],
          "Olayı nedenleri, akışı ve sonuçlarıyla kronolojik anlat; bugünün tarihini girişte an, yorumları olgulardan ayır.",
          per_run=3, feed_max=10, seo_title=True, today=True, age_hours=24),
+    # ---- Avcılık (mevcut kategorilere dokunmadan eklenmiştir): /makale/avcilik/rss.xml, diğerleriyle aynı işleyiş ----
+    _cat("Avcılık", "Av sporları, balık avı, av tüfekleri, av hayvanları, av belgeleri ve avcılık tarihi üzerine makaleler.",
+         ["avcılık", "av sporları", "balık avı", "olta balıkçılığı", "av tüfeği", "av hayvanı", "avcılık tarihi",
+          "av belgesi ve ruhsatı", "av köpeği", "doğancılık", "kuş avı", "yaban hayatı yönetimi", "av teknikleri",
+          "av ekipmanları"],
+         "Avcılığı tarihsel ve kültürel bağlamıyla, yasal belgeler ve etik kurallar çerçevesinde, doğa koruma "
+         "ilkelerini gözeterek anlat; teknik ayrıntıları bilgilendirici düzeyde tut.",
+         slug="avcilik"),
 ]
 
 
