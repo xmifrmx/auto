@@ -120,6 +120,25 @@ class TestConfig(unittest.TestCase):
         self.assertFalse(Run.relevant(c, tarim))   # başlıkta avcılık sözcüğü yok
         self.assertFalse(Run.relevant(c, off))
 
+    def test_avcilik_uses_only_pinned_candidates(self):
+        from src import wiki
+        c = next(c for c in config.CATEGORIES if c["slug"] == "avcilik")
+        self.assertTrue(c["pinned"]["titles"] and c["pinned"]["categories"])
+        calls = []
+
+        def fake_api(params):
+            calls.append(params)
+            if "titles" in params:
+                return {"query": {"pages": [{"pageid": 1, "title": "Avcılık"}, {"title": "Yok", "missing": True}]}}
+            return {"query": {"categorymembers": [{"pageid": 2, "title": "Av tüfeği"}, {"pageid": 1, "title": "Avcılık"}]}}
+
+        with mock.patch.object(wiki, "_api", fake_api):
+            got = wiki.find_candidates(c, random.Random(1))
+        self.assertEqual(sorted(x["pageid"] for x in got), [1, 2])      # yinelenen ve eksik madde yok
+        self.assertTrue(all("srsearch" not in p for p in calls))          # serbest arama hiç yapılmadı
+        other = next(x for x in config.CATEGORIES if x["slug"] == "bilim-ve-doga")
+        self.assertIsNone(other["pinned"])
+
     def test_topic_filter_covers_all_but_tarihte_bugun_and_rejects_drift(self):
         from src.pipeline import Run
         by = {c["slug"]: c for c in config.CATEGORIES}
