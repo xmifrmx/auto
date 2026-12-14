@@ -112,10 +112,12 @@ class TestConfig(unittest.TestCase):
     def test_avcilik_relevance_filter(self):
         c = next(c for c in config.CATEGORIES if c["slug"] == "avcilik")
         self.assertIsNotNone(c["require"])
-        hunt = {"text": "Avcılık, insanın en eski geçim yollarından biridir. " + "Av tüfeği ile av sezonunda avcılar ava çıkar. " * 6}
-        off = {"text": "Yellowstone Gölü, Wyoming'de bir göldür. " * 30 + "Balık avı yapılır."}
+        hunt = {"title": "Avcılık", "text": "Avcılık, insanın en eski geçim yollarından biridir. " + "Av tüfeği ile av sezonunda avcılar ava çıkar. " * 6}
+        off = {"title": "Yellowstone Gölü", "text": "Yellowstone Gölü, Wyoming'de bir göldür. " * 30 + "Balık avı yapılır."}
+        tarim = {"title": "Tarım devrimi", "text": "Tarım devrimi, avcı toplayıcı yaşamdan geçiştir. " + "avcılık av tüfeği av sezonu " * 20}
         from src.pipeline import Run
         self.assertTrue(Run.relevant(c, hunt))
+        self.assertFalse(Run.relevant(c, tarim))   # başlıkta avcılık sözcüğü yok
         self.assertFalse(Run.relevant(c, off))
 
     def test_topic_filter_covers_all_but_tarihte_bugun_and_rejects_drift(self):
