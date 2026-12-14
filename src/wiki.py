@@ -18,9 +18,35 @@ def _api(params):
     return http.get_json(API, {**params, "format": "json", "formatversion": "2"})
 
 
+def _pinned_candidates(pinned, rng):
+    """Yalnızca belirlenmiş madde adlarından ve Vikipedi kategorilerinden aday üretir (serbest arama yok)."""
+    out, seen = [], set()
+
+    def add(pid, title):
+        if pid and pid not in seen and not _BAD_TITLE.search(title or ""):
+            seen.add(pid)
+            out.append({"pageid": pid, "title": title})
+
+    titles = list(pinned.get("titles", []))
+    for i in range(0, len(titles), 20):
+        data = _api({"action": "query", "titles": "|".join(titles[i:i + 20]), "redirects": 1})
+        for p in data.get("query", {}).get("pages", []):
+            if not p.get("missing") and not p.get("invalid"):
+                add(p.get("pageid"), p.get("title", ""))
+    for name in pinned.get("categories", []):
+        data = _api({"action": "query", "list": "categorymembers", "cmtitle": "Kategori:" + name,
+                     "cmnamespace": 0, "cmtype": "page", "cmlimit": 100})
+        for m in data.get("query", {}).get("categorymembers", []):
+            add(m.get("pageid"), m.get("title", ""))
+    rng.shuffle(out)
+    return out
+
+
 def find_candidates(cat, rng=None, per_seed=20):
     """Kategorinin tohum sözcüklerinden 3'ünü rastgele aratır; uygun büyüklükteki maddeleri döndürür."""
     rng = rng or random
+    if cat.get("pinned"):   # Avcılık: serbest arama yerine yalnızca belirlenmiş madde ve kategoriler
+        return _pinned_candidates(cat["pinned"], rng)
     min_words = 1500 if cat["person"] else 2000
     out, seen = [], set()
     for seed in rng.sample(cat["seeds"], k=min(3, len(cat["seeds"]))):

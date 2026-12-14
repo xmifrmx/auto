@@ -47,10 +47,10 @@ def site_url() -> str:
 
 
 def _cat(name, desc, seeds, style, person=False, per_run=2, feed_max=10, seo_title=True, today=False, age_hours=None,
-         slug=None, require=None, offset_max=60):
+         slug=None, require=None, offset_max=60, pinned=None):
     return {"name": name, "slug": slug or slugify(name), "desc": desc, "seeds": seeds, "style": style,
             "person": person, "per_run": per_run, "feed_max": feed_max, "seo_title": seo_title,
-            "today": today, "age_hours": age_hours, "require": require, "offset_max": offset_max}
+            "today": today, "age_hours": age_hours, "require": require, "offset_max": offset_max, "pinned": pinned}
 
 
 def _tech(name, desc, seeds, style, slug=None):
@@ -176,7 +176,16 @@ CATEGORIES = [
           "av turizmi", "av ekipmanları", "av malzemeleri"],
          "Yalnızca avcılıkla ilgili anlat: av sporları, deniz balık avı, av tüfekleri, av tarihi, Türkiye'de av ve "
          "av ekipmanları; tarihsel ve kültürel bağlamı, yasal kuralları ve etik ilkeleri gözet, konudan sapma.",
-         slug="avcilik", require=(AVCILIK_ILGI, 12, 600), offset_max=20),
+         slug="avcilik", require=(AVCILIK_ILGI, 12, 600), offset_max=20,
+         # KESİN KURAL: Avcılık'ta serbest Vikipedi araması yoktur; adaylar yalnızca bu madde adlarından ve kategorilerden gelir.
+         pinned={"titles": ["Avcılık", "Av", "Balık avı", "Olta balıkçılığı", "Olta", "Balıkçılık", "Av tüfeği",
+                            "Pompalı tüfek", "Çifte tüfek", "Av köpeği", "Doğancılık", "Av turizmi", "Av sezonu",
+                            "Av ruhsatı", "Trap (spor)", "Skeet", "Atıcılık", "Okçuluk", "Tuzak", "Spor avcılığı",
+                            "Yaban hayatı yönetimi", "Kuş avı", "Balık tutma", "Zıpkınla balık avı", "Dalış avcılığı",
+                            "Ateşli silah", "Avcılık tarihi", "Av silahı"],
+                 "categories": ["Avcılık", "Balık avı", "Balıkçılık", "Av tüfekleri", "Av silahları", "Olta",
+                                "Avcılık ekipmanları", "Avcılık tarihi", "Türkiye'de avcılık", "Av sporları",
+                                "Av hayvanları", "Av köpekleri", "Doğancılık"]}),
 ]
 
 
