@@ -60,9 +60,15 @@ class Base(unittest.TestCase):
     def setUp(self):
         self._min = config.MIN_WORDS
         config.MIN_WORDS = 60
+        # Sahte maddeler avcılıkla ilgili değildir: Avcılık ilgi süzgeci yalnızca kendi testinde açıktır.
+        self._req = [(c, c.get("require")) for c in config.CATEGORIES]
+        for c in config.CATEGORIES:
+            c["require"] = None
 
     def tearDown(self):
         config.MIN_WORDS = self._min
+        for c, r in self._req:
+            c["require"] = r
 
 
 class TestConfig(unittest.TestCase):
@@ -102,6 +108,30 @@ class TestConfig(unittest.TestCase):
             self.assertGreaterEqual(len(c["seeds"]), 10)
         self.assertEqual((config.SEO_TITLE_MIN, config.SEO_TITLE_MAX, config.SEO_TITLE_TARGET), (50, 60, 55))
         self.assertTrue(all(c["seo_title"] for c in config.CATEGORIES))  # Yoast sınırları tüm kategorilerde geçerli
+
+    def test_avcilik_relevance_filter(self):
+        c = next(c for c in config.CATEGORIES if c["slug"] == "avcilik")
+        self.assertIsNotNone(c["require"])
+        hunt = {"text": "Avcılık, insanın en eski geçim yollarından biridir. " + "Av tüfeği ile av sezonunda avcılar ava çıkar. " * 6}
+        off = {"text": "Yellowstone Gölü, Wyoming'de bir göldür. " * 30 + "Balık avı yapılır."}
+        from src.pipeline import Run
+        self.assertTrue(Run.relevant(c, hunt))
+        self.assertFalse(Run.relevant(c, off))
+
+    def test_topic_filter_covers_all_but_tarihte_bugun_and_rejects_drift(self):
+        from src.pipeline import Run
+        by = {c["slug"]: c for c in config.CATEGORIES}
+        self.assertEqual([s for s, c in by.items() if not c["require"]], ["tarihte-bugun"])
+        med = {"title": "Langerhans hücreli histiyositoz", "text": "Langerhans hücreli histiyositoz, hastalık ve tedavi konusudur. " * 20}
+        self.assertFalse(Run.relevant(by["siber-guvenlik"], med))
+        self.assertTrue(Run.relevant(by["saglik-ve-tip"], med))
+        sec = {"title": "Botnet", "text": "Botnet, siber saldırı ve güvenlik konusudur; kötü amaçlı yazılım bilgisayar ağını ele geçirir. " * 8}
+        self.assertTrue(Run.relevant(by["siber-guvenlik"], sec))
+        self.assertFalse(Run.relevant(by["sosyal-medya"], sec))
+        war = {"title": "Osmanlı-Bizans Savaşı", "text": "Osmanlı-Bizans Savaşı (1299-1453), doğum ve ölüm hayat çocuk eser kitap genç aile. " * 10}
+        self.assertFalse(Run.relevant(by["biografiler"], war))   # kişi olmayan madde (savaş) biyografiye girmez
+        man = {"title": "Max Born", "text": "Max Born (d. 11 Aralık 1882 - ö. 5 Ocak 1970), fizikçi. Hayatı, eğitimi, çocukları ve eserleri. " * 10}
+        self.assertTrue(Run.relevant(by["biografiler"], man))
 
     def test_tarihte_bugun_category(self):
         c = next(c for c in config.CATEGORIES if c["slug"] == "tarihte-bugun")
@@ -689,6 +719,9 @@ class TestOffline(unittest.TestCase):
             def fetch_source(self, pid, person=False):
                 return dict(TestOffline().src(), pageid=pid, title=f"{VOC[pid % len(VOC)]} {VOC[pid // len(VOC) % len(VOC)]} {VOC[pid // len(VOC) ** 2 % len(VOC)]} {pid}", url=f"https://tr.wikipedia.org/?curid={pid}")
 
+        for c in config.CATEGORIES:   # sahte maddeler avcılıkla ilgili değil: Avcılık ilgi süzgeci bu testte kapalı
+            self.addCleanup(c.__setitem__, "require", c.get("require"))
+            c["require"] = None
         with tempfile.TemporaryDirectory() as tmp:
             run = Run(offline.OfflinePool(), now=TestPipeline.NOW, site=TestPipeline.SITE, load_previous=lambda c: [],
                       wiki_api=W(), rng=random.Random(3), writer=offline.compose)
