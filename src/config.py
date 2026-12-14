@@ -226,7 +226,8 @@ REQUIRE_SPECS = {
                             "nüfus", "sınıf$"), 12, 450, None, None),
     "kultur-ve-sanat": (_rx("sanat", "ressam", "resim", "heykel", "sinema", "film", "edebiyat", "roman", "şiir", "müzik",
                             "besteci", "mimari", "mimar", "tiyatro", "opera", "fotoğraf", "festival", "eser", "kültür",
-                            "tasarım", "sergi", "galeri", "yönetmen", "oyuncu", "yazar", "şair"), 12, 450, None, None),
+                            "tasarım", "sergi", "galeri", "yönetmen", "oyuncu", "yazar", "şair"), 12, 450, None, None,
+                        re.compile(r"(güreşçi|futbolcu|basketbolcu|voleybolcu|siyasetçi|politikacı|profesyonel güreş)")),
     "matematik-ve-mantik": (_rx("matematik", "teorem", "ispat", "geometri", "cebir", "olasılık", "sayı", "küme",
                                 "mantık", "istatistik", "analiz", "fonksiyon", "denklem", "algoritma", "topoloji",
                                 "sonsuz", "kombinatorik", "aksiyom", "önerme", "hesaplama", "formül", "matris",
@@ -292,9 +293,20 @@ REQUIRE_SPECS = {
 }
 
 
+# Avcılık: yalnızca av sporları, balık avı, av tüfekleri, av tarihi, Türkiye'de av, av ekipmanı. Başlıkta avcılık sözcüğü,
+# girişte (ilk 450 karakter) kesin avcılık ifadeleri bulunmalı; halk/film/oyun/böcek gibi maddeler reddedilir.
+_AV_TITLE = re.compile(r"\b(?:av|avı|avcı\w*|avlan\w*|tüfek\w*|olta\w*|balık avı\w*|balıkçılık\w*|balıkçı|tuzak\w*|"
+                       r"doğancılık|atış\w*|tabanca\w*|trap|skeet|keklik\w*|ruhsat\w*|silah\w*)")
+_AV_LEAD = _rx("avcılık", "av tüfe", "balık avı", "olta", "avlanma", "av sezon", "av spor", "av malzeme", "av ekipman",
+               "av köpe", "doğancılık", "balıkçılık", "av belge", "av ruhsat", "avlanır", "avlanılan", "avlanan",
+               "avlanıl", "av$")
+_AV_NOT = re.compile(r"(film|dizi|oyun|roman|albüm|halkı|halkları|kabile|uygarlık|devrim|böcek|örümcek|familya|cinsi)")
+
 for _c in CATEGORIES:   # Avcılık kendi süzgecini taşır; "Tarihte Bugün" günün olayına bağlı olduğundan süzülmez
     if not _c.get("require") and _c["slug"] in REQUIRE_SPECS:
         _c["require"] = REQUIRE_SPECS[_c["slug"]]
+    if _c["slug"] == "avcilik":
+        _c["require"] = (AVCILIK_ILGI, 12, 450, _AV_LEAD, None, _AV_NOT, _AV_TITLE)
 
 
 # ---------------------------------------------------------------------------
