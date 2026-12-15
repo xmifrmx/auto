@@ -60,7 +60,7 @@ class Base(unittest.TestCase):
     def setUp(self):
         self._min = config.MIN_WORDS
         config.MIN_WORDS = 60
-        # Sahte maddeler avcılıkla ilgili değildir: Avcılık ilgi süzgeci yalnızca kendi testinde açıktır.
+        # Sahte maddeler kategorilerle ilgili değildir: konu süzgeci yalnızca kendi testlerinde açıktır.
         self._req = [(c, c.get("require")) for c in config.CATEGORIES]
         for c in config.CATEGORIES:
             c["require"] = None
@@ -74,7 +74,7 @@ class Base(unittest.TestCase):
 class TestConfig(unittest.TestCase):
     def test_categories_and_slugs(self):
         slugs = [c["slug"] for c in config.CATEGORIES]
-        self.assertEqual(len(slugs), 22)          # 13 genel + 7 teknoloji + Tarihte Bugün + Avcılık
+        self.assertEqual(len(slugs), 22)          # 13 genel + 7 teknoloji + Tarihte Bugün + Türk Şiiri
         self.assertEqual(len(set(slugs)), 22)
         for forbidden in ("nostalji", "tumu"):
             self.assertNotIn(forbidden, slugs)
@@ -109,35 +109,18 @@ class TestConfig(unittest.TestCase):
         self.assertEqual((config.SEO_TITLE_MIN, config.SEO_TITLE_MAX, config.SEO_TITLE_TARGET), (50, 60, 55))
         self.assertTrue(all(c["seo_title"] for c in config.CATEGORIES))  # Yoast sınırları tüm kategorilerde geçerli
 
-    def test_avcilik_relevance_filter(self):
-        c = next(c for c in config.CATEGORIES if c["slug"] == "avcilik")
-        self.assertIsNotNone(c["require"])
-        hunt = {"title": "Avcılık", "text": "Avcılık, insanın en eski geçim yollarından biridir. " + "Av tüfeği ile av sezonunda avcılar ava çıkar. " * 6}
-        off = {"title": "Yellowstone Gölü", "text": "Yellowstone Gölü, Wyoming'de bir göldür. " * 30 + "Balık avı yapılır."}
-        tarim = {"title": "Tarım devrimi", "text": "Tarım devrimi, avcı toplayıcı yaşamdan geçiştir. " + "avcılık av tüfeği av sezonu " * 20}
+    def test_turk_siiri_relevance_filter(self):
         from src.pipeline import Run
-        self.assertTrue(Run.relevant(c, hunt))
-        self.assertFalse(Run.relevant(c, tarim))   # başlıkta avcılık sözcüğü yok
-        self.assertFalse(Run.relevant(c, off))
-
-    def test_avcilik_uses_only_pinned_candidates(self):
-        from src import wiki
-        c = next(c for c in config.CATEGORIES if c["slug"] == "avcilik")
-        self.assertTrue(c["pinned"]["titles"] and c["pinned"]["categories"])
-        calls = []
-
-        def fake_api(params):
-            calls.append(params)
-            if "titles" in params:
-                return {"query": {"pages": [{"pageid": 1, "title": "Avcılık"}, {"title": "Yok", "missing": True}]}}
-            return {"query": {"categorymembers": [{"pageid": 2, "title": "Av tüfeği"}, {"pageid": 1, "title": "Avcılık"}]}}
-
-        with mock.patch.object(wiki, "_api", fake_api):
-            got = wiki.find_candidates(c, random.Random(1))
-        self.assertEqual(sorted(x["pageid"] for x in got), [1, 2])      # yinelenen ve eksik madde yok
-        self.assertTrue(all("srsearch" not in p for p in calls))          # serbest arama hiç yapılmadı
-        other = next(x for x in config.CATEGORIES if x["slug"] == "bilim-ve-doga")
-        self.assertIsNone(other["pinned"])
+        c = next(c for c in config.CATEGORIES if c["slug"] == "turk-siiri")
+        self.assertIsNotNone(c["require"])
+        F = " kelime" * 80
+        poet = {"title": "Fuzûlî", "text": "Fuzûlî, Osmanlı divan edebiyatının önde gelen şairidir." + F + " şiir şair gazel divan beyit mesnevi " * 6}
+        foreign = {"title": "Walt Whitman", "text": "Walt Whitman, Amerikalı şairdir." + F + " şiir şair dize " * 10}
+        film = {"title": "Bir film", "text": "Türk şairin hayatını anlatan film." + F + " şiir şair dize " * 10}
+        self.assertTrue(Run.relevant(c, poet))
+        self.assertFalse(Run.relevant(c, foreign))   # Türk/Osmanlı/Anadolu bağlamı olmayan şair girmez
+        self.assertFalse(Run.relevant(c, film))
+        self.assertFalse(any(x["slug"] == "avcilik" for x in config.CATEGORIES))
 
     def test_topic_filter_covers_all_but_tarihte_bugun_and_rejects_drift(self):
         from src.pipeline import Run
@@ -740,7 +723,7 @@ class TestOffline(unittest.TestCase):
             def fetch_source(self, pid, person=False):
                 return dict(TestOffline().src(), pageid=pid, title=f"{VOC[pid % len(VOC)]} {VOC[pid // len(VOC) % len(VOC)]} {VOC[pid // len(VOC) ** 2 % len(VOC)]} {pid}", url=f"https://tr.wikipedia.org/?curid={pid}")
 
-        for c in config.CATEGORIES:   # sahte maddeler avcılıkla ilgili değil: Avcılık ilgi süzgeci bu testte kapalı
+        for c in config.CATEGORIES:   # sahte maddeler kategorilerle ilgili değil: konu süzgeci bu testte kapalı
             self.addCleanup(c.__setitem__, "require", c.get("require"))
             c["require"] = None
         with tempfile.TemporaryDirectory() as tmp:
