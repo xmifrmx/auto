@@ -91,7 +91,7 @@ class Run:
 
     @staticmethod
     def relevant(cat, src):
-        """Yalnızca 'require' tanımlı kategorilerde (Avcılık) konu dışı maddeleri eler; diğerleri etkilenmez."""
+        """Yalnızca 'require' tanımlı kategorilerde (ör. Türk Şiiri) konu dışı maddeleri eler; diğerleri etkilenmez."""
         req = cat.get("require")
         if not req:
             return True

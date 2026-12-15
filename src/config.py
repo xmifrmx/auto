@@ -1,4 +1,4 @@
-"""Sabit ayarlar ve kategori tanımları: 13 genel + 7 teknoloji + Tarihte Bugün + Avcılık (toplam 22); hepsinde Yoast başlık/açıklama sınırları geçerli."""
+"""Sabit ayarlar ve kategori tanımları: 13 genel + 7 teknoloji + Tarihte Bugün + Türk Şiiri (toplam 22); hepsinde Yoast başlık/açıklama sınırları geçerli."""
 import os
 import re
 from datetime import timedelta, timezone
@@ -47,22 +47,15 @@ def site_url() -> str:
 
 
 def _cat(name, desc, seeds, style, person=False, per_run=2, feed_max=10, seo_title=True, today=False, age_hours=None,
-         slug=None, require=None, offset_max=60, pinned=None):
+         slug=None, require=None, offset_max=60):
     return {"name": name, "slug": slug or slugify(name), "desc": desc, "seeds": seeds, "style": style,
             "person": person, "per_run": per_run, "feed_max": feed_max, "seo_title": seo_title,
-            "today": today, "age_hours": age_hours, "require": require, "offset_max": offset_max, "pinned": pinned}
+            "today": today, "age_hours": age_hours, "require": require, "offset_max": offset_max}
 
 
 def _tech(name, desc, seeds, style, slug=None):
     """Teknoloji kategorisi: varsayılan ayarlarla (çalışma başına 2 makale, akışta en çok 10 öğe) aynıdır."""
     return _cat(name, desc, seeds, style, slug=slug)
-
-
-# Avcılık kategorisi için ilgi süzgeci (yalnızca av sporları, balık avı, av tüfekleri, av tarihi, Türkiye'de av, av ekipmanı):
-# madde metninde bu sözcükler en az 12 kez geçmeli ve girişte (ilk 600 karakter) bulunmalı; genel "balıkçı", "yaban hayatı" vb. sayılmaz.
-AVCILIK_ILGI = re.compile(
-    r"\b(?:av|avı|avın|avda|avdan|ava|avlar\w*|avcı\w*|avlan\w*|avla\w*|olta\w*|balık avı\w*|"
-    r"av tüfe\w*|av sahas\w*|deniz balıkçılığ\w*)\b", re.I)
 
 
 CATEGORIES = [
@@ -168,24 +161,15 @@ CATEGORIES = [
          ["savaş", "devrim", "antlaşma", "imparatorluk", "keşif", "isyan", "Osmanlı", "arkeoloji", "krallık", "tarihî olay"],
          "Olayı nedenleri, akışı ve sonuçlarıyla kronolojik anlat; bugünün tarihini girişte an, yorumları olgulardan ayır.",
          per_run=3, feed_max=10, seo_title=True, today=True, age_hours=24),
-    # ---- Avcılık (mevcut kategorilere dokunmadan eklenmiştir): /makale/avcilik/rss.xml, diğerleriyle aynı işleyiş ----
-    # Konu dışı madde gelmesin diye yalnızca bu kategori için "require" (ilgi süzgeci) ve dar arama aralığı kullanılır.
-    _cat("Avcılık", "Av sporları, deniz balık avı, av tüfekleri, av tarihi, Türkiye'de av keşfi ve av için gerekli ekipmanlar.",
-         ["av sporları", "avcılık sporu", "deniz balık avı", "olta ile balık avı", "deniz balıkçılığı", "av tüfeği",
-          "pompalı tüfek", "çifte av tüfeği", "avcılık tarihi", "tarih öncesi avcılık", "Türkiye'de avcılık",
-          "av turizmi", "av ekipmanları", "av malzemeleri"],
-         "Yalnızca avcılıkla ilgili anlat: av sporları, deniz balık avı, av tüfekleri, av tarihi, Türkiye'de av ve "
-         "av ekipmanları; tarihsel ve kültürel bağlamı, yasal kuralları ve etik ilkeleri gözet, konudan sapma.",
-         slug="avcilik", require=(AVCILIK_ILGI, 12, 600), offset_max=20,
-         # KESİN KURAL: Avcılık'ta serbest Vikipedi araması yoktur; adaylar yalnızca bu madde adlarından ve kategorilerden gelir.
-         pinned={"titles": ["Avcılık", "Av", "Balık avı", "Olta balıkçılığı", "Olta", "Balıkçılık", "Av tüfeği",
-                            "Pompalı tüfek", "Çifte tüfek", "Av köpeği", "Doğancılık", "Av turizmi", "Av sezonu",
-                            "Av ruhsatı", "Trap (spor)", "Skeet", "Atıcılık", "Okçuluk", "Tuzak", "Spor avcılığı",
-                            "Yaban hayatı yönetimi", "Kuş avı", "Balık tutma", "Zıpkınla balık avı", "Dalış avcılığı",
-                            "Ateşli silah", "Avcılık tarihi", "Av silahı"],
-                 "categories": ["Avcılık", "Balık avı", "Balıkçılık", "Av tüfekleri", "Av silahları", "Olta",
-                                "Avcılık ekipmanları", "Avcılık tarihi", "Türkiye'de avcılık", "Av sporları",
-                                "Av hayvanları", "Av köpekleri", "Doğancılık"]}),
+    # ---- Türk Şiiri: /makale/turk-siiri/rss.xml, diğerleriyle aynı işleyiş ----
+    _cat("Türk Şiiri", "Türk şiiri, şairler ve ünlü şiirler üzerine makaleler: divan, halk ve modern Türk şiiri.",
+         ["Türk şairi", "Türk şiiri", "divan edebiyatı şairi", "halk şairi", "âşık edebiyatı", "Garip akımı",
+          "İkinci Yeni", "Cumhuriyet dönemi Türk şiiri", "Tanzimat dönemi şairi", "Servet-i Fünun şiiri",
+          "Millî Edebiyat şairi", "Beş Hececiler", "Türk edebiyatı şairleri", "Yunus Emre", "Fuzûlî", "Nazım Hikmet",
+          "Orhan Veli Kanık", "Necip Fazıl Kısakürek"],
+         "Yalnızca Türk şiirini anlat: şairleri, şiir akımlarını, ünlü şiirleri ve edebî bağlamlarını; şiirlerin "
+         "tamamını aktarma, yalnızca kısa alıntı ve atıf yap; konudan sapma.",
+         slug="turk-siiri", offset_max=20),
 ]
 
 
@@ -299,23 +283,17 @@ REQUIRE_SPECS = {
                         12, 450, _rx("internet", "web", "tarayıcı", "arama motoru", "e-ticaret", "bulut", "alan adı",
                                      "e-posta", "protokol", "çevrimiçi", "çevrim içi", "akış hizmet", "dijital",
                                      "sunucu", "vpn", "ipv"), None),
+    "turk-siiri": (_rx("şiir", "şair", "ozan", "dize", "mısra", "beyit", "divan", "gazel", "kaside", "mesnevi", "aruz",
+                       "hece", "nazım", "kafiye", "redif", "manzum", "âşık", "aşık", "edebiyat", "akım"), 12, 450,
+                   re.compile(r"\A(?=.*(?:türk|osmanlı|anadolu))(?=.*(?:şair|şiir|ozan|divan|âşık|aşık|gazel|kaside|mesnevi))",
+                              re.S),
+                   None, re.compile(r"(film|dizi|oyun|albüm|futbol|siyasetçi|politikacı|savaş)")),
 }
 
 
-# Avcılık: yalnızca av sporları, balık avı, av tüfekleri, av tarihi, Türkiye'de av, av ekipmanı. Başlıkta avcılık sözcüğü,
-# girişte (ilk 450 karakter) kesin avcılık ifadeleri bulunmalı; halk/film/oyun/böcek gibi maddeler reddedilir.
-_AV_TITLE = re.compile(r"\b(?:av|avı|avcı\w*|avlan\w*|tüfek\w*|olta\w*|balık avı\w*|balıkçılık\w*|balıkçı|tuzak\w*|"
-                       r"doğancılık|atış\w*|tabanca\w*|trap|skeet|keklik\w*|ruhsat\w*|silah\w*)")
-_AV_LEAD = _rx("avcılık", "av tüfe", "balık avı", "olta", "avlanma", "av sezon", "av spor", "av malzeme", "av ekipman",
-               "av köpe", "doğancılık", "balıkçılık", "av belge", "av ruhsat", "avlanır", "avlanılan", "avlanan",
-               "avlanıl", "av$")
-_AV_NOT = re.compile(r"(film|dizi|oyun|roman|albüm|halkı|halkları|kabile|uygarlık|devrim|böcek|örümcek|familya|cinsi)")
-
-for _c in CATEGORIES:   # Avcılık kendi süzgecini taşır; "Tarihte Bugün" günün olayına bağlı olduğundan süzülmez
+for _c in CATEGORIES:   # "Tarihte Bugün" günün olayına bağlı olduğundan süzülmez
     if not _c.get("require") and _c["slug"] in REQUIRE_SPECS:
         _c["require"] = REQUIRE_SPECS[_c["slug"]]
-    if _c["slug"] == "avcilik":
-        _c["require"] = (AVCILIK_ILGI, 12, 450, _AV_LEAD, None, _AV_NOT, _AV_TITLE)
 
 
 # ---------------------------------------------------------------------------
