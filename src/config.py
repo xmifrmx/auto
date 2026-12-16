@@ -69,7 +69,7 @@ CATEGORIES = [
          "Yeri okuyucunun gözünde canlandır: konum, doğa, tarih ve yaşam; sıralı bir gezi akışı kur."),
     _cat("Din ve İnanç", "Dinler, inanç sistemleri, ritüeller ve dinî kurumlar üzerine tarafsız makaleler.",
          ["dinler tarihi", "mezhep", "ibadet", "kutsal kitap", "mitoloji", "tasavvuf", "tapınak",
-          "peygamber", "inanç sistemi", "dinî bayram", "hac", "manastır", "ritüel", "ruhban sınıfı"],
+          "kutsal mekân", "inanç sistemi", "dinî bayram", "hac", "manastır", "ritüel", "ruhban sınıfı"],
          "Tarafsız ve betimleyici ol; hiçbir inancı yüceltme ya da küçümseme, inanç iddialarını "
          "'inanılır', 'kabul edilir' kalıplarıyla aktar."),
     _cat("Felsefe ve Düşünce", "Felsefe akımları, düşünürler ve temel sorular üzerine makaleler.",

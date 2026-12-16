@@ -52,7 +52,8 @@ class Run:
 
     def load_all_previous(self):
         for cat in config.CATEGORIES:
-            items = self.load_previous(cat)
+            items = [i for i in self.load_previous(cat)   # yasaklı (peygamber / "üzerine") eski öğeler akıştan temizlenir
+                     if not article.is_prophet(i["title"]) and not article.has_ustune(i["title"])]
             self.previous[cat["slug"]] = items
             for it in items:
                 self.titles.append(it["title"])
@@ -82,8 +83,13 @@ class Run:
         for year, text in events[:6]:
             query = " ".join(text.split()[:12])
             for cand in self.wiki.search_pages(query):
+                if article.is_prophet(cand["title"]):
+                    continue
                 if self.claim(cand["pageid"]):
                     src = self.wiki.fetch_source(cand["pageid"])
+                    if src and article.is_prophet(src["title"], src["text"]):
+                        log(f"[{cat['slug']}] '{src['title']}' peygamber maddesi; atlandı")
+                        continue
                     if src:
                         src["today"] = f"Bugün {label}. Yıldönümü olayı: {year} – {text}"
                         return src
@@ -111,8 +117,13 @@ class Run:
 
     def pick_regular(self, cat):
         for cand in self.wiki.find_candidates(cat, self.rng)[:8]:
+            if article.is_prophet(cand["title"]):
+                continue
             if self.claim(cand["pageid"]):
                 src = self.wiki.fetch_source(cand["pageid"], cat["person"])
+                if src and article.is_prophet(src["title"], src["text"]):
+                    log(f"[{cat['slug']}] '{src['title']}' peygamber maddesi; atlandı")
+                    continue
                 if src and not self.relevant(cat, src):
                     log(f"[{cat['slug']}] '{src['title']}' konu dışı; atlandı")
                     continue

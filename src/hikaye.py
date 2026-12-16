@@ -274,7 +274,7 @@ class Hikaye:
                 for hit in data.get("query", {}).get("search", []):
                     pid, title = hit.get("pageid"), hit.get("title", "")
                     if (pid and pid not in used and pid not in tried and hit.get("wordcount", 0) >= config.HIKAYE_MIN_WORDS
-                            and not wiki._BAD_TITLE.search(title) and not _BLOCKED.search(title)):
+                            and not wiki._BAD_TITLE.search(title) and not _BLOCKED.search(title) and not article.is_prophet(title)):
                         tried.add(pid)
                         yield pid
                 if "continue" in data:

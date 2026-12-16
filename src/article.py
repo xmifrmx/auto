@@ -24,6 +24,54 @@ def words(s):
     return re.findall(r"[0-9a-zçğıöşüâîû]+", tr_lower(s))
 
 
+# ---------- yasaklı konu/başlık kuralları ----------
+# 1) Hiçbir peygamber hakkında makale üretilmez (hiçbir kategoride).
+# 2) Hiçbir başlıkta "X üzerine" kalıbı olmaz (hiçbir kategoride).
+_FOLD = str.maketrans({"â": "a", "î": "i", "û": "u", "’": "'", "`": "'"})
+_PROPHET_NAMES = {
+    "adem", "idris", "nuh", "hud", "salih", "ibrahim", "lut", "ismail", "ishak", "yakub", "yusuf", "eyyub", "eyup",
+    "eyüp", "şuayb", "suayb", "musa", "harun", "zülkifl", "zulkifl", "davud", "davut", "süleyman", "suleyman",
+    "ilyas", "elyasa", "yunus", "zekeriya", "yahya", "isa", "isa mesih", "muhammed", "muhammed bin abdullah",
+    "muhammed ibn abdullah", "uzeyir", "zerdüşt", "zerdust", "yeremya", "yeşaya", "hezekiel", "daniel", "yeşu",
+    "elişa", "amos", "hoşea", "yoel", "habakkuk", "malaki", "ilya", "samuel", "ayyub", "yesus",
+}
+_PROPHET_TITLE = re.compile(r"peygamber|enbiya|nübüvvet|nubuvvet")
+_PROPHET_HZ = re.compile(r"^(?:hz\.?|hazreti|hazret-i)\s+")
+_PROPHET_LEAD = re.compile(r"peygamber(?:dir|idir|lerinden|lerindendir)\b")
+_PAREN_RE = re.compile(r"\s*\([^()]*\)")
+
+
+def _fold(s):
+    return tr_lower(s).translate(_FOLD)
+
+
+def is_prophet(title, text=""):
+    """True: madde bir peygamberle (ya da peygamberlerle) ilgili; böyle konulardan makale üretilmez.
+    Başlık adı tek başına (ör. 'Musa', 'Yusuf (peygamber)', 'Hz. Muhammed') ya da maddenin ilk cümlesi
+    ('... peygamberdir') belirleyicidir; 'Yunus Emre' gibi tam adlı kişiler etkilenmez."""
+    t = _fold(title or "")
+    if _PROPHET_TITLE.search(t) or _PROPHET_HZ.match(t):
+        return True
+    base = _PAREN_RE.sub("", t).strip()
+    base = re.sub(r"\s+(?:peygamber|aleyhisselam)$", "", base).strip()
+    head = re.split(r"[:']", base, maxsplit=1)[0].strip()   # "İbrahim: ...", "Nuh'un Hayatı ..." gibi üretilmiş başlıklar
+    if base in _PROPHET_NAMES or head in _PROPHET_NAMES:
+        return True
+    if text:
+        first = re.split(r"(?<=[.!?])\s", text.strip()[:700], maxsplit=1)[0]
+        if _PROPHET_LEAD.search(_fold(first)):
+            return True
+    return False
+
+
+_USTUNE = re.compile(r"(?<![\wçğıöşü])üzerine(?![\wçğıöşü])")
+
+
+def has_ustune(title):
+    """'Ahmet Üzerine: ...' gibi 'üzerine' kalıplı başlıkları yakalar."""
+    return bool(_USTUNE.search(tr_lower(title or "")))
+
+
 SYSTEM = ("Sen deneyimli bir Türkçe editörsün. Verilen kaynak metinden yalnızca doğrulanabilir bilgiyi alıp "
           "tamamen özgün, akıcı ve kusursuz Türkçeyle yeni bir makale yazarsın. Türkçe karakterleri "
           "(ç, ğ, ı, İ, ö, ş, ü) eksiksiz ve doğru kullanırsın.")
@@ -52,7 +100,7 @@ KURALLAR
 7. Kalın, italik, tablo, emoji, bağlantı ve HTML kullanma. "# " (H1) kullanma.
 
 ÇIKTI BİÇİMİ (yalnızca bu alanlar, başka açıklama yazma):
-BAŞLIK: <Yoast uyumlu, TAM OLARAK {config.SEO_TITLE_MIN}-{config.SEO_TITLE_MAX} karakter (boşluklar dahil, hedef {config.SEO_TITLE_TARGET}), odak anahtar kelime başlığın başında, anlamlı ve doğal; dolgu sözcüğü ve tıklama tuzağı yok>
+BAŞLIK: <Yoast uyumlu, TAM OLARAK {config.SEO_TITLE_MIN}-{config.SEO_TITLE_MAX} karakter (boşluklar dahil, hedef {config.SEO_TITLE_TARGET}), odak anahtar kelime başlığın başında, anlamlı ve doğal; dolgu sözcüğü ve tıklama tuzağı yok; "X üzerine", "X hakkında", "kimdir" gibi kalıplar kesinlikle yok>
 AÇIKLAMA: <{config.META_MIN}-{config.META_MAX} karakterlik özgün meta açıklama; odak anahtar kelimeyi içersin, konunun temel bilgisini doğrudan versin>
 ANAHTAR KELİME: <odak anahtar kelime>, <ikincil 1>, <ikincil 2>
 METİN:
@@ -144,6 +192,11 @@ def validate(raw, src, existing_titles=(), cat=None):
             problems.append(f"{need} alanı eksik")
     if problems:
         raise ArticleError(problems)
+
+    if is_prophet(src.get("title", ""), src.get("text", "")):
+        raise ArticleError("peygamberlerle ilgili maddelerden makale üretilmez")
+    if has_ustune(title):
+        problems.append('başlıkta "üzerine" kalıbı olmamalı (ör. "Ahmet Üzerine"); başlığı doğrudan konu adıyla kur')
 
     blocks = parse_blocks(body)
     prose = " ".join(b[1] if b[0] == "p" else " ".join(b[1]) for b in blocks if b[0] in ("p", "ul"))

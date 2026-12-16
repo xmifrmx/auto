@@ -218,7 +218,7 @@ def _title(src, cat, names, person):
 
 def _seo_title(src, base, proper, person, heads):
     """Yoast uyumlu (SEO_TITLE_MIN-MAX karakter) başlık: odak anahtar kelime başta, makalenin gerçek bölüm
-    adlarından kurulur (anlamsız dolgu yok). Üç kalıp ailesi makale kimliğine göre döndürülür; hiçbiri uymazsa None."""
+    adlarından kurulur (anlamsız dolgu yok). Üç kalıp ailesi makale kimliğine göre döndürülür ('üzerine' kalıbı yoktur); hiçbiri uymazsa None."""
     lo, hi, target = config.SEO_TITLE_MIN, config.SEO_TITLE_MAX, config.SEO_TITLE_TARGET
     names, seen = [], {article.tr_lower(base)}
     for h in heads:
@@ -242,8 +242,8 @@ def _seo_title(src, base, proper, person, heads):
 
     families = [
         [f"{gen} {join(c)}" for c in combos(asp, (2, 3))],                    # Nikola Tesla'nın Hayatı, İcatları ve Mirası
-        [f"{base}: {join(c)}" for c in combos(names, (2, 3, 4))],             # Python: Tarihçe, Sözdizimi ve Sürümler
-        [f"{base} Üzerine: {join(c)}" for c in combos(names, (1, 2, 3))],     # Python Üzerine: Tarihçe ve Sürümler
+        [f"{base}: {join(c)}" for c in combos(names, (2, 3, 4, 5))],          # Python: Tarihçe, Sözdizimi ve Sürümler
+        [f"{base} – {join(c)}" for c in combos(names, (2, 3, 4, 5))],         # Python – Tarihçe, Sözdizimi ve Sürümler
     ]
     start = (int(src.get("pageid") or 0) + len(base)) % len(families)
     for off in range(len(families)):
@@ -320,6 +320,8 @@ def _tidy(groups, base):
 
 def compose(cat, src, existing_titles=()):
     """Vikipedi kaynağından doğrulanmış makale sözlüğü üretir; uygun değilse ArticleError fırlatır."""
+    if article.is_prophet(src.get("title", ""), src.get("text", "")):  # kesin kural: peygamber maddesinden makale yok
+        raise article.ArticleError("peygamberlerle ilgili maddelerden makale üretilmez")
     secs = _sections(src["text"])
     intro = list(secs[0][2]) if secs and secs[0][0] == 0 else []
     if src.get("today"):
@@ -384,6 +386,8 @@ def compose(cat, src, existing_titles=()):
         if not seo:
             raise article.ArticleError(f"başlık {config.SEO_TITLE_MIN}-{config.SEO_TITLE_MAX} karaktere getirilemedi")
         title = seo
+    if article.has_ustune(title):  # kesin kural: hiçbir başlıkta "X üzerine" olmaz
+        raise article.ArticleError('başlıkta "üzerine" kalıbı olamaz')
     meta = _meta(intro, cat, base)
     if not config.META_MIN <= len(meta) <= config.META_MAX:
         raise article.ArticleError(f"açıklama uzunluğu uygun değil ({len(meta)})")
