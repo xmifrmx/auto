@@ -669,8 +669,38 @@ class TestOffline(unittest.TestCase):
             self.assertTrue(config.SEO_TITLE_MIN <= len(art["title"]) <= config.SEO_TITLE_MAX, art["title"])
             self.assertTrue(art["title"].startswith("Python"), art["title"])
             self.assertEqual(art["title"].count(" ve "), 1, art["title"])   # "ve ... ve" çifti yok
-            seen.add("Üzerine" in art["title"])
+            self.assertNotIn("üzerine", art["title"].lower())   # hiçbir başlıkta "X üzerine" kalıbı yok
+            seen.add((art["title"].count(","), ":" in art["title"]))
         self.assertGreater(len(seen), 1)   # tek bir başlık kalıbı tekrarlanmıyor
+
+    def test_no_ustune_titles_in_any_category(self):
+        lead = ("Örnek Konu, ansiklopedik bir maddedir. Örnek Konu pek çok kaynakta ele alınır ve geniş biçimde "
+                "tanınır.")
+        heads = ["Tarihçe", "Özellikler", "Kullanım alanları", "Sürümler", "Etkisi"]
+        for cat in config.CATEGORIES:
+            for pid in range(12):
+                try:
+                    art = offline.compose(cat, self.src(title="Örnek Konu", pageid=pid, text=self.build(lead, heads)), [])
+                except article.ArticleError:
+                    continue
+                self.assertFalse(article.has_ustune(art["title"]), art["title"])
+
+    def test_prophet_articles_are_never_composed(self):
+        lead = "Örnek Kişi, eski bir anlatıda geçen bir kişidir. Örnek Kişi birçok kaynakta anılır."
+        for title in ("Muhammed", "Hz. Muhammed", "İsa", "Nuh", "Davud", "Yusuf (peygamber)", "İslam peygamberleri"):
+            with self.assertRaises(article.ArticleError, msg=title):
+                offline.compose(self.CAT, self.src(title=title, text=self.build(lead, ["A", "B", "C"])), [])
+        with self.assertRaises(article.ArticleError):   # ilk cümlesi "... peygamberdir" olan madde
+            offline.compose(self.CAT, self.src(title="Örnek Kişi", text=self.build(
+                "Örnek Kişi, bir peygamberdir. Örnek Kişi birçok kaynakta anılır.", ["A", "B", "C"])), [])
+
+    def test_prophet_and_ustune_helpers(self):
+        for t in ("Muhammed", "Hz. Muhammed", "Âdem", "İbrahim: Çedorlaomer ve Yahudilikte", "Nuh'un Hayatı ve Mirası"):
+            self.assertTrue(article.is_prophet(t), t)
+        for t in ("Yunus Emre", "Musa Anter", "Kanuni Sultan Süleyman", "Python"):
+            self.assertFalse(article.is_prophet(t), t)
+        self.assertTrue(article.has_ustune("Muhammed Üzerine: Doğum Tarihi"))
+        self.assertFalse(article.has_ustune("Python: Tarihçe ve Sürümler"))
 
     def test_tech_title_rejected_when_it_cannot_reach_50(self):
         lead = "Kısa, bir örnek maddedir. Kısa maddesi sınama içindir."
@@ -721,7 +751,7 @@ class TestOffline(unittest.TestCase):
     def test_pipeline_runs_without_any_llm(self):
         class W(FakeWiki):
             def fetch_source(self, pid, person=False):
-                return dict(TestOffline().src(), pageid=pid, title=f"{VOC[pid % len(VOC)]} {VOC[pid // len(VOC) % len(VOC)]} {VOC[pid // len(VOC) ** 2 % len(VOC)]} {pid}", url=f"https://tr.wikipedia.org/?curid={pid}")
+                return dict(TestOffline().src(), pageid=pid, title=f"{VOC[pid % len(VOC)]} {VOC[pid // len(VOC) % len(VOC)]} {pid}", url=f"https://tr.wikipedia.org/?curid={pid}")
 
         for c in config.CATEGORIES:   # sahte maddeler kategorilerle ilgili değil: konu süzgeci bu testte kapalı
             self.addCleanup(c.__setitem__, "require", c.get("require"))
