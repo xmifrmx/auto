@@ -6,10 +6,26 @@
     <description>Teknoloji, bilim ve dijital dünyadan güncel haberler.</description>
     <language>tr</language>
     <copyright>Haberler, kamuya açık kaynaklardaki bilgiler esas alınarak özgün biçimde yeniden yazılmıştır; her haberde kaynak belirtilir.</copyright>
-    <lastBuildDate>Sun, 20 Dec 2026 07:56:45 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 19:57:47 GMT</lastBuildDate>
     <ttl>30</ttl>
     <generator>haber-masasi-rss</generator>
     <atom:link href="https://auto.mifrm.workers.dev/makale/teknoloji/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Einsteinın teorisi için yeni bir sınav</title>
+      <link>https://www.birgun.net/haber/einsteinin-teorisi-icin-yeni-bir-sinav-kara-deliklerden-gelen-zayif-sinyal-dogrulandi-753123</link>
+      <description>Cambridge Üniversitesi’nden bilim insanları, kara deliklerin birleşmesi sırasında ortaya çıkan zayıf bir kütleçekim sinyalinin varlığını doğruladı.</description>
+      <pubDate>Sun, 20 Dec 2026 14:07:00 GMT</pubDate>
+      <guid isPermaLink="false">news-ba31ba55b856cc98</guid>
+      <category>Teknoloji</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>einsteinın, teorisi, sınav, Teknoloji</dc:subject>
+      <content:encoded><![CDATA[<p>Cambridge Üniversitesi’nden bilim insanları, kara deliklerin birleşmesi sırasında ortaya çıkan zayıf bir kütleçekim sinyalinin varlığını doğruladı. Bulgular, Albert Einstein’ın genel görelilik teorisinin evrenin en uç koşullarında daha hassas biçimde sınanmasını sağlayabilir.</p>
+<div class="separator" style="clear:both;text-align:center;margin:1.5em 0"><img alt="Einsteinın teorisi için yeni bir sınav" border="0" data-original-height="720" data-original-width="1280" src="https://static.birgun.net/resim/haber/2026/12/20/einsteinin-teorisi-icin-yeni-bir-sinav-kara-deliklerden-gelen-zayif-sinyal-dogrulandi.jpg" width="1280" height="720" style="display:block;margin:0 auto;width:100%;max-width:1280px;height:auto" /></div>
+<p style="text-align:center"><small>Görsel: BirGün</small></p>
+<p>İngiltere’deki Cambridge Üniversitesi’nden araştırmacılar, iki kara deliğin çarpışarak birleşmesi sırasında ortaya çıkan ve “doğrudan dalga” olarak adlandırılan kütleçekim sinyalini inceledi. İki kara deliğin birleşmesiyle oluşan yeni kara delik, tıpkı vurulan bir çan gibi kısa süreliğine titreşiyor. Bu titreşimler, uzayzamanda kütleçekim dalgaları şeklinde yayılıyor. ABD’deki LIGO gözlemevlerinin 14 Ocak 2025’te kaydettiği dalgaları inceleyen bilim insanları, bu titreşimlerin arasında çok daha zayıf bir sinyal bulunduğunu belirlemişti. Haziran ayında Nature dergisinde yayımlanan araştırmada, söz konusu sinyalin kara deliklerin en gizemli bölgelerinden biri olan olay ufkuna ilişkin bilgi sağlayabileceği öne sürülmüştü. SİNYALİN FREKANSI BEKLENENDEN FARKLI ÇIKTI Cambridge Üniversitesi’nden Richard Dyer ve çalışma arkadaşları, bu varsayımı sınamak amacıyla kara deliklerin birleşme süreçlerini bilgisayar ortamında canlandırdı. Araştırmacılar, doğrudan dalganın varlığını doğruladı ancak sinyalin frekansının beklendiği gibi sabit kalmadığını, zaman içerisinde yüzde 10 ila 20 arasında değiştiğini tespit etti. Bu sonuç, sinyalin ışığın dahi kaçamadığı sınır olan olay ufkunun özelliklerini doğrudan yansıttığı yönündeki varsayımı zayıflattı. EINSTEIN’IN TEORİSİ NASIL SINANACAK? Kara deliklerin titreşim frekansları, kütleleri ve dönüş hızları hakkında bilgi veriyor. Bilim insanları, bu ölçümleri Einstein’ın genel görelilik teorisinin öngörüleriyle karşılaştırarak teorinin son derece güçlü kütleçekim koşullarında geçerliliğini koruyup korumadığını araştırıyor. Araştırmacılara göre doğrudan dalganın da hesaplamalara dahil edilmesi, mevcut modellerin doğruluğunu artırarak gelecekte Einstein’ın öngörülerinden olası sapmaların tespit edilmesini kolaylaştırabilir. Çalışmada genel görelilik teorisiyle çelişen herhangi bir bulguya ise rastlanmadı. Araştırmanın sonuçları 8 Aralık’ta Physical Review Letters dergisinde yayımlandı.</p>
+<p>ABD’deki LIGO gözlemevlerinin 14 Ocak 2025’te kaydettiği dalgaları inceleyen bilim insanları, bu titreşimlerin arasında çok daha zayıf bir sinyal bulunduğunu belirlemişti. Haziran ayında Nature dergisinde yayımlanan araştırmada, söz konusu sinyalin kara deliklerin en gizemli bölgelerinden biri olan olay ufkuna ilişkin bilgi sağlayabileceği öne sürülmüştü.SİNYALİN FREKANSI BEKLENENDEN FARKLI ÇIKTI</p>
+<p>Bu sonuç, sinyalin ışığın dahi kaçamadığı sınır olan olay ufkunun özelliklerini doğrudan yansıttığı yönündeki varsayımı zayıflattı.EINSTEIN’IN TEORİSİ NASIL SINANACAK?</p>]]></content:encoded>
+    </item>
     <item>
       <title>YZ kanserin şifresini çözebilir mi</title>
       <link>https://www.birgun.net/makale/yz-kanserin-sifresini-cozebilir-mi-753037</link>
