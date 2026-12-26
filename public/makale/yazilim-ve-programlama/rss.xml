@@ -6,10 +6,162 @@
     <description>Programlama dilleri, yazılım geliştirme yöntemleri ve açık kaynak dünyası.</description>
     <language>tr</language>
     <copyright>Makaleler Türkçe Vikipedi içeriğinden derlenmiştir; kaynak madde bağlantısı her makalede verilir. Vikipedi metni CC BY-SA 4.0 lisanslıdır.</copyright>
-    <lastBuildDate>Sat, 26 Dec 2026 11:10:13 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 20:14:40 GMT</lastBuildDate>
     <ttl>720</ttl>
     <generator>wikipedia-premium-rss</generator>
     <atom:link href="https://auto.mifrm.workers.dev/makale/yazilim-ve-programlama/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>OpenMP: Örnek Programlar ve Senkronizasyon Cümlecikleri</title>
+      <link>https://tr.wikipedia.org/wiki/OpenMP</link>
+      <description>OpenMP; Solaris, IBM AIX, HP-UX, GNU/Linux, MAC OS X ve Windows işletim sistemleri üzerinde çoğu işlemci mimarisi üzerinde Fortran, C++, C programlama…</description>
+      <pubDate>Sat, 26 Dec 2026 20:14:06 GMT</pubDate>
+      <guid isPermaLink="false">wpr-1616643-202612262014</guid>
+      <category>Yazılım ve Programlama</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>OpenMP, OpenMP tarihi</dc:subject>
+      <content:encoded><![CDATA[<p>OpenMP; Solaris, IBM AIX, HP-UX, GNU/Linux, MAC OS X ve Windows işletim sistemleri üzerinde çoğu işlemci mimarisi üzerinde Fortran, C++, C programlama dillerinde çoklu platform paylaşımlı bellek çoklu işlemeyi destekleyen bir uygulama geliştirme arayüzüdür, yani bir API&#x27;dir. OpenMP derleyici yönergelerinin kütüphane rutinlerini ve ortam değişkenlerinin çalışma zamanı davranışını etkileyen bir kümesini içerir.</p>
+<p>OpenMP kâr amacı gütmeyen, OpenMp Archtecture Review Board (OpenMP ARB) isimli uluslararası bir birlik tarafından yönetilir. Bu birliğin çoğunluğu yazılım satıcıları AMD, IBM, Intel, Cray, HP, Fujitsu, Nvidia, NEC, Microsoft, Texas Intstruments, Oracle Corporation şirketlerinden ve bilgisayar donanım grupları tarafından oluşur.</p>
+<p>OpenMP standart masaüstü bilgisayarlarda süper bilgisayarlara varana kadar paralel uygulamaları geliştirmek için programcılara basit ve uygun bir arayüz veren ölçeklenebilir ve taşınabilir bir model kullanır.</p>
+<p>Paralel programlamanın melez bir modeliyle oluşturulmuş bir uygulama hem OpenMP hem de MPI kullanarak bir bilgisayar üzerinde çalışabilir ya da paylaşımsız bellek sistemleri için OpenMP&#x27;nin gelişmiş sürümlerini kullanarak kullanıcıdan daha da bağımsız çalışabilir.</p>
+<h2>Giriş</h2>
+<p>OpenMP çoklu iş parçacığı gerçekleştirimidir. Çoklu iş parçacığı ana iş parçacığının (sırasıyla yürütülen komutların bir dizisi) belirli bir sayıda yardımcı iş parçacıklarını durdurması ve bir görev onlar arasında paylaştırması olan paralelleştirme metodudur. İş parçacıkları birbiri ardında paralel şekilde çalışırlar. Farklı işlemcilerin iş parçacıkları farklı çalışma zamanı ortamlarını kendilerine tahsis ederler.</p>
+<p>Paralel çalışacak olan kodun bir bölümü sırasıyla işaretlenir. Bu işaretleme kod bölümünün yürütülmesinden önce iş parçacıklarının o kod bölümüne girmelerine sebep olacak ön işlemci direktifleridir. Her bir iş parçacığı onlara bağlı bir ID&#x27;ye sahiptir. omp_get_thread_num() fonksiyonu ile bu ID elde edilir.İş parçacığı ID&#x27;si bir tam sayıdır ve ana iş parçacığının ID&#x27;si sıfırdır. Paralelleştirilmiş kodun yürütülmesinden sonra iş parçacıkları ana iş parçacığına tekrar geri katılırlar. Programın sonuna kadar bu böyle devam eder.</p>
+<p>Varsayılan olarak her bir iş parçacığı kodun paralelleştirilmiş bölümünü birbirinden bağımsız şekilde yürütür. İş paylaşımı yapıları iş parçacıkları arasında bir görevi paylaştırmak için kullanılabilir, böylece her bir iş parçacığı kodun kendisine ayrılan bölümünde çalışır. Hem görev paralelleştirme hem de veri paralelleştirme OpenMP kullanarak bu yöntemle yapılır.</p>
+<p>Çalışma zamanı ortamı kullanıma bağlı olarak işlemcilere iş parçacığı tahsis eder, makine yükleme ve diğer faktörler gibi. İş parçacıklarının sayısı ortam değişkenleri veya kod içerisinde kullanılan fonksiyonlara bağlı olarak çalışma zamanı ortamı tarafından atanır. OpenMP fonksiyonları omp.h etiketli C/C++ header dosyaları ile programa dahil edilir.</p>
+<h2>Tarihçe</h2>
+<p>OpenMP ARB ilk arayüz programını Fortran 1.0 için Ekim 1997 OpenMP ile yayınladı. Bir sonraki yıl C/C++ standartını piyasaya sürdüler. Fortran ve C/C++ 2.0 versiyonları ile birlikte 2002 yılında piyasaya sürüldü. 2.5 versiyonu C/C++ Fortranın bir kombinasyonu olarak 2005 yılında piyasaya sürüldü.</p>
+<p>Mayıs 2008&#x27;de 3.0 versiyonu piyasaya sürüldü. Yeni özellikler görevler ve görev yapıları kavramları versiyonu 3.0&#x27;a dahil edildi.</p>
+<p>Versiyon 4.0&#x27;ın 2013 Haziran veya Temmuz aylarında sunulması bekleniyor. Aşağıdaki özellikleri geliştirmiş ve kendisine eklemiştir. Hızlandırıcılar içi destek, atomikler, hata yönetimi, iş parçacığı (thread) ilişkisi, görev geliştirimi, kullanıcı tanımlı arttırma, SIMD desteği, Fortran 2003 desteği.</p>
+<h2>Temel Elemanlar</h2>
+<p>OpenMP temel elemanları iş parçacığı oluşturma iş yükü dağıtımı (iş paylaşımı), veri ortam yönetimi, iş parçacığı senkronizasyonu, kullanıcı seviyeli çalışma zamanı rutinleri ve ortam değişkenleri için yapılardır.</p>
+<p>C/C++&#x27; ta OpenMP #pragma etiketi kullanılır. OpenMP özel pragmalar aşağıda listelenmiştir.</p>
+<h3>İş Parçacığı Oluşturma</h3>
+<p>omp parallel pragma paralelleştirilmiş yapı içerisinde kapanmış işi gerçekleştirmek için ek iş parçacıklarını çapraz dağıtmak için kullanılır. Orijinal iş parçacığı ID=0 olan ana iş parçacığı olarak gösterilir.</p>
+<p>Örnek (C program): Çoklu iş parçacığı kullanarak &quot;Merhaba Dünya&quot; yazdırmak.</p>
+<p>&#x27; iş parçacıklı ve 2 çekirdekli bilgisayar üzerindeki çıktı.</p>
+<p>Bununla birlikte çıktı yarış durumları sebebiyle 2 iş parçacığının standart çıktıyı paylaşmasından dolayı bozulmuş bir şekilde alınabilir.</p>
+<p>İş parçacıklarının birinin veya tamamına birbirinden bağımsız iş atamak için aşağıdakiler kullanılır.</p>
+<p>omp for veya omp do: iş parçacıkları arasında döngü iterasyonlarını paylaştırmak için kullanılır.Döngü yapıları olarak da adlandırılır.</p>
+<p>master: single gibidir, ama kod bloku ana iş parçacığı tarafından yürütülür ve program sonunda bir bitiş yeri gösterilmez.</p>
+<h3>Veri Paylaşımı Özelliği Cümlecikleri</h3>
+<p>private: paralel bölge ile birlikte veri her bir iş parçacığına özeldir. Bunun anlamı her bir iş parçacığının yerel bir kopyaya sahip olacağı ve o değişkeni geçici olarak kullanacağıdır. Bir özel değişken ilklendirilmez ve değeri paralel bölge dışında kullanılmaz. Varsayılan olarak döngü iterasyon sayacı özeldir.</p>
+<p>default: programcıya Fortran için none, C/C++ için none,firstprivate, private, shared paralel bölgeleri için veri alanına müdahale etmesine izin verir. none seçeneği programcının veri paylaşımlı özellik cümleciğini kullanarak paralel bölge içerisindeki her bir değişkeni tanımlamasına zorlar.</p>
+<p>lastprivate: yapıdan sonra güncellenen orijinal değer haricinde private gibidir.</p>
+<p>reduction: yapıdan sonra tüm iş parçacıklarının işe katılmasının güvenli bir yöntemidir.</p>
+<h3>Senkronizasyon Cümlecikleri</h3>
+<p>atomic: Bellek güncellenmesi otomatik olarak işletilir. Tüm ifadeyi atomic yapmaz, sadece bellek güncellenmesi atomiktir. Bir derleyici daha iyi performans için critical kullanmak yerine özel bir donanım komutu kullanabilir.</p>
+<p>ordered: Yapı bloku bir sıra içerisinde yürütülür. Bu sıra seri döngü içerisinde yürütülen iterasyonlar ile yapılır.</p>
+<p>barrier: her bir iş parçacığı bir takımın diğer iş parçacıklarının tümü bu noktaya ulaşıncaya kadar beklerler. İş paylaşımı yapısı, yapını sonunda örtülü bir bariyer senkronizasyonuna sahiptir.</p>
+<p>nowait: Takım içerisindeki tüm iş parçacıklarının bitirmesini beklemeden işleyebilirler. Bu cümleciğin yokluğunda iş parçacıkları iş paylaşım yapısının sonunda bir bariyer senkronizasyonu ile karşılaşır.</p>
+<h3>Zamanlama Cümlecikleri</h3>
+<p>static: Burada tüm iş parçacıkları döngü iterasyonlarını yürütmeden önce iterasyonlara tahsis edilirler. Iterasyonlar varsayılan olarak eşit bir şekilde iş parçacıkları arasında paylaştırılır. Bununla birlikte bir chunk parametresi için bir tam sayı belirlemek özel bir iş parçacığına bitişik iterasyonlar tahsis edecektir.</p>
+<p>dynamic: Burada, iterasyonların bazıları daha az sayıda iş parçacıklarına tahsis edilir. İlk kez özel bir iş parçacığı tahsis edildiği iterasyonu tamamlarsa iş parçacığı kalan iterasyonlardan 1 değerini elde etmek için geri döner. chunk parametresi bir kerede bir iş parçacığına tahsis edilecek bitişik iterasyonların sayısını tanımlar.</p>
+<p>guided: Çok sayıda bitişik iterasyon parçaları dinamik olarak her bir iş parçacığına tahsis edilir. Parça boyutu chunk parametresi içinde belirlenen minimum boyuta başarılı bir şekilde tahsis edilmesiyle üssel olarak azalır.</p>
+<p>if: Ancak ve ancak bir durum bir görevi paralelleştirmek için iş parçacığı ile karşılaşılmasına sebep oluyorsa görev paralelleştirilir. Diğer durumda kod bloku seri olarak yürütülür.</p>
+<p>firstprivate: Veri her bir iş parçacığına özeldir ama değişkenin değerini kullanan ilklendirme ana iş parçacığından aynı isim kullanılarak yapılır.</p>
+<p>lastprivate: Veri her bir iş parçacığına özeldir. Bu özel verinin değeri paralelleştirilmiş döngüdeki iterasyon son iterasyon ise paralel bölgenin dışındada aynı ismi kullanarak global değişkene kopyalanacaktır. Değişken hem firstprivate hem de lastprivate olabilir.</p>
+<p>threadprivate: Veri global bir veridir ama çalışma zamanında her bir paralel bölge içerisinde özeldir. threadprivate ve private arasındaki fark threadprivate ile ilişkilendirilmiş global alandır ve paralel bölgeler içerisinde korunmuş değerdir.</p>
+<p>copyin: private değişkenler içinfirstprivate gibidir, threadprivate değişkenleri ilklendirilmez. Taki karşılık gelen global değişkenlerden değerler geçirilmek için copyin kullanılana kadar.copyout gereksizdir çünkü threadprivate değişkeninin değeri tüm programın yürütümü boyunca korunur.</p>
+<p>copyprivate: bir iş parçacığı üzerindeki özel nesnelerden takım içerisindeki diğer iş parçacıkları üzerinde karşılık gelen nesnelere veri değerlerinin kopyalanmasını desteklemek için single ile birlikte kullanılır.</p>
+<p>reduction(operator | intrinsic : list): değişken her bir iş parçacığı içerisinde yerel bir kopyaya sahiptir, fakat yerel kopyaların değerleri global paylaşımlı değişken içerisine indirgenmiş olacaktır. Bu eğer özel bir işlem(özel bir cümlecik için operatördeki belirlenmiş) iteratif olarak veritipi üzerindeyse kullanışlı olacaktır. Böylece özel iterasyondaki değeri onun önceki iterasyondaki değerine bağlıdır. Temel olarak operasyonel arttırma paralelleştirmeye yol açan adımlardır. Fakat iş parçacıkları toplanır ve veritipi güncellenmeden önce beklerler. Ardından sırasıyla veritiplerindeki artırımlar yarış durumlarından kaçınmak için gerçekleştirilir. Bu paralelleştirme içerisindeki fonksiyonların sayısal birleştirmelerini ve diferansiyel denklemlerini gerektirecektir.</p>
+<p>master: Sadece ana iş parçacığı tarafından yürütülür hiçbir örtülü bariyer yoktur. Diğer takım üyelerinin erişmesi gerekmez.</p>
+<p>İş parçacıklarının sayısını değiştirmek ve kontrol etmek, eğer yürütüm paralel bölge içerisinde ise tespit etmek ve o an sistemde kaç tane işlemcinin çalıştığını belirlemek için kullanılır.</p>
+<p>OpenMP uygulamalarının yürütme özelliklerini değiştirmek için kullanılan bir metottur. Kontrol döngü iterasyonlarını zamanlamak, iş parçacıklarının sayılarını varsayılan yapmak için kullanılır. Mesela OMP_NUM_THREADS bir uygulama için işparçacıklarının sayılarını belirlemede kullanılır.</p>
+<h2>Örnek Programlar</h2>
+<p>Bu bölümde bazı örnek programlar üstte açıklanan kavramları göstermek için verilmiştir.</p>
+<p>parallel, private ve barrier direktiflerini örnekleyen temel bir program ve omp_get_thread_num ve omp_get_num_threads fonksiyonlarını kullanır.</p>
+<p>Bu C programı -fopenmp bayrağıyla birlikte gcc 4.4 kullanılarak derlenmiştir.</p>
+<p>Bu C++ programı GCC: gcc -Wall -fopenmp test.cpp -lstdc++ kullanılarak derlenmiştir.</p>
+<p>Bazı OpenMP cümleciklerinin uygulaması bu bölümde basit örneklerle gösterilmiştir. Aşağıdaki kod parçası a dizisinin elemanları üzerinde basit bir operasyon işleterek b dizisinin elemanlarını günceller. Paralelleştirme OpenMP direktifi #pragma omp tarafından yapılır. Görevlerin zamanlanması dynamictir. İterasyon sayaçları j ve k&#x27;nın özel olmak zorunda olduğunu ve ilkel iterasyon sayacı i&#x27;nin varsayılan olarak özel olduğunu görebilirsiniz. i boyunca çalışan görevler çoklu iş parçacıkları arasında paylaştırılmıştır ve her iş parçacığı j ve k&#x27;nın kendi versiyonlarını oluştururlar. Bu yüzden tüm görevin tahsisini yapmak ve b dizisinin tahsis edilmiş parçasını güncellemek diğer iş parçacıklarıyla aynı zamanda yapılır.</p>
+<p>Diğer kod parçacığı indirgeme cümleciğinin indirgenmiş toplamlarını hesaplamak için yaygın kullanımını gösterir. Burada OpenMp direktifleri ve indirgeme cümlecikleri kullanarak paralelleştirdiğimiz for döngüsünü içindeki i ile birlikte tüm a dizisinin elemanlarını ekliyoruz. Zamanlama static sürdürülür.</p>
+<h2>Gerçekleştirimler</h2>
+<p>OpenMP birçok ticari derleyiciler içerisinde gerçekleştirilir. Mesela Visual C++ 2005,2008 ve 2010 OpenMp destekler. Aynı zamanda Intel Parallel Studio, Oracle Solaris Studio derleyicileri ve araçları OpenMp&#x27;nin son versiyonunu destekler. Fortran, C/C++ derleyicileri de OpenMP 2.5 destekler. GCC OpenMp&#x27;yi 4.2 versiyonundan beri desteklemektedir.</p>
+<p>Intel Fortran and C/C++ versions 11.0 and 11.1 derleyiciler, Intel C/C++ and Fortran Composer XE 2011 and Intel Parallel Studio.</p>
+<p>Sun Studio 12&#x27;nin, OpenMP 3.0&#x27;ın tüm gerçekleştirimlerini içeren bir güncellemesi vardır.</p>
+<h2>Artılar ve Eksiler</h2>
+<p>Taşınabilir çok iş parçacıklı kod (C/C++ ve diğer dillerde, bir tanesi tipik olarak çoklu işparçacığını elde etmek için bir platform çağırır)</p>
+<p>Basittir. MPI&#x27;ın yaptığı gibi mesaj geçirmeyle uğraşmaya gerek yoktur.</p>
+<p>Veri planı ve ayrılması direktifler tarafından otomatik olarak yönetilir.</p>
+<p>Artımlı paralellik: bir kerede bir programın bir kısmında çalışabilir. Kodda fazla bir değişikliğe ihtiyaç yoktur.</p>
+<p>Hem seri hem de paralel uygulamalar için birleştirilimiş kod:OpenMP yapıları seri derleyiciler kullanıldığı zaman derleyiciler tarafından yorumlar olarak anlaşılır.</p>
+<p>Seri kod ifadeleri gerekmez. Genel olarak OpenMP ile paralelleştirildiğinde bu beklenmedik hatalarla karşılaşma ihtimalini azaltır.</p>
+<p>Yarış durumları ve senkronizasyon hatalarıyla karşılaşma riski çok fazladır.</p>
+<p>Şu anda sadece verimli bir şekilde paylaşımlı bellek platformunda çalışır.</p>
+<p>İş parçacığı işlemci eşleştirmeyi kontrol etmek için iyileştirilmiş mekanizma eksiktir.</p>
+<p>Genelde çoklu iş parçacığı hala faydası olmayan yerlerde kullanılmaktadır.</p>
+<p>NAS parallel benchmark28 Ekim 2011 tarihinde Wayback Machine sitesinde arşivlendi.</p>
+<p>OpenMP source code repository1 Mayıs 2013 tarihinde Wayback Machine sitesinde arşivlendi.</p>
+<p>Tutorial in CI-Tutor20 Aralık 2011 tarihinde Wayback Machine sitesinde arşivlendi.</p>
+<p>SC08 OpenMP Tutorial (PDF) - Hands-On Introduction to OpenMP, Mattson and Meadows, from SC08 (Austin)</p>
+<p>OpenMP 3.0 Summary Card30 Nisan 2013 tarihinde Wayback Machine sitesinde arşivlendi. (PDF)</p>
+<p>Parallel Programming in Fortran 95 using OpenMP (PDF)</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Başarım Mühendisliği: Kuyruk Modelleri ve Little Yasası</title>
+      <link>https://tr.wikipedia.org/wiki/Ba%C5%9Far%C4%B1m_m%C3%BChendisli%C4%9Fi</link>
+      <description>Başarım mühendisliği, bir bilgisayar sisteminin başarım gereksinimlerini karşılamasını sağlamak için sistemin tüm yaşam döngüsü boyunca uygulanan yöntem…</description>
+      <pubDate>Sat, 26 Dec 2026 20:14:05 GMT</pubDate>
+      <guid isPermaLink="false">wpr-4696103-202612262014</guid>
+      <category>Yazılım ve Programlama</category>
+      <dc:creator>Editör Masası</dc:creator>
+      <dc:subject>Başarım Mühendisliği, Başarım Mühendisliği üretimi</dc:subject>
+      <content:encoded><![CDATA[<p>Başarım mühendisliği (İngilizce: performance engineering ya da systems performance engineering), bir bilgisayar sisteminin başarım gereksinimlerini karşılamasını sağlamak için sistemin tüm yaşam döngüsü boyunca uygulanan yöntem ve etkinliklerin bütünüdür. Yazılım ve donanım sistemlerinde tepki süresi, iş çıkarma, kaynak kullanımı ve ölçeklenebilirlik gibi işlevsel olmayan gereksinimlerin tasarımdan başlayarak güvence altına alınmasını amaçlar.</p>
+<p>Başarım, bir sistem geliştirildikten sonra “düzeltilecek” bir özellik olarak görülürse, çoğu zaman maliyetli yeniden tasarım gerektirir; çünkü başarım sorunları genellikle mimari düzeydeki kararlardan kaynaklanır ve sonradan çözülmesi güçtür. Başarım mühendisliğinin temel ilkesi, bu nedenle başarımı geç aşamada ele alınan bir sorun olmaktan çıkarıp, gereksinim belirlemeden tasarıma ve sınamaya kadar her aşamaya yaymaktır.</p>
+<h2>Önleyici ve Düzeltici Yaklaşım</h2>
+<p>Düzeltici (tepkisel) yaklaşım: Başarım sorunları sistem üretildikten ve hatta dağıtıldıktan sonra ortaya çıktığında ele alınır. Bu yaklaşım çoğu zaman acil yamalar, donanım yükseltmeleri ya da köklü yeniden yazımlar gerektirir; maliyeti yüksektir.</p>
+<p>Önleyici (kestirimci) yaklaşım: Başarım, tasarım aşamasından itibaren bir tasarım kısıtı olarak ele alınır. Olası darboğazlar daha sistem kurulmadan, başarım modelleri ve benzetim yoluyla öngörülür. Bugünün başarım mühendisliği bu önleyici tutumu benimser.</p>
+<p>Bu önleyici tutum, yazılım başarım mühendisliği (İngilizce: software performance engineering, SPE) olarak da adlandırılır ve başarım hedeflerinin yazılım tasarımının erken evrelerinde nicel modellerle değerlendirilmesini öngörür.</p>
+<h2>Nicel Yasalar</h2>
+<p>Başarım mühendisliğini bir yöntem olarak ayakta tutan şey, sistemin gözlenebilen büyüklükleri arasında kurulan birkaç bağıntıdır. Bu bağıntılar sistemin iç yapısına ilişkin varsayım gerektirmez; ölçülen değerler arasındaki ilişkiyi verir ve bu yüzden hem ölçüm sonuçlarının denetlenmesinde hem de kurulmamış bir sistemin boyutlandırılmasında kullanılır.</p>
+<h3>Little Yasası</h3>
+<p>Bağıntı, işlerin hangi sırayla ele alındığından ve varış dağılımından bağımsızdır; yalnızca sistemin kararlı olmasını gerektirir.</p>
+<p>Uygulamadaki değeri, üç büyüklükten ikisi ölçüldüğünde üçüncüsünü vermesidir. Saniyede 2.000 istek alan ve her isteği ortalama 50 milisaniyede bitiren bir hizmette sistemde ortalama 100 istek bulunur; bu sayı, gereken eşzamanlılık düzeyini ve dolayısıyla iş parçacığı ile bağlantı havuzlarının boyutunu doğrudan belirler. Ölçülen üç değer bağıntıyı sağlamıyorsa ölçümde bir kusur vardır.</p>
+<h3>Kullanım ve Darboğaz</h3>
+<p>Bir kaynağın kullanım oranı, birim zamanda o kaynağa düşen iş miktarı ile bir işin o kaynakta harcadığı hizmet süresinin çarpımıdır. Sistemin iş çıkarma hızını, kullanım oranı ilk olarak bire ulaşan kaynak sınırlar; bu kaynağa darboğaz denir. Darboğaz dışındaki bir kaynağı iyileştirmek toplam başarımı değiştirmez.</p>
+<p>Bu, iyileştirme çabasının nereye harcanacağını belirleyen ölçüttür ve Amdahl yasasının başarım mühendisliğindeki karşılığıdır: bir bileşenin toplam süredeki payı ne kadarsa, o bileşen sonsuz hızlandırılsa bile elde edilecek kazanç o payla sınırlıdır.</p>
+<h2>Kuyruk Modelleri</h2>
+<p>Tasarım aşamasında başarımı öngörmek için kullanılan çözümsel modellerin çoğu kuyruk kuramına dayanır. Sistem, işlerin sırayla geçtiği hizmet birimlerinden oluşan bir ağ olarak ele alınır; her birim için bir hizmet süresi ve bir varış hızı tanımlanır ve bekleme süreleriyle kuyruk uzunlukları bu iki büyüklükten hesaplanır.</p>
+<p>Modelin verdiği en önemli sonuç, bekleme süresinin kullanım oranıyla doğrusal artmamasıdır. Kullanım oranı bire yaklaştıkça bekleme süresi hızla büyür ve sınırda sonsuza gider. Bunun uygulamadaki karşılığı, bir kaynağı sığasının tamamına yakın çalıştırmanın tepki süresini kabul edilemez düzeye çıkarmasıdır; boyutlandırma bu yüzden ortalama yüke değil, kabul edilebilir tepki süresini veren kullanım oranına göre yapılır.</p>
+<p>Modeller kapalı ve açık olmak üzere ikiye ayrılır. Açık modelde işler dışarıdan belirli bir hızla gelir ve sistemdeki iş sayısı değişkendir; kapalı modelde sabit sayıda kullanıcı bulunur, her biri yanıtı aldıktan sonra bir süre düşünüp yeni istek gönderir. İki model aynı sisteme uygulandığında farklı sonuç verir, çünkü kapalı modelde geri besleme vardır: sistem yavaşladığında istek hızı da kendiliğinden düşer.</p>
+<p>Kurulmuş bir sistemde modeli beslemek için ayrıntılı iç ölçüm gerekmez. İşlem sayısı, meşguliyet süresi ve gözlem süresi gibi doğrudan sayılabilen büyüklüklerden hizmet talebi ve kullanım oranı çıkarılabilir; bu yaklaşım, olasılıksal varsayımlara dayanmadığı için gerçek sistem ölçümlerine doğrudan uygulanır.</p>
+<p>İlk adım, başarımın ölçülebilir hedeflerle tanımlanmasıdır. Bu hedefler genellikle nicel ve sınanabilir biçimde ifade edilir; örneğin “isteklerin %95’i 200 milisaniyeden kısa sürede yanıtlanmalı” ya da “sistem saniyede en az 10.000 işlemi karşılamalı” gibi. Hangi başarım boyutunun (tepki süresi, iş çıkarma, güç tüketimi vb.) öncelikli olduğu da bu aşamada belirlenir.</p>
+<p>Tasarım aşamasında, sistemin başarımı henüz kurulmadan tahmin edilmeye çalışılır. Bunun için çözümsel başarım modelleri (örneğin kuyruk kuramına dayalı modeller) ve benzetim araçları kullanılır. Modelleme, tasarım seçeneklerinin başarıma etkisini donanım ya da yazılım üretmeden karşılaştırma olanağı verir ve olası darboğazları erkenden ortaya çıkarır.</p>
+<p>Sistem gerçeklendikçe, başarımı denetimli ve yinelenebilir ölçümlerle doğrulanır. Denektaşı programları, yük sınaması (load testing) ve gerilim sınaması (stress testing) gibi yöntemlerle sistemin belirlenen hedefleri karşılayıp karşılamadığı sınanır. Bu aşamada profil çıkarma (profiling) ile programın zamanının nerede harcandığı ölçülerek darboğazlar saptanır.</p>
+<p>Saptanan darboğazlar, başarım ayarı (performance tuning) ile giderilir: algoritma değişiklikleri, önbellek kullanımı, koşutlaştırma ya da kaynakların yeniden boyutlandırılması gibi yöntemlerle sistem hedeflerine yaklaştırılır. İyileştirme, ölçüm sonuçlarına dayandığı için yinelemeli bir süreçtir.</p>
+<h2>Ölçmenin Tuzakları</h2>
+<p>Başarım ölçümü, sonucun ölçme biçimine ölçülen sistemden daha duyarlı olabildiği bir alandır. Yaygın birkaç kusur, doğru görünen ama yanıltan sayılar üretir.</p>
+<p>Isınmamış sistem. Bir ölçüme hemen başlanırsa önbellekler boş, anında derleyen çalışma zamanları henüz kod üretmemiş, bağlantı havuzları kurulmamış olur. İlk ölçümler bu yüzden kararlı duruma göre kötü çıkar; ölçüm, sistem kararlı duruma geldikten sonra başlatılmalıdır.</p>
+<p>Tek ölçüm. Aynı iş yükü aynı makinede yinelendiğinde sonuçlar dağılır; bellek yerleşimi, zamanlayıcı kararları ve arka plandaki işler ölçümü değiştirir. Tek bir koşunun sonucu bir gözlem değil bir örnektir ve yinelenmeden bildirilmemelidir.</p>
+<p>Ortalamaya bakmak. Tepki süresi dağılımı çoğu zaman çarpıktır ve ortalama, kullanıcıların gördüğü en kötü durumu gizler. Çok sayıda bileşene dağılmış bir hizmette bir isteğin tamamlanması bütün parçaların dönmesine bağlı olduğundan, seyrek görülen uzun gecikmeler toplam sürede baskın duruma gelir. Bu nedenle ölçütler ortalama yerine yüzdelik dilimlerle bildirilir.</p>
+<p>Ölçüm aracının kendi etkisi. Her ölçüm sisteme bir yük bindirir. Her çağrıyı kaydeden bir araç, ölçtüğü programı yavaşlatır ve zamanın dağılımını değiştirir; örnekleyerek çalışan araçlar bu etkiyi küçültür ama bu kez seyrek olayları kaçırır. Aracın getirdiği yük, sonucun yanında bildirilmesi gereken bir büyüklüktür.</p>
+<p>Yükün beklemesinin gözden kaçması. Yük üreten bir aracın istekleri, sistem yavaşladığında geciktirilirse ölçülen tepki süresi olduğundan iyi çıkar; araç, gönderemediği isteklerin beklediği süreyi saymamış olur. Ölçüm düzeneğinin, planlanan gönderim anını temel alması gerekir.</p>
+<h2>Profil Çıkarma</h2>
+<p>Bir programın zamanının nerede harcandığını bulmak, iyileştirmenin nereye yöneltileceğini belirler. İki temel yöntem kullanılır ve ikisi farklı türde kusur taşır.</p>
+<p>Örnekleme. Program çalışırken düzenli aralıklarla durdurulur ve o an hangi işlevde olduğu kaydedilir. Toplanan örneklerin dağılımı, zamanın dağılımının bir kestirimidir. Getirdiği yük düşüktür ve örnekleme sıklığıyla ayarlanabilir; buna karşılık kısa süren ama çok sayıda çağrılan işlevler eksik görünebilir ve seyrek olaylar hiç yakalanmayabilir.</p>
+<p>Araç yerleştirme. Programın içine, her çağrının girişini ve çıkışını kaydeden kod eklenir. Sayım tamdır ve çağrı sayıları kesin bilinir; ancak eklenen kod, kısa işlevlerde ölçülen sürenin kendisiyle karşılaştırılabilir bir yük getirir ve derleyicinin satır içine alma gibi eniyilemelerini engelleyerek programın davranışını değiştirir.</p>
+<p>İşlemcilerin donanım başarım sayaçları üçüncü bir kaynak sağlar. Çevrim sayısı, tamamlanan buyruk sayısı, önbellekte bulamama ve yanlış dallanma öngörüsü gibi olaylar donanımda sayıldığından yük neredeyse yoktur. Bu sayaçlar, zamanın hangi işlevde geçtiğini değil neden geçtiğini gösterir; bir işlevin yavaş olmasının bellek beklemesinden mi yoksa yapılan iş miktarından mı geldiğini ayırt etmeye yarar.</p>
+<p>Profilin kendisi de yorumlanırken dikkat ister. Çağrı yığıtı toplanmadan çıkarılan bir profil, zamanın hangi işlevde geçtiğini söyler ama o işlevi kimin çağırdığını söylemez; aynı yardımcı işlev birbirinden bağımsız birkaç yoldan çağrılıyorsa, iyileştirilecek yerin hangisi olduğu profilden okunamaz.</p>
+<h2>Çatı Katı Modeli</h2>
+<p>Bir hesaplamanın neyle sınırlandığını belirlemek için kullanılan görsel modellerden biri çatı katı modelidir. Model, iki üst sınırı tek bir çizim üzerinde birleştirir: işlemcinin ulaşabileceği en yüksek işlem hızı ve belleğin sağlayabileceği en yüksek veri hızı.</p>
+<p>Belirleyici büyüklük, bellekten çekilen her bayt başına yapılan işlem sayısıdır. Bu oran düşük olduğunda hesaplama bellek bant genişliğiyle, yüksek olduğunda işlemcinin işlem gücüyle sınırlanır. İki bölgeyi ayıran nokta, bant genişliği ile en yüksek işlem hızının kesiştiği yerdir.</p>
+<p>Modelin başarım mühendisliğindeki değeri, iyileştirmenin yönünü belirlemesidir. Bellek tarafında sınırlanan bir hesaplamada daha hızlı bir işlemci ya da daha iyi eniyilenmiş bir döngü kazanç getirmez; yapılması gereken, aynı veriyle daha çok iş yapmak ya da erişim örüntüsünü önbelleğe uyacak biçimde değiştirmektir. İşlem tarafında sınırlanan bir hesaplamada ise tersi geçerlidir.</p>
+<p>Model ayrıca ulaşılan başarımın üst sınıra ne kadar yakın olduğunu gösterir. Ölçülen değer çatının belirgin biçimde altında kalıyorsa, sınırlayan şey iki kaynaktan biri değil, aradaki bir kusurdur; vektörleştirilmemiş bir döngü, dengesiz iş bölüşümü ya da eşgüdüm yükü bu boşluğu açar.</p>
+<h2>Başarım Gerilemesinin İzlenmesi</h2>
+<p>Başarım bir kez sağlandıktan sonra kendiliğinden korunmaz. Sonraki her değişiklik onu bozabilir ve bozulma çoğu zaman tek bir büyük sıçramayla değil, sürüm başına küçük kayıplarla birikir. Bu yüzden başarım, doğruluk sınamaları gibi sürekli ve otomatik olarak ölçülür; ölçüm, değişiklik yayımlanmadan önce yapılır.</p>
+<p>Bu ölçümün doğruluk sınamalarından ayrılan yanı, sonucun ikili olmamasıdır. Bir sınama ya geçer ya kalır; bir başarım ölçümü ise gürültülü bir sayı verir. Sürüm arasındaki farkın gerçek bir gerileme mi yoksa ölçüm dağılımı mı olduğuna karar vermek için aynı sürüm birkaç kez ölçülür ve fark, ölçümün kendi dağılımıyla karşılaştırılır. Eşik bu dağılıma göre seçilir; sabit bir yüzde seçilirse ya gürültü gerileme sanılır ya da gerçek gerilemeler gözden kaçar.</p>
+<p>Ölçüm ortamının kararlılığı sonucun kendisi kadar önemlidir. Paylaşılan makinelerde komşu işlerin yükü, işlemci sıklığının ısıya göre değişmesi ve sanallaştırma katmanının kararları, koşudan koşuya değişen bir taban gürültüsü üretir. Karşılaştırmanın anlamlı olması için iki sürümün aynı koşullarda ve tercihen art arda ölçülmesi gerekir.</p>
+<p>Gerileme yakalandığında hangi değişiklikten geldiğini bulmak ayrı bir iştir. Sürümler arasında ikili arama yapmak yaygın yöntemdir; her adımda bir ara sürüm ölçülerek gerilemenin ilk göründüğü değişiklik daraltılır.</p>
+<h2>Üretim Ortamında</h2>
+<p>Hizmet düzeyi yönetimi: Sistemin, üzerinde anlaşılan hizmet kalitesi düzeylerini (örneğin yanıt süresi sözleşmelerini, SLA) karşılayıp karşılamadığının izlenmesi.</p>
+<p>Kapasite yönetimi: Eğilim çözümlemesiyle gelecekteki kaynak gereksinimlerinin öngörülmesi ve kapasitenin önceden planlanması.</p>
+<p>Sorun yönetimi: Ortaya çıkan başarım sorunlarının kök nedeninin bulunup ayar ya da yeniden tasarımla çözülmesi.</p>
+<h2>Kapasite Planlaması</h2>
+<p>Kapasite planlaması, gelecekteki yükün karşılanması için ne kadar kaynak gerektiğini önceden belirleme işidir. Girdi olarak yükün geçmişteki seyrini, sistemin ölçülen hizmet taleplerini ve kabul edilebilir tepki süresini alır; çıktısı, belirli bir tarihe kadar eklenmesi gereken kaynaktır.</p>
+<p>Planlamayı ortalama yüke göre yapmak yanıltıcıdır. Yük gün içinde ve mevsimlik olarak dalgalanır; sistemin karşılaması gereken şey ortalama değil, kabul edilen başarımın korunacağı en yüksek yüktür. Kuyruk modelinin verdiği sonuç burada doğrudan kullanılır: tepki süresi kullanım oranı bire yaklaştıkça hızla büyüdüğünden, tepe yükte bile kullanım oranını belirli bir değerin altında tutacak bir pay bırakılır.</p>
+<p>Kaynağın eklenme biçimi de plana girer. Aynı makineyi büyütmek belirli bir noktadan sonra pahalılaşır ve tek bir arıza noktası bırakır; iş bölünebiliyorsa yeni birimler eklemek doğrusala yakın bir büyüme verir. Hangisinin geçerli olduğu, iş yükünün bölünebilirliğine ve bölünmenin getirdiği eşgüdüm yüküne bağlıdır.</p>
+<p>Ölçülen değerler zamanla değiştiği için plan bir kez yapılıp bırakılmaz. Gerçekleşen yük ile öngörülen yük düzenli olarak karşılaştırılır; ikisi ayrışmaya başladığında planın dayandığı büyüme varsayımı gözden geçirilir.</p>
+<p>Başarım sorunlarının geç fark edilmesi; gecikmiş teslimatlara, gereksiz yeniden yazımlara, artan donanım maliyetlerine ve kullanıcı memnuniyetsizliğine yol açabilir. Başarım mühendisliği, bu riskleri tasarım aşamasından itibaren ele alarak azaltmayı ve sistemin baştan beklenen başarımı sağlamasını hedefler.</p>]]></content:encoded>
+    </item>
     <item>
       <title>Apaçık Radyo: Kuruluşu ve İklim Hareketlerine Odaklanma</title>
       <link>https://tr.wikipedia.org/wiki/Apa%C3%A7%C4%B1k_Radyo</link>
